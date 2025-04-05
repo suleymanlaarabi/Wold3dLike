@@ -36,45 +36,49 @@ NAME         	= 	wolf3D
 DEBUG_NAME   	= 	debug
 TESTS_NAME   	= 	tests_wolf3D
 
+COLOR_RED		=	\e[1;31m
+COLOR_GREEN		=	\e[1;32m
+COLOR_RESET		=	\e[0m
+
 all: $(NAME)
 
 $(BUILD_DIR)/lib/%.o: $(LIB_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "\033[31mBuilding library object $<\033[0m"
+	@echo "$(COLOR_RED)Building library object $<$(COLOR_RESET)"
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "\033[31mBuilding $<\033[0m"
+	@echo "$(COLOR_RED)Building $<$(COLOR_RESET)"
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD_DEBUG)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "\033[31mBuilding $< for debugging\033[0m"
+	@echo "$(COLOR_RED)Building $< for debugging$(COLOR_RESET)"
 	@$(CC) $(DEBUG_FLAGS) -c $< -o $@
 
 $(BUILD_TESTS)/%.o: tests/%.c
 	@mkdir -p $(dir $@)
-	@echo "\033[31mBuilding $< for testing\033[0m"
+	@echo "$(COLOR_RED)Building $< for testing$(COLOR_RESET)"
 	@$(CC) $(TEST_FLAGS) -c $< -o $@
 
 $(NAME): $(OBJ) $(LIB_OBJ)
-	@echo "\033[31mLinking $(NAME)\033[0m"
+	@echo "$(COLOR_RED)Linking $(NAME)$(COLOR_RESET)"
 	@$(CC) -o $(NAME) $(OBJ) $(LIB_OBJ) $(CFLAGS)
-	@echo "\033[32mProject built successfully!\033[0m"
+	@echo "$(COLOR_GREEN)Project built successfully!$(COLOR_RESET)"
 
 $(DEBUG_NAME): $(OBJ_DEBUG) $(LIB_OBJ)
-	@echo "\033[31mLinking $(DEBUG_NAME)\033[0m"
+	@echo "$(COLOR_RED)Linking $(DEBUG_NAME)$(COLOR_RESET)"
 	@$(CC) -o $(DEBUG_NAME) $(OBJ_DEBUG) $(LIB_OBJ) $(DEBUG_FLAGS)
-	@echo "\033[32mDebug build completed!\033[0m"
+	@echo "$(COLOR_GREEN)Debug build completed!$(COLOR_RESET)"
 
 $(TESTS_NAME): $(OBJ_TESTS)
-	@echo "\033[31mLinking $(TESTS_NAME)\033[0m"
+	@echo "$(COLOR_RED)Linking $(TESTS_NAME)$(COLOR_RESET)"
 	@$(CC) -o $(TESTS_NAME) $(OBJ_TESTS) $(TEST_FLAGS)
-	@echo "\033[32mTests build completed!\033[0m"
+	@echo "$(COLOR_GREEN)Tests build completed!$(COLOR_RESET)"
 
 tests_run: $(TESTS_NAME)
-	@echo "\033[31mRunning tests...\033[0m"
+	@echo "$(COLOR_RED)Running tests...$(COLOR_RESET)"
 	@./$(TESTS_NAME)
 
 show_test: tests_run
@@ -84,14 +88,14 @@ show_test: tests_run
 
 clean:
 	@$(RM) wolf3D debug tests_wolf3D
-	@echo "\033[32mObject files cleaned!\033[0m"
+	@echo "$(COLOR_GREEN)Object files cleaned!$(COLOR_RESET)"
 
 fclean: clean
 	@$(RM) $(NAME) $(DEBUG_NAME) $(TESTS_NAME)
 	@$(RM) -r $(BUILD_DIR) $(BUILD_DEBUG) $(BUILD_TESTS)
 	@$(RM) *.gcda
 	@$(RM) *.gcno
-	@echo "\033[32mProject cleaned!\033[0m"
+	@echo "$(COLOR_GREEN)Project cleaned!$(COLOR_RESET)"
 
 re: fclean all
 
