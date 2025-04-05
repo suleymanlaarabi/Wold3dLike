@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 #include <stddef.h>
-#include "../include/mylist.h"
+#include "mylist.h"
 
 
 linked_list_t *my_find_node(

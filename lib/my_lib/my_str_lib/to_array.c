@@ -1,5 +1,5 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** To Array
 ** File description:
 ** Description du projet
@@ -7,8 +7,8 @@
 
 #include <stdlib.h>
 #include <stddef.h>
-#include "../include/my.h"
-#include "../include/my_parser_utils.h"
+#include "my_parser_utils.h"
+#include "my.h"
 
 char **to_array(char *content, char sep)
 {

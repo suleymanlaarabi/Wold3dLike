@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 void my_str_each_line(char *str, void (*func)(char *, char *), char *include)
 {

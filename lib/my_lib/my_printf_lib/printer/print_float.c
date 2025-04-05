@@ -1,13 +1,13 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** my_printf
 ** File description:
 ** print_float
 */
 
-#include "../../include/my.h"
-#include "../../include/my_math.h"
-#include "../../include/my_printf.h"
+#include "my.h"
+#include "my_math.h"
+#include "my_printf.h"
 
 static int print_float_special_case(double value, short is_upper)
 {

@@ -1,13 +1,13 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** source file
 */
 
-#include "engine/engine.h"
-#include "vec.h"
 #include <SFML/Graphics.h>
+#include "engine.h"
+#include "vec.h"
 
 entity_t *create_background_entity(
     scene_t *scene,

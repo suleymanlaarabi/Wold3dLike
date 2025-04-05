@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** delivery
 ** File description:
 ** round_number
 */
 
-#include "../include/my_math.h"
-#include "../include/my.h"
+#include "my_math.h"
+#include "my.h"
 
 // return the magnitude of the number after coma
 int count_dec_zero(double n)

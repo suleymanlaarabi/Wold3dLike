@@ -1,14 +1,14 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** source file
 */
 
-#include "vec.h"
-#include <SFML/Graphics.h>
-#include <engine/engine.h>
 #include <stdio.h>
+#include <SFML/Graphics.h>
+#include "engine.h"
+#include "vec.h"
 
 entity_t *create_entity(entity_t *entity, entity_update_t update)
 {

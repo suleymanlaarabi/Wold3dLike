@@ -1,13 +1,13 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../include/my.h"
 #include <stddef.h>
-#include "../include/my_getnbr.h"
+#include "my_getnbr.h"
+#include "my.h"
 
 static short is_number(char c)
 {

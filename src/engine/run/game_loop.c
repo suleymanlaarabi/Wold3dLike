@@ -1,18 +1,18 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** source file
 */
 
-#include "engine/engine.h"
-#include "vec.h"
 #include <SFML/Graphics.h>
 #include <SFML/System.h>
 #include <stddef.h>
-#include <stdio.h>
 #include <string.h>
+#include <stdio.h>
 #include <wchar.h>
+#include "vec.h"
+#include "engine.h"
 
 static void process_entity(
     engine_t *engine,

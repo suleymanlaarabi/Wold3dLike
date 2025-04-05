@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** template
 ** File description:
 ** my_float_fact
 */
 
-#include "../include/my_math.h"
+#include "my_math.h"
 
 long my_float_fact(int nb)
 {

@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** secured
 ** File description:
 ** hastable source file
 */
 
-#include "include/hashtable.h"
+#include "hashtable.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>

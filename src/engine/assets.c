@@ -1,16 +1,16 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** source file
 */
 
-#include "engine/assets.h"
-#include "hashtable.h"
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
-#include <engine/engine.h>
+#include <engine.h>
 #include <stdio.h>
+#include "assets.h"
+#include "hashtable.h"
 
 asset_server_t *create_asset_server(asset_server_t *server)
 {

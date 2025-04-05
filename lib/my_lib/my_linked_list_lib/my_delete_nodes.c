@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../include/mylist.h"
 #include <stddef.h>
+#include "mylist.h"
 
 
 int my_delete_nodes(

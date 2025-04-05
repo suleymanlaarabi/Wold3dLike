@@ -1,13 +1,13 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** my_printf
 ** File description:
 ** print_float
 */
 
-#include "../../include/my_printf.h"
 #include <stdarg.h>
 #include <stddef.h>
+#include "my_printf.h"
 
 void put_total(va_list args, ca_params_t params)
 {

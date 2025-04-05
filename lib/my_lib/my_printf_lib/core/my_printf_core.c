@@ -1,16 +1,16 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../../include/my.h"
-#include "../../include/my_printf.h"
 #include <limits.h>
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include "my_printf.h"
+#include "my.h"
 
 int validate_flag(
     char const *str,

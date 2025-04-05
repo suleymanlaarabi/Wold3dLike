@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 unsigned long long my_compute_power_rec(
     unsigned long long nb, unsigned long long p)

@@ -1,13 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../include/my.h"
-
 #include <stdlib.h>
+#include "my.h"
 
 char *my_strdup(char const *src)
 {

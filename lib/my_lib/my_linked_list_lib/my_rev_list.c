@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../include/mylist.h"
 #include <stddef.h>
+#include "mylist.h"
 
 void my_rev_list(linked_list_t **begin)
 {

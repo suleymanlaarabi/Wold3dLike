@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** wolf
 ** File description:
 ** source file
 */
 
-#include <engine/engine.h>
-#include <entity_kit.h>
+#include "engine.h"
+#include "entity_kit.h"
 
 void menu(engine_t *engine, scene_t *new)
 {

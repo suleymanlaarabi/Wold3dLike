@@ -1,5 +1,5 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** source file
@@ -7,7 +7,7 @@
 
 #ifndef __UI_FEATURE_H__
     #define __UI_FEATURE_H__
-    #include "engine/engine.h"
+    #include "engine.h"
 
 typedef void (*on_action_t) (engine_t *engine, entity_t *entity, void *data);
 

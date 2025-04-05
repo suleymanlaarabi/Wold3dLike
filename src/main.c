@@ -1,5 +1,5 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** myworld program entry
@@ -7,10 +7,10 @@
 
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
-#include <engine/engine.h>
+#include "engine.h"
 #include "scene.h"
-#include <engine/assets.h>
-#include <vec.h>
+#include "assets.h"
+#include "vec.h"
 
 static void add_ressources(engine_t *engine)
 {

@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** secured
 ** File description:
 ** hastable source file
 */
 
-#include "include/hashtable.h"
+#include "hashtable.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,7 +14,7 @@ void clear_hashtable(hashtable_t *table)
 {
     hashelement_t *temp = NULL;
 
-    for (int i = 0; i < table->len; i++)
+    for (uint i = 0; i < table->len; i++)
         while (table->array[i] != NULL) {
             free(table->array[i]->data);
             temp = table->array[i];
@@ -46,7 +46,7 @@ static hashtable_t *clear_intermediary(
 
 void clear_hashtable_custom(hashtable_t *table, void (*clear)(void *))
 {
-    for (int i = 0; i < table->len; i++)
+    for (uint i = 0; i < table->len; i++)
         clear_intermediary(table, clear, i);
     free(table->array);
     free(table);

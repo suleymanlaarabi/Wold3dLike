@@ -1,15 +1,15 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** my_printf
 ** File description:
 ** print_float
 */
 
-#include "../../include/my_printf.h"
-#include "../../include/my.h"
 #include <stddef.h>
 #include <stdarg.h>
 #include <stdlib.h>
+#include "my_printf.h"
+#include "my.h"
 
 int setup_print_str(
     unsigned long *len,

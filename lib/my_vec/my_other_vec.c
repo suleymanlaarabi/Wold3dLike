@@ -1,14 +1,14 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** secured
 ** File description:
 ** vec source file
 */
 
-#include "include/vec.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include "vec.h"
 
 void *my_vec_get_or_add(my_vec_t *vec, size_t i)
 {

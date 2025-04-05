@@ -1,15 +1,15 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** myworld program entry
 */
 
-#include "engine/engine.h"
-#include "ui_features.h"
-#include "vec.h"
-#include <SFML/Graphics.h>
 #include <stdlib.h>
+#include <SFML/Graphics.h>
+#include "ui_features.h"
+#include "engine.h"
+#include "vec.h"
 
 static void on_hover_entity(
     engine_t *engine,

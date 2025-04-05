@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** my_realloc
 ** File description:
 ** my_realloc source file
 */
 
 #include <stdlib.h>
-#include "../include/my_mem.h"
+#include "my_mem.h"
 
 void *my_memcpy(void *dest, const void *src, size_t size)
 {

@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** delivery
 ** File description:
 ** round_number
 */
 
-#include "../include/my.h"
-#include "../include/my_math.h"
+#include "my.h"
+#include "my_math.h"
 
 // ex: num: 14159, round: 3
 // -> 142

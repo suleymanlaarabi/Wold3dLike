@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** file_listing
 ** File description:
 ** some description
 */
 
-#include "../include/mylist.h"
 #include <stddef.h>
+#include "mylist.h"
 
 void my_sort_list(linked_list_t *list, int (*cmp)(void *, void *))
 {

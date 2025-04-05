@@ -1,15 +1,15 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** mini_printf
 ** File description:
 ** printer
 */
 
-#include "../../include/my_printf.h"
-#include "../../include/my.h"
 #include <stdarg.h>
 #include <limits.h>
 #include <stddef.h>
+#include "my_printf.h"
+#include "my.h"
 
 static void get_space_precision(int precision, int space, int number)
 {

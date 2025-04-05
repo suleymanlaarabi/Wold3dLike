@@ -1,5 +1,5 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
@@ -7,9 +7,9 @@
 
 #include <stdarg.h>
 #include <limits.h>
-#include "../include/my_printf.h"
-#include "../include/my.h"
 #include <stddef.h>
+#include "my_printf.h"
+#include "my.h"
 
 int my_printf(char const *format, ...)
 {

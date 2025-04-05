@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** template
 ** File description:
 ** my_float_power
 */
 
-#include "../include/my_math.h"
+#include "my_math.h"
 
 double my_float_power(double n, double p)
 {

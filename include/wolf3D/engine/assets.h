@@ -1,5 +1,5 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** myworld program entry
@@ -8,7 +8,7 @@
 #ifndef __MY_ENGINE_ASSETS_H__
     #define __MY_ENGINE_ASSETS_H__
     #define TEXTURE_ENTRY(key, path) { #key, path }
-    #include "engine/engine.h"
+    #include "engine.h"
     #define RES_ENTRY const resource_entry_t textures[]
     #define TEXTURES_ARRAY(...) RES_ENTRY = { __VA_ARGS__, {NULL, NULL} }
 

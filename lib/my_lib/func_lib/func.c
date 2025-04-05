@@ -1,15 +1,15 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** func
 ** File description:
 ** reflection souce file
 */
 
 
-#include "../include/myfunc.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "myfunc.h"
 
 void call_func(func_t *f)
 {

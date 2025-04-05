@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../include/my.h"
 #include <stddef.h>
+#include "my.h"
 
 // return struct {-1, -1} if str not include in src
 start_end_info_t my_str_include(char const *src, char const *str)

@@ -1,43 +1,98 @@
 ##
-## EPITECH PROJECT, 2024
-## mysh
+## EPITECH PROJECT, 2025
+## Makefile
 ## File description:
-## Build and clean the mysh
+## Makefile for wolf3D project
 ##
 
-CFLAGS = -Wextra -Wall
-CFLAGS += -lcsfml-audio -lcsfml-graphics -lcsfml-system -lcsfml-window -lm
-CFLAGS += -larray -lvec
-CFLAGS += -lhashtable -lmy
-CFLAGS += -L./lib/
-SRC = $(shell find src -name '*.c') main.c
-NAME = my_world
-INCLUDE_PATH = $(shell find . -name 'include' -type d)
-CFLAGS += $(INCLUDE_PATH:%=-I%)
-LDEPTH = -maxdepth 1 -name 'my_*' -type d
+SRC_DIR     	=	src
+LIB_DIR     	=	lib
+TESTS_DIR		=	tests
+BUILD_DIR   	=	build
+BUILD_DEBUG 	=	build-debug
+BUILD_TESTS 	=	build-tests
+INCLUDE_DIRS	=	include include/wolf3D include/wolf3D/engine \
+					include/my_vec include/my_lib include/my_hashtable \
+					include/my_array
 
-all: lib_needed
-	gcc $(SRC) $(CFLAGS) -o $(NAME)
+SRC          	=	$(shell find $(SRC_DIR) -name "*.c")
+TESTS        	=	$(shell find . -name "*.c" ! -name "main.c")
+LIB_SRC      	=	$(shell find $(LIB_DIR) -name "*.c")
 
-lib_needed:
-	find lib $(LDEPTH) -exec bash -c "make -C \"{}\"" \;
+OBJ          	= 	$(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
+LIB_OBJ      	= 	$(LIB_SRC:$(LIB_DIR)/%.c=$(BUILD_DIR)/lib/%.o)
+OBJ_DEBUG    	= 	$(SRC:$(SRC_DIR)/%.c=$(BUILD_DEBUG)/%.o)
+OBJ_TESTS    	= 	$(TESTS:$(TESTS_DIR)/%.c=$(BUILD_TESTS)/%.o)
 
-all_debug: lib_needed
-	gcc -g3 -fsanitize=address $(SRC) $(CFLAGS) -o $(NAME)
+CC           	= 	gcc
+INCLUDE      	= 	$(INCLUDE_DIRS:%=-I%)
+CFLAGS       	= 	-Wall -Wextra -lm $(INCLUDE) -lcsfml-audio \
+					-lcsfml-graphics -lcsfml-window -lcsfml-network \
+					-lcsfml-system
+DEBUG_FLAGS  	= 	-fsanitize=address -g3 $(CFLAGS)
+TEST_FLAGS   	= 	$(CFLAGS) --coverage -lgcov -lcriterion
 
-run: all
-	./$(NAME)
-	rm -f $(NAME)
+NAME         	= 	wolf3D
+DEBUG_NAME   	= 	debug
+TESTS_NAME   	= 	tests_wolf3D
 
-re: clean all
+all: $(NAME)
+
+$(BUILD_DIR)/lib/%.o: $(LIB_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@echo "\033[31mBuilding library object $<\033[0m"
+	@$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@echo "\033[31mBuilding $<\033[0m"
+	@$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DEBUG)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@echo "\033[31mBuilding $< for debugging\033[0m"
+	@$(CC) $(DEBUG_FLAGS) -c $< -o $@
+
+$(BUILD_TESTS)/%.o: tests/%.c
+	@mkdir -p $(dir $@)
+	@echo "\033[31mBuilding $< for testing\033[0m"
+	@$(CC) $(TEST_FLAGS) -c $< -o $@
+
+$(NAME): $(OBJ) $(LIB_OBJ)
+	@echo "\033[31mLinking $(NAME)\033[0m"
+	@$(CC) -o $(NAME) $(OBJ) $(LIB_OBJ) $(CFLAGS)
+	@echo "\033[32mProject built successfully!\033[0m"
+
+$(DEBUG_NAME): $(OBJ_DEBUG) $(LIB_OBJ)
+	@echo "\033[31mLinking $(DEBUG_NAME)\033[0m"
+	@$(CC) -o $(DEBUG_NAME) $(OBJ_DEBUG) $(LIB_OBJ) $(DEBUG_FLAGS)
+	@echo "\033[32mDebug build completed!\033[0m"
+
+$(TESTS_NAME): $(OBJ_TESTS)
+	@echo "\033[31mLinking $(TESTS_NAME)\033[0m"
+	@$(CC) -o $(TESTS_NAME) $(OBJ_TESTS) $(TEST_FLAGS)
+	@echo "\033[32mTests build completed!\033[0m"
+
+tests_run: $(TESTS_NAME)
+	@echo "\033[31mRunning tests...\033[0m"
+	@./$(TESTS_NAME)
+
+show_test: tests_run
+	@mkdir -p coverage
+	@gcovr -r . --html --html-details -o coverage/index.html
+	@firefox coverage/index.html
 
 clean:
-	rm -f $(shell find . -name '*.o')
-	rm -f *.log
-	rm -f $(shell find . -name '*.a')
+	@$(RM) wolf3D debug tests_wolf3D
+	@echo "\033[32mObject files cleaned!\033[0m"
 
 fclean: clean
-	rm -f $(NAME)
+	@$(RM) $(NAME) $(DEBUG_NAME) $(TESTS_NAME)
+	@$(RM) -r $(BUILD_DIR) $(BUILD_DEBUG) $(BUILD_TESTS)
+	@$(RM) *.gcda
+	@$(RM) *.gcno
+	@echo "\033[32mProject cleaned!\033[0m"
 
-debug: all_debug
-	./$(NAME)
+re: fclean all
+
+.PHONY: all clean fclean re tests_run show_test

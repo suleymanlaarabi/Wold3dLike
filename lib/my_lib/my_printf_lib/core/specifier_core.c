@@ -1,15 +1,15 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** Nom du projet
 ** File description:
 ** Description du projet
 */
 
-#include "../../include/my.h"
-#include "../../include/my_printf.h"
 #include <limits.h>
 #include <stdarg.h>
 #include <stddef.h>
+#include "my_printf.h"
+#include "my.h"
 
 // return 1 if specifier with the char else 0
 int specifier_not_has(ca_params_t params, char c)

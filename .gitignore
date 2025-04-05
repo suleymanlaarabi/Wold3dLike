@@ -9,3 +9,4 @@ tester.sh
 *.a
 my_world
 callgrind*
+coverage

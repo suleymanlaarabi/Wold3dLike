@@ -1,12 +1,12 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** secured
 ** File description:
 ** c utils
 */
 
 #include <stdbool.h>
-#include "include/hashtable.h"
+#include "hashtable.h"
 
 bool secure_cmp(char const *s1, char const *s2)
 {

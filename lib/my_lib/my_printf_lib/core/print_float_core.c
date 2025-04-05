@@ -1,14 +1,14 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** delivery
 ** File description:
 ** print_number_core
 */
 
-#include "../../include/my.h"
-#include "../../include/my_math.h"
-#include "../../include/my_printf.h"
 #include <stdarg.h>
+#include "my.h"
+#include "my_math.h"
+#include "my_printf.h"
 
 static int print_first_part(double n)
 {

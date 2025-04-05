@@ -1,13 +1,13 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** mini_printf
 ** File description:
 ** printer
 */
 
-#include "../../include/my_printf.h"
-#include "../../include/my.h"
 #include <stdarg.h>
+#include "my_printf.h"
+#include "my.h"
 
 void print_octal(va_list args, ca_params_t params)
 {

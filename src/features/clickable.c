@@ -1,17 +1,17 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** myworld
 ** File description:
 ** myworld program entry
 */
 
-#include "engine/engine.h"
-#include "my.h"
-#include "ui_features.h"
-#include "vec.h"
+#include <stdlib.h>
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
-#include <stdlib.h>
+#include "ui_features.h"
+#include "engine.h"
+#include "vec.h"
+#include "my.h"
 
 static void on_clickable_update(
     NOUSED engine_t *engine,

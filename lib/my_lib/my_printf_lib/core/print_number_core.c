@@ -1,14 +1,14 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** delivery
 ** File description:
 ** print_number_core
 */
 
-#include "../../include/my_printf.h"
-#include "../../include/my.h"
-#include "../../include/my_math.h"
 #include <stdarg.h>
+#include "my_printf.h"
+#include "my_math.h"
+#include "my.h"
 
 
 int get_padding_value(ca_params_t params, va_list args)

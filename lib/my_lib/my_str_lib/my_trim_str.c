@@ -1,13 +1,13 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** my_lib
 ** File description:
 ** my_lib source file
 */
 
-#include "../include/my.h"
 #include <stddef.h>
 #include <sys/types.h>
+#include "my.h"
 
 static uint count_left_space(const char *str)
 {

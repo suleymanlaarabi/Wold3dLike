@@ -1,11 +1,11 @@
 /*
-** EPITECH PROJECT, 2024
+** EPITECH PROJECT, 2025
 ** day06
 ** File description:
 ** my_strncpy
 */
 
-#include "../include/my.h"
+#include "my.h"
 
 char *my_strncpy(char *dest, char const *src, int n)
 {
