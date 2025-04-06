@@ -27,7 +27,9 @@ static void add_ressources(engine_t *engine)
         TEXTURE_ENTRY(Circle, "./assets/ui/Circle.png"),
         TEXTURE_ENTRY(TextBox, "./assets/ui/TextBox.png"),
         TEXTURE_ENTRY(Save, "./assets/ui/Save.png"),
-        TEXTURE_ENTRY(Close, "./assets/ui/Close.png")
+        TEXTURE_ENTRY(Close, "./assets/ui/Close.png"),
+        TEXTURE_ENTRY(StartButton, "./assets/ui/Start.png"),
+        TEXTURE_ENTRY(StartButtonHover, "./assets/ui/hover/Start_hover.png")
     );
     add_textures(engine, textures);
     ADD_FONT(engine, Roboto, "./assets/fonts/Roboto.ttf");

@@ -11,4 +11,5 @@
 void menu(engine_t *engine, scene_t *new)
 {
     create_background_entity(new, GET_TEXTURE(engine, Background));
+    create_button_entity(new, GET_TEXTURE(engine, StartButton));
 }

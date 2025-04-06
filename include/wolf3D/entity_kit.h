@@ -13,5 +13,9 @@ entity_t *create_background_entity(
     scene_t *scene,
     sfTexture *texture
 );
+entity_t *create_button_entity(
+    scene_t *scene,
+    sfTexture *texture
+);
 
 #endif
