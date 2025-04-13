@@ -1,9 +1,4 @@
-/*
-** EPITECH PROJECT, 2025
-** myworld
-** File description:
-** myworld program entry
-*/
+
 
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
