@@ -18,5 +18,6 @@ typedef struct {
 
 bool load_map_from_file(wolf_map_t *map, const char *path);
 bool save_map_file(wolf_map_t *map, const char *path);
+void free_wolf_map(wolf_map_t *map);
 
 #endif
