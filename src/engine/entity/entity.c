@@ -12,12 +12,10 @@
 
 entity_t *create_entity(entity_t *entity, entity_update_t update)
 {
+    *entity = (entity_t) {0};
     my_vec_init(&entity->features, sizeof(feature_t), 10);
     entity->update = update;
-    entity->element.sprite = NULL;
     entity->type = ENTITY_NONE;
-    entity->free_func = NULL;
-    entity->data = NULL;
     return entity;
 }
 

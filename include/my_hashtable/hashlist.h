@@ -5,8 +5,8 @@
 ** hastable header file
 */
 
-#ifndef HASHLIST_H
-    #define HASHLIST_H
+#ifndef MY_HASHLIST_H
+    #define MY_HASHLIST_H
     #include <stdbool.h>
     #include <stddef.h>
     #include <stdint.h>

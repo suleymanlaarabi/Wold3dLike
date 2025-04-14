@@ -9,11 +9,18 @@
     #define __LIB_MY__
     #include "my_getnbr.h"
     #include <stdbool.h>
+    #include <stddef.h>
     #include <sys/types.h>
     #define NOUSED __attribute__((unused))
     #define UNUSED(f) ((void) f)
     #define UNUSED2(f, f1) (((void) f), ((void) f1))
     #define UNUSED3(f, f1, f2) (((void) f), ((void) f1), ((void) f2))
+    #define SIZED_PTR(el) ((sized_ptr_t) { sizeof(el), &el })
+
+typedef struct {
+    size_t size;
+    void *ptr;
+} sized_ptr_t;
 
 int get_and_write(char *path);
 void my_str_each_line(char *str, void (*func)(char *, char *), char *include);

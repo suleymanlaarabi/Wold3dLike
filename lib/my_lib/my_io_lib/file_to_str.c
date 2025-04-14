@@ -21,5 +21,6 @@ char *file_to_str(char *path)
     content = malloc(sizeof(char) * (info.st_size + 1));
     read(fd, content, info.st_size);
     content[info.st_size] = '\0';
+    close(fd);
     return content;
 }
