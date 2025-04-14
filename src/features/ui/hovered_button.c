@@ -8,7 +8,7 @@
 #include <SFML/Graphics.h>
 #include "my.h"
 #include "engine.h"
-#include "ui_features.h"
+#include "features/ui_features.h"
 
 static void update_hovered(
     NOUSED engine_t *engine,

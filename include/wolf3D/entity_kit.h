@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** myworld
+** wolf3d
 ** File description:
 ** source file
 */

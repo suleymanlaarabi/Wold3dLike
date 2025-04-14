@@ -6,7 +6,7 @@
 */
 
 #include "engine.h"
-#include "ui_features.h"
+#include "features/ui_features.h"
 
 entity_t *create_scene_button(
     entity_t *entity,

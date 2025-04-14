@@ -1,18 +1,16 @@
 /*
 ** EPITECH PROJECT, 2025
-** myworld
+** wolf3d
 ** File description:
-** myworld program entry
+** source file
 */
 
 #ifndef __MY_ENGINE_H__
     #define __MY_ENGINE_H__
     #include <SFML/Graphics.h>
-    #include <SFML/Window/Cursor.h>
-    #include <SFML/Window/Keyboard.h>
-    #include <sys/types.h>
     #include "vec.h"
     #include "hashtable.h"
+
     #define VOID(e) (void *) e
 
     #define CREATE_TEXTURE(p) sfTexture_createFromFile(p, NULL)
@@ -85,7 +83,12 @@ typedef union {
     sfSprite *sprite;
 } entity_element_t;
 
+typedef enum {
+    TILED_SPRITE,
+} mapped_feature_t;
+
 typedef struct entity_s {
+    feature_t *mapped_features[8];
     entity_type_t type;
     entity_element_t element;
     my_vec_t features;
@@ -159,6 +162,8 @@ feature_t *create_feature(
     void *data
 );
 void free_feature(feature_t *feature);
+void map_feature(entity_t *entity, mapped_feature_t type, feature_t *feature);
+feature_t *get_mapped_feature(entity_t *entity, mapped_feature_t type);
 
 
 void free_asset_server(asset_server_t *server);

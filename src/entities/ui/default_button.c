@@ -7,7 +7,7 @@
 
 #include "engine.h"
 #include "entity_utils.h"
-#include "ui_features.h"
+#include "features/ui_features.h"
 
 entity_t *default_button(
     entity_t *entity,

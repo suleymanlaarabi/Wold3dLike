@@ -8,7 +8,7 @@
 #include "engine.h"
 #include "factory.h"
 #include "my.h"
-#include "ui_features.h"
+#include "features/ui_features.h"
 
 static void add_click_data(
     NOUSED engine_t *engine,

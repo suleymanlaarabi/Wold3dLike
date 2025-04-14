@@ -7,6 +7,7 @@
 
 #ifndef __MY_VEC_H__
     #define __MY_VEC_H__
+    #include <sys/types.h>
     #include <stdlib.h>
     #include <stdbool.h>
 
@@ -26,5 +27,18 @@ void *my_vec_get_mut(my_vec_t *vec, size_t i);
 void *my_vec_emplace(my_vec_t *vec);
 bool my_vec_remove_fast(my_vec_t *vec, size_t index);
 bool my_vec_reserve(my_vec_t *vec, size_t min_capacity);
+my_vec_t *new_vec(
+    size_t element_size,
+    size_t capacity
+);
+
+typedef my_vec_t string_t;
+
+// STRING
+char *string_as_str(string_t *str);
+void string_push_char(string_t *str, char c);
+void string_push_str(string_t *str, char *new);
+void string_concat(string_t *dest, string_t *new);
+uint string_len(string_t *str);
 
 #endif

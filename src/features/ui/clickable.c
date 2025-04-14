@@ -8,8 +8,7 @@
 #include <stdlib.h>
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
-#include "ui_features.h"
-#include "engine.h"
+#include "features/ui_features.h"
 #include "vec.h"
 #include "my.h"
 

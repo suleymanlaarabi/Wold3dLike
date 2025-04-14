@@ -7,6 +7,7 @@
 
 #include "engine.h"
 #include "entity_utils.h"
+#include "factory.h"
 #include "hashtable.h"
 #include "vec.h"
 
@@ -30,13 +31,11 @@ entity_t *entity_with_sprite_position(
     sfVector2f pos
 )
 {
-    entity_t *entity = create_sprite_entity(
-        my_vec_emplace(&scene->entities),
-        GET(engine->asset_server.textures, texture_key),
-        NULL
+    entity_t *entity = FACTORY(engine, scene,
+        factory_sprite(texture_key),
+        factory_position(pos.x, pos.y)
     );
 
-    set_position(entity, pos);
     return entity;
 }
 

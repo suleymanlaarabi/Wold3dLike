@@ -5,12 +5,11 @@
 ** source file
 */
 
+#include "assets.h"
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
-#include <engine.h>
+#include "engine.h"
 #include <stdio.h>
-#include "assets.h"
-#include "hashtable.h"
 
 asset_server_t *create_asset_server(asset_server_t *server)
 {
@@ -35,6 +34,6 @@ void add_textures(
 {
     for (size_t i = 0; ressources[i].name; ++i) {
         ht_insert(engine->asset_server.textures, (char *) ressources[i].name,
-                  sfTexture_createFromFile(ressources[i].path, ((void *)0)));
+        sfTexture_createFromFile(ressources[i].path, ((void *)0)));
     }
 }

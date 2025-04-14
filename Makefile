@@ -36,7 +36,7 @@ NAME         	= 	wolf3D
 DEBUG_NAME   	= 	debug
 TESTS_NAME   	= 	tests_wolf3D
 
-COLOR_RED		=	\e[1;31m
+COLOR_RED		=	\e[1;34m
 COLOR_GREEN		=	\e[1;32m
 COLOR_RESET		=	\e[0m
 
