@@ -8,6 +8,7 @@
 #ifndef __MY_ENGINE_H__
     #define __MY_ENGINE_H__
     #include <SFML/Graphics.h>
+    #include <SFML/System.h>
     #include "vec.h"
     #include "hashtable.h"
 
@@ -128,6 +129,7 @@ typedef struct {
 } cursor_t;
 
 typedef struct engine_s {
+    hashtable_t *entity_map;
     cursor_t available_cursor;
     scene_t *current_scene;
     hashtable_t *scenes;
@@ -139,9 +141,16 @@ typedef struct engine_s {
     my_vec_t commands_pool;
 } engine_t;
 
+typedef struct {
+    sfClock *clock;
+    engine_t *engine;
+} engine_runnable_t;
+
 engine_t *create_engine(void);
+engine_runnable_t *create_ctx_engine(void);
 void free_engine(engine_t *engine);
 void run_engine(engine_t *engine);
+void update_engine(engine_runnable_t *ctx);
 
 scene_t *create_scene(scene_update_t update);
 void free_scene(scene_t *scene);
@@ -155,6 +164,8 @@ entity_t *create_sprite_entity(
 
 );
 void free_entity(entity_t *entity);
+entity_t *get_mapped_entity(engine_t *engine, const char *key);
+void map_entity(engine_t *engine, entity_t *entity, const char *key);
 
 feature_t *create_feature(
     feature_t *feature,

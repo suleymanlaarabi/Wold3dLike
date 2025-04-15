@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <SFML/Graphics.h>
 #include "engine.h"
+#include "hashtable.h"
 #include "vec.h"
 
 entity_t *create_entity(entity_t *entity, entity_update_t update)
@@ -17,6 +18,16 @@ entity_t *create_entity(entity_t *entity, entity_update_t update)
     entity->update = update;
     entity->type = ENTITY_NONE;
     return entity;
+}
+
+void map_entity(engine_t *engine, entity_t *entity, const char *key)
+{
+    ht_insert(engine->entity_map, (char *) key, entity);
+}
+
+entity_t *get_mapped_entity(engine_t *engine, const char *key)
+{
+    return ht_get(engine->entity_map, (char *) key);
 }
 
 void free_entity(entity_t *entity)

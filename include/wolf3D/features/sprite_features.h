@@ -10,13 +10,7 @@
     #include "engine.h"
     #include <sys/types.h>
     #include <SFML/System.h>
-
-typedef struct {
-    uint cols;
-    uint rows;
-    sfVector2f size;
-    sfVector2f padding;
-} sprite_sheet_t;
+    #include "service/sprite_sheet.h"
 
 typedef struct {
     uint start;
@@ -30,9 +24,10 @@ typedef struct {
     transition_t transition;
 } sprite_sheet_animation_t;
 
-void update_sprite_sheet_animation();
-void add_sprite_sheet_animation(
-    entity_t *entity
+void update_sprite_sheet_animation(void);
+void add_tiled_animation_feature(
+    entity_t *entity,
+    sprite_sheet_t *sheet
 );
 void set_sprite_sheet_animation(
     entity_t *entity,
