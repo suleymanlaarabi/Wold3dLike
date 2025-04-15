@@ -5,7 +5,7 @@
 ** vector
 */
 
-#include "vector.h"
+#include "vectors.h"
 
 sfVector2f addition_by_float(sfVector2f original_vector, float value)
 {

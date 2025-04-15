@@ -5,7 +5,7 @@
 ** multiplication_division_operations
 */
 
-#include "vector.h"
+#include "vectors.h"
 
 sfVector2f multiplication_by_float(sfVector2f original_vector, float value)
 {
