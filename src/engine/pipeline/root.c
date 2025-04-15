@@ -21,6 +21,19 @@ static void update_mouse_pos(engine_t *engine)
     engine->mouse_pos.y = mouse_pos.y * scale_y;
 }
 
+void update_engine(engine_runnable_t *ctx)
+{
+    engine_t *engine = ctx->engine;
+
+    update_mouse_pos(engine);
+    engine->delta_time = sfTime_asSeconds(sfClock_restart(ctx->clock));
+    analyze_event(engine);
+    sfRenderWindow_clear(engine->window, sfBlack);
+    process_scene(engine, engine->current_scene);
+    process_commands(engine);
+    sfRenderWindow_display(engine->window);
+}
+
 void run_engine(engine_t *engine)
 {
     sfRenderWindow *window = engine->window;

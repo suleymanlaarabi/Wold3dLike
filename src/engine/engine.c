@@ -5,6 +5,7 @@
 ** source file
 */
 
+#include <SFML/System/Clock.h>
 #include <stdlib.h>
 #include <string.h>
 #include <SFML/Graphics.h>
@@ -27,12 +28,20 @@ engine_t *create_engine(void)
     create_asset_server(&engine->asset_server);
     engine->window = sfRenderWindow_create(
         (sfVideoMode) {1920, 1080, 32},
-        "game",
-        sfClose,
-        NULL
+        "game", sfClose, NULL
     );
+    engine->entity_map = init_table(400, NULL);
     sfRenderWindow_setFramerateLimit(engine->window, 120);
     return engine;
+}
+
+engine_runnable_t *create_ctx_engine(void)
+{
+    engine_runnable_t *ctx = malloc(sizeof(engine_runnable_t));
+
+    ctx->engine = create_engine();
+    ctx->clock = sfClock_create();
+    return ctx;
 }
 
 void free_engine(engine_t *engine)
@@ -43,6 +52,7 @@ void free_engine(engine_t *engine)
     sfCursor_destroy(engine->available_cursor.text);
     free_asset_server(&engine->asset_server);
     clear_hashtable_custom(engine->scenes, (void (*)(void *)) free_scene);
+    clear_hashtable_custom(engine->entity_map, NULL);
     my_vec_free(&engine->commands_pool);
     free(engine);
 }

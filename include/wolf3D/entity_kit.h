@@ -17,5 +17,13 @@ entity_t *create_button_entity(
     scene_t *scene,
     sfTexture *texture
 );
-
+void new_window(
+    engine_t *engine,
+    scene_t *scene
+);
+void create_map2d_entity(
+    engine_t *engine,
+    scene_t *scene,
+    const char *map_path
+);
 #endif

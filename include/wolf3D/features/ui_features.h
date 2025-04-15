@@ -19,7 +19,7 @@ typedef struct {
 } action_t;
 
 // SPRITE
-void add_animated_sprite_cheat();
+void add_animated_sprite_cheat(void);
 
 // UI
 entity_t *default_button(
