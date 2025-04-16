@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
-#include "features/ui_features.h"
+#include "ui_features.h"
 #include "vec.h"
 #include "my.h"
 
@@ -70,6 +70,24 @@ entity_t *add_clickable(
         my_vec_emplace(&entity->features),
         (void *) on_clickable_update,
         clickable_data
+    )->free_func = free;
+    return entity;
+}
+
+entity_t *add_hover(
+    entity_t *entity,
+    on_action_t on_click,
+    void *data
+)
+{
+    action_t *hover_data = malloc(sizeof(action_t));
+
+    hover_data->data = data;
+    hover_data->on_action = on_click;
+    create_feature(
+        my_vec_emplace(&entity->features),
+        (void *) on_clickable_update,
+        hover_data
     )->free_func = free;
     return entity;
 }
