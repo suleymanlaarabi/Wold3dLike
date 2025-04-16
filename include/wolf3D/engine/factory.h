@@ -18,6 +18,11 @@ typedef struct {
     void *data;
 } func_data_t;
 
+typedef struct {
+    char *mouse_on;
+    char *mouse_off;
+} hover_action_t;
+
 typedef void (*entity_factory_func_t) (
     engine_t *engine, entity_t *, void *
 );
@@ -40,5 +45,6 @@ entity_factory_t new_factory(sized_ptr_t ptr, void *func);
 entity_factory_t factory_position(float x, float y);
 entity_factory_t factory_sprite(const char *key);
 entity_factory_t factory_click(click_func_t func, void *data);
+entity_factory_t factory_hover(char *mouse_on, char *mouse_off);
 
 #endif
