@@ -26,5 +26,6 @@ float get_vector_lenght(sfVector2f vector);
 sfVector2f normalize_vector(sfVector2f vector);
 sfVector2f get_normal_vector_left(sfVector2f vector);
 sfVector2f get_normal_vector_right(sfVector2f vector);
+sfVector2f direction_from_rad_angle(float angle);
 
 #endif

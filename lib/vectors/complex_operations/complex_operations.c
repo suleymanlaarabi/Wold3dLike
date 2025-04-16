@@ -6,8 +6,7 @@
 */
 
 #include <math.h>
-#include <stdio.h>
-#include "vector.h"
+#include "vectors.h"
 
 float dot_product_vector(sfVector2f vector1, sfVector2f vector2)
 {
