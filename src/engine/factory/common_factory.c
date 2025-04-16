@@ -51,3 +51,20 @@ entity_factory_t factory_sprite(const char *key)
         .func = (void *) sprite_factory_func
     };
 }
+
+static void data_factory_func(
+    NOUSED engine_t *engine,
+    entity_t *entity,
+    void *data
+)
+{
+    entity->data = data;
+}
+
+entity_factory_t factory_entity_data(void *data)
+{
+    return (entity_factory_t) {
+        .data = data,
+        .func = data_factory_func
+    };
+}
