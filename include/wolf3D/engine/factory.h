@@ -46,5 +46,7 @@ entity_factory_t factory_position(float x, float y);
 entity_factory_t factory_sprite(const char *key);
 entity_factory_t factory_click(click_func_t func, void *data);
 entity_factory_t factory_hover(char *mouse_on, char *mouse_off);
+entity_factory_t factory_entity_data(void *data);
+entity_factory_t factory_update(entity_update_t update);
 
 #endif
