@@ -18,5 +18,4 @@ void add_tiled_feature(entity_t *entity)
     feature->update = NULL;
     feature->free_func = free;
     map_feature(entity, TILED_SPRITE, feature);
-
 }

@@ -9,7 +9,7 @@
 #include "map.h"
 #include <math.h>
 
-void update_player_position(wolf_map_t *map, Player *player)
+void update_player_position(wolf_map_t *map, player_t *player)
 {
     float next_x = player->x;
     float next_y = player->y;
@@ -32,7 +32,7 @@ void update_player_position(wolf_map_t *map, Player *player)
     }
 }
 
-void update_player_angle(Player *player)
+void update_player_angle(player_t *player)
 {
     if (sfKeyboard_isKeyPressed(sfKeyQ))
         player->angle -= ROTATION_SPEED;

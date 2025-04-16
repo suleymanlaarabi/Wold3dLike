@@ -8,7 +8,7 @@
 #ifndef __GAME_ENTITY_KIT_H__
     #define __GAME_ENTITY_KIT_H__
     #include "engine.h"
-#include "map.h"
+    #include "map.h"
     #define FOV (M_PI / 3)
     #define ROTATION_SPEED 0.05f
     #define MOVE_SPEED 2.5f
@@ -20,7 +20,7 @@ typedef struct {
     float x;
     float y;
     float angle;
-} Player;
+} player_t;
 
 entity_t *create_background_entity(
     scene_t *scene,
@@ -45,8 +45,8 @@ entity_t *create_player_entity(
     engine_t *engine,
     scene_t *scene
 );
-void update_player_position(wolf_map_t *map, Player *player);
-void update_player_angle(Player *player);
+void update_player_position(wolf_map_t *map, player_t *player);
+void update_player_angle(player_t *player);
 void render_wall_column(
     sfRenderWindow *window,
     int column,
@@ -57,6 +57,6 @@ void draw_floor_and_ceiling(sfRenderWindow *window);
 void cast_all_rays(
     wolf_map_t *map,
     sfRenderWindow *window,
-    Player *player
+    player_t *player
 );
 #endif

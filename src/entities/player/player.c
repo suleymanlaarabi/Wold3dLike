@@ -17,7 +17,7 @@ static void update_player(
     entity_t *entity
 )
 {
-    Player *player = entity->data;
+    player_t *player = entity->data;
     wolf_map_t *map = get_mapped_entity(engine, "map")->data;
 
     update_player_position(map, player);
@@ -26,16 +26,15 @@ static void update_player(
     cast_all_rays(map, engine->window, player);
 }
 
-static Player *init_player(void)
+static player_t *init_player(void)
 {
-    Player *player = malloc(sizeof(Player));
+    player_t *player = malloc(sizeof(player_t));
 
     player->x = 6 * TILE_SIZE;
     player->y = 6 * TILE_SIZE;
     player->angle = M_PI / 2;
     return player;
 }
-
 
 entity_t *create_player_entity(
     engine_t *engine,

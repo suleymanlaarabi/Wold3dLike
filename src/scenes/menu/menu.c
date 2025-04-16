@@ -39,29 +39,26 @@ entity_t *entity_sprite_with_position(
         ht_get(engine->asset_server.textures, (char *) texture_key),
         NULL
     );
+
     set_position(entity, pos);
     return entity;
 }
 
 void menu(engine_t *engine, scene_t *new)
-{   
-    FACTORY(engine, new,
-        factory_sprite("background"),
+{
+    FACTORY(engine, new, factory_sprite("background"),
         factory_position(0, 0)
     );
-    FACTORY(engine, new,
-        factory_sprite("StartButton"),
+    FACTORY(engine, new, factory_sprite("StartButton"),
         factory_position(150, 800),
         factory_hover("StartButtonHover", "StartButton"),
         factory_click((click_func_t)change_scene_on_click, "game")
     );
-    FACTORY(engine, new,
-        factory_sprite("SettingsButton"),
+    FACTORY(engine, new, factory_sprite("SettingsButton"),
         factory_position(500, 800),
         factory_hover("SettingsButtonHover", "SettingsButton")
     );
-    FACTORY(engine, new,
-        factory_sprite("QuitButton"),
+    FACTORY(engine, new, factory_sprite("QuitButton"),
         factory_position(1750, 15),
         factory_hover("QuitButtonHover", "QuitButton"),
         factory_click((void *)close_window_on_click, NULL)

@@ -17,7 +17,7 @@ void on_hover_start(
 {
     hover_action_t *action = (hover_action_t *)data;
 
-    sfSprite_setTexture(entity->element.sprite, 
+    sfSprite_setTexture(entity->element.sprite,
         GET(engine->asset_server.textures, action->mouse_on), sfTrue);
 }
 
@@ -28,7 +28,7 @@ void on_hover_end(
 {
     hover_action_t *action = (hover_action_t *)data;
 
-    sfSprite_setTexture(entity->element.sprite, 
+    sfSprite_setTexture(entity->element.sprite,
         GET(engine->asset_server.textures, action->mouse_off), sfTrue);
 }
 
@@ -44,7 +44,7 @@ static void add_hover_data(
 entity_factory_t factory_hover(char *mouse_on, char *mouse_off)
 {
     return new_factory(SIZED_PTR(((hover_action_t){
-        .mouse_on = mouse_on,
-        .mouse_off = mouse_off
+        mouse_on,
+        mouse_off
     })), add_hover_data);
 }

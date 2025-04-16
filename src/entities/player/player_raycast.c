@@ -11,7 +11,7 @@
 
 float cast_single_ray(
     wolf_map_t *map,
-    Player *player,
+    player_t *player,
     float ray_angle
 )
 {
@@ -29,7 +29,6 @@ float cast_single_ray(
         map_x = ray_x / TILE_SIZE;
         map_y = ray_y / TILE_SIZE;
     } while (!is_wall(map, map_x, map_y));
-
     dx = ray_x - player->x;
     dy = ray_y - player->y;
     return sqrtf(dx * dx + dy * dy);
@@ -38,7 +37,7 @@ float cast_single_ray(
 void cast_all_rays(
     wolf_map_t *map,
     sfRenderWindow *window,
-    Player *player
+    player_t *player
 )
 {
     float ray_angle = player->angle - (FOV / 2);
