@@ -9,6 +9,7 @@
     #define __MY_ENGINE_H__
     #include <SFML/Graphics.h>
     #include <SFML/System.h>
+    #include <SFML/Window/Event.h>
     #include "vec.h"
     #include "hashtable.h"
 
@@ -139,6 +140,7 @@ typedef struct engine_s {
     sfVector2i mouse_pos;
     bool mouse_left;
     my_vec_t commands_pool;
+    sfEvent evt;
 } engine_t;
 
 typedef struct {
@@ -146,7 +148,7 @@ typedef struct {
     engine_t *engine;
 } engine_runnable_t;
 
-engine_t *create_engine(void);
+engine_t *create_engine(char *title);
 engine_runnable_t *create_ctx_engine(void);
 void free_engine(engine_t *engine);
 void run_engine(engine_t *engine);
