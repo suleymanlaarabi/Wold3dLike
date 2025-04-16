@@ -22,19 +22,18 @@ static void check_key_pressed(engine_t *engine, sfEvent *evt)
 
 void analyze_event(engine_t *engine)
 {
-    sfEvent evt;
     sfRenderWindow *window = engine->window;
 
     engine->mouse_left = false;
-    while (sfRenderWindow_pollEvent(window, &evt)) {
-        if (evt.type == sfEvtClosed) {
+    while (sfRenderWindow_pollEvent(window, &engine->evt)) {
+        if (engine->evt.type == sfEvtClosed) {
             sfRenderWindow_close(window);
             continue;
         }
-        if (evt.type == sfEvtMouseButtonReleased) {
+        if (engine->evt.type == sfEvtMouseButtonReleased) {
             engine->mouse_left = true;
             continue;
         }
-        check_key_pressed(engine, &evt);
+        check_key_pressed(engine, &engine->evt);
     }
 }

@@ -7,20 +7,26 @@
 
 #ifndef __MY_ENGINE_ASSETS_H__
     #define __MY_ENGINE_ASSETS_H__
-    #include "engine.h"
     #define RES_ENTRY const resource_entry_t textures[]
     #define TEXTURES_ARRAY(...) RES_ENTRY = { __VA_ARGS__, {NULL, NULL} }
-
+    #include <stdio.h>
 
 // Represent an entry of res can be added in the table
 typedef struct {
-    const char *name;
+    const char *key;
     const char *path;
 } resource_entry_t;
 
-void add_textures(
-    struct engine_s *engine,
-    const resource_entry_t *ressources
-);
+static const resource_entry_t assets_table[] = {
+    {"background", "./assets/ui/Background.png"},
+    {"gun", "./assets/m4.png"},
+    {"StartButton", "./assets/ui/Start.png"},
+    {"StartButtonHover", "./assets/ui/hover/StartHover.png"},
+    {"SettingsButton", "./assets/ui/Settings.png"},
+    {"SettingsButtonHover", "./assets/ui/hover/SettingsHover.png"},
+    {"QuitButton", "./assets/ui/QuitButton.png"},
+    {"QuitButtonHover", "./assets/ui/hover/QuitButtonHover.png"},
+    {NULL, NULL}
+};
 
 #endif

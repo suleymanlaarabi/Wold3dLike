@@ -8,6 +8,19 @@
 #ifndef __GAME_ENTITY_KIT_H__
     #define __GAME_ENTITY_KIT_H__
     #include "engine.h"
+    #include "map.h"
+    #define FOV (M_PI / 3)
+    #define ROTATION_SPEED 0.05f
+    #define MOVE_SPEED 2.5f
+    #define WINDOW_WIDTH 1920.
+    #define WINDOW_HEIGHT 1080.
+    #define NUM_RAYS WINDOW_WIDTH
+
+typedef struct {
+    float x;
+    float y;
+    float angle;
+} player_t;
 
 entity_t *create_background_entity(
     scene_t *scene,
@@ -26,8 +39,6 @@ void create_map2d_entity(
     scene_t *scene,
     const char *map_path
 );
-<<<<<<< Updated upstream
-=======
 
 // Player
 entity_t *create_player_entity(
@@ -48,9 +59,5 @@ void cast_all_rays(
     sfRenderWindow *window,
     player_t *player
 );
-entity_t *create_player_view_entity(
-    engine_t *engine,
-    scene_t *scene
-);
->>>>>>> Stashed changes
+
 #endif

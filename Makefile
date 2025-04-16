@@ -13,7 +13,8 @@ BUILD_DEBUG 	=	build-debug
 BUILD_TESTS 	=	build-tests
 INCLUDE_DIRS	=	include include/wolf3D include/wolf3D/engine \
 					include/my_vec include/my_lib include/my_hashtable \
-					include/my_array
+					include/my_array include/wolf3D/service \
+					include/wolf3D/features
 
 SRC          	=	$(shell find $(SRC_DIR) -name "*.c")
 TESTS        	=	$(shell find . -name "*.c" ! -name "main.c")
@@ -28,7 +29,7 @@ CC           	= 	gcc
 INCLUDE      	= 	$(INCLUDE_DIRS:%=-I%)
 CFLAGS       	= 	-Wall -Wextra -lm $(INCLUDE) -lcsfml-audio \
 					-lcsfml-graphics -lcsfml-window -lcsfml-network \
-					-lcsfml-system
+					-lcsfml-system -Wno-unused-function
 DEBUG_FLAGS  	= 	-fsanitize=address -g3 $(CFLAGS)
 TEST_FLAGS   	= 	$(CFLAGS) --coverage -lgcov -lcriterion
 

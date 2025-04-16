@@ -9,6 +9,7 @@
     #define __GAME_MAP_H_
     #include <sys/types.h>
     #include <stdbool.h>
+    #define TILE_SIZE 64
 
 typedef struct {
     int len_x;
@@ -19,5 +20,7 @@ typedef struct {
 bool load_map_from_file(wolf_map_t *map, const char *path);
 bool save_map_file(wolf_map_t *map, const char *path);
 void free_wolf_map(wolf_map_t *map);
+
+bool is_wall(wolf_map_t *map, int x, int y);
 
 #endif

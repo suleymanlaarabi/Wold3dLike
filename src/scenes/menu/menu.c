@@ -10,7 +10,9 @@
 #include "hashtable.h"
 #include "vec.h"
 #include "entity_utils.h"
-#include <SFML/Graphics.h>
+#include <SFML/Graphics/RenderWindow.h>
+#include <SFML/System/Vector2.h>
+#include <stdio.h>
 #include <string.h>
 
 void close_window_on_click(engine_t *engine)
@@ -44,15 +46,13 @@ entity_t *entity_sprite_with_position(
 
 void menu(engine_t *engine, scene_t *new)
 {
-    FACTORY(engine, new,
-        factory_sprite("background"),
+    FACTORY(engine, new, factory_sprite("background"),
         factory_position(0, 0)
     );
-    FACTORY(engine, new,
-        factory_sprite("StartButton"),
+    FACTORY(engine, new, factory_sprite("StartButton"),
         factory_position(150, 800),
         factory_hover("StartButtonHover", "StartButton"),
-        factory_click((click_func_t) change_scene_on_click, "game")
+        factory_click((click_func_t)change_scene_on_click, "game")
     );
     FACTORY(engine, new, factory_sprite("SettingsButton"),
         factory_position(500, 800),

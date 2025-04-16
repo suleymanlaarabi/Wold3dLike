@@ -7,18 +7,18 @@
 
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/Texture.h>
+#include <stddef.h>
 #include "engine.h"
 #include "scene.h"
 
 int main(void)
 {
-    engine_t *engine = create_engine();
+    engine_t *engine = create_engine("The Wolf3D");
 
-    ADD_TEXTURE(engine, background, "./assets/ui/Background.png");
-    ADD_TEXTURE(engine, gun, "./assets/m4.png");
     BUILD_SCENE(engine, game);
     BUILD_SCENE(engine, menu);
-    SET_SCENE(engine, game);
+    SET_SCENE(engine, menu);
     run_engine(engine);
     return 0;
 }

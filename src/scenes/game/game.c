@@ -14,7 +14,6 @@ void game(engine_t *engine, scene_t *new)
 {
     entity_t *map_xyentity = create_entity(my_vec_emplace(&new->entities), NULL);
     create_player_entity(engine, new);
-    create_player_view_entity(engine, new);
     wolf_map_t map = {
         .len_x = 16,
         .len_y = 16,
