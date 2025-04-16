@@ -8,6 +8,19 @@
 #ifndef __GAME_ENTITY_KIT_H__
     #define __GAME_ENTITY_KIT_H__
     #include "engine.h"
+    #define MOVE_SPEED
+    #define FOV (M_PI / 3)
+    #define ROTATION_SPEED 0.05f
+    #define MOVE_SPEED 2.5f
+    #define WINDOW_WIDTH 1920
+    #define WINDOW_HEIGHT 1080
+    #define NUM_RAYS WINDOW_WIDTH
+
+typedef struct {
+    float x;
+    float y;
+    float angle;
+} Player;
 
 entity_t *create_background_entity(
     scene_t *scene,

@@ -5,8 +5,8 @@
 ** source file
 */
 
-#include <stdio.h>
 #include <SFML/Graphics.h>
+#include <stdlib.h>
 #include "engine.h"
 #include "hashtable.h"
 #include "vec.h"

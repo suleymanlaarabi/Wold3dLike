@@ -9,6 +9,7 @@
     #define __GAME_MAP_H_
     #include <sys/types.h>
     #include <stdbool.h>
+    #define TILE_SIZE 64
 
 typedef struct {
     int len_x;
