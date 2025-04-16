@@ -36,6 +36,6 @@ void menu(engine_t *engine, scene_t *new)
 {
     FACTORY(engine, new,
         factory_sprite("background"),
-        factory_position(100, 100)
+        factory_position(0, 0)
     );
 }

@@ -8,6 +8,7 @@
 #include "engine.h"
 #include "map.h"
 #include "entity_kit.h"
+#include <stdio.h>
 #include <string.h>
 #include <math.h>
 
@@ -186,8 +187,4 @@ void game(engine_t *engine, scene_t *new)
         }
         printf("\n");
     }
-
-    // FACTORY(engine, new,
-    //     factory_sprite("gun")
-    // );
 }
