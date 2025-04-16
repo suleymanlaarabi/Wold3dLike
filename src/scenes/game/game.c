@@ -99,14 +99,13 @@ float cast_single_ray(wolf_map_t *map, Player player, float ray_angle, sfRenderW
     float dx = 0.0;
     float dy = 0.0;
 
-    while (1) {
+    do {
         ray_x += cos(ray_angle) * step;
         ray_y += sin(ray_angle) * step;
         map_x = ray_x / TILE_SIZE;
         map_y = ray_y / TILE_SIZE;
-        if (is_wall(map, map_x, map_y))
-            break;
-    }
+    } while (!is_wall(map, map_x, map_y));
+
     dx = ray_x - player.x;
     dy = ray_y - player.y;
     return sqrtf(dx * dx + dy * dy);
