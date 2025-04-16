@@ -25,7 +25,7 @@ static void *get(hashelement_t *list, uint32_t hash_value)
 
 uint32_t ht_insert(
     hashtable_t *ht,
-    char *key,
+    const char *key,
     void *value
 )
 {

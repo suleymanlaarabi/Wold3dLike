@@ -10,11 +10,19 @@
 #include <string.h>
 #include <SFML/Graphics.h>
 #include <SFML/Window.h>
+#include "assets.h"
 #include "hashtable.h"
 #include "engine.h"
 #include "vec.h"
 
-engine_t *create_engine(void)
+void create_textures(engine_t *engine)
+{
+    for (size_t i = 0; assets_table[i].key; i++)
+        ht_insert(engine->asset_server.textures, assets_table[i].key,
+    sfTexture_createFromFile(assets_table[i].path, NULL));
+}
+
+engine_t *create_engine(char *title)
 {
     engine_t *engine = malloc(sizeof(engine_t));
 
@@ -28,10 +36,11 @@ engine_t *create_engine(void)
     create_asset_server(&engine->asset_server);
     engine->window = sfRenderWindow_create(
         (sfVideoMode) {1920, 1080, 32},
-        "game", sfClose, NULL
+        title, sfClose, NULL
     );
     engine->entity_map = init_table(400, NULL);
     sfRenderWindow_setFramerateLimit(engine->window, 120);
+    create_textures(engine);
     return engine;
 }
 
@@ -39,7 +48,7 @@ engine_runnable_t *create_ctx_engine(void)
 {
     engine_runnable_t *ctx = malloc(sizeof(engine_runnable_t));
 
-    ctx->engine = create_engine();
+    ctx->engine = create_engine("Debug");
     ctx->clock = sfClock_create();
     return ctx;
 }
