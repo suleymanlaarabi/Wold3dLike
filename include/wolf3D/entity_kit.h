@@ -26,4 +26,31 @@ void create_map2d_entity(
     scene_t *scene,
     const char *map_path
 );
+<<<<<<< Updated upstream
+=======
+
+// Player
+entity_t *create_player_entity(
+    engine_t *engine,
+    scene_t *scene
+);
+void update_player_position(wolf_map_t *map, player_t *player);
+void update_player_angle(player_t *player);
+void render_wall_column(
+    sfRenderWindow *window,
+    int column,
+    float wall_height,
+    sfColor color
+);
+void draw_floor_and_ceiling(sfRenderWindow *window);
+void cast_all_rays(
+    wolf_map_t *map,
+    sfRenderWindow *window,
+    player_t *player
+);
+entity_t *create_player_view_entity(
+    engine_t *engine,
+    scene_t *scene
+);
+>>>>>>> Stashed changes
 #endif

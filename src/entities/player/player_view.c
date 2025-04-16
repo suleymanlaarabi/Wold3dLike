@@ -1,0 +1,52 @@
+/*
+** EPITECH PROJECT, 2024
+** wolf3d
+** File description:
+** source file
+*/
+
+#include "engine.h"
+#include "factory.h"
+#include "my.h"
+#include "sprite_features.h"
+#include <SFML/Window/Keyboard.h>
+#include <SFML/Window/Mouse.h>
+
+static void player_view_update(
+    NOUSED engine_t *engine,
+    entity_t *entity
+)
+{
+    if (sfKeyboard_isKeyPressed(sfKeySpace)) {
+        set_entity_transition(entity, &(transition_t) {
+            .duration = 0.05,
+            .start = 0,
+            .end = 4,
+            .loop = false,
+        });
+    }
+}
+
+entity_t *create_player_view_entity(
+    engine_t *engine,
+    scene_t *scene
+)
+{
+    entity_t *entity = FACTORY(engine, scene,
+        factory_sprite("gun"),
+        factory_position(550, 600),
+        factory_update(player_view_update),
+        factory_tiles_animation(&(sprite_sheet_animation_t) {
+            .transition = {0},
+            .layout = {
+                .size = {.x = 1550, .y = 1550},
+                .cols = 4,
+                .rows = 1,
+                .padding = {0}
+            },
+            .index = 0
+        })
+    );
+
+    return entity;
+}
