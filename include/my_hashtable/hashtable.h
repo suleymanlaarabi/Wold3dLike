@@ -39,7 +39,7 @@ hashtable_t *new_hashtable(
     uint32_t len
 );
 void delete_hashtable(hashtable_t *ht);
-uint32_t ht_insert(hashtable_t *ht, char *key, void *value);
+uint32_t ht_insert(hashtable_t *ht, const char *key, void *value);
 uint32_t ht_delete(hashtable_t *ht, char *key);
 char *ht_search(hashtable_t *ht, char *key);
 void *ht_get(hashtable_t *ht, char *key);
