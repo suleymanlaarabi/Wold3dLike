@@ -30,6 +30,17 @@ static void on_hover_entity(
     }
 }
 
+static void free_action(
+    action_t *action_data
+)
+{
+    if (!action_data)
+        return;
+    if (action_data->data)
+        free(action_data->data);
+    free(action_data);
+}
+
 entity_t *add_hovered_func(
     entity_t *entity,
     on_action_t on_hovered,
@@ -47,6 +58,6 @@ entity_t *add_hovered_func(
         my_vec_emplace(&entity->features),
         (void *) on_hover_entity,
         action_data
-    )->free_func = free;
+    )->free_func = (void *) free_action;
     return entity;
 }

@@ -9,6 +9,7 @@
 #include "factory.h"
 #include "my.h"
 #include "sprite_features.h"
+#include <SFML/Audio/Music.h>
 #include <SFML/Window/Keyboard.h>
 #include <SFML/Window/Mouse.h>
 
@@ -17,13 +18,14 @@ static void player_view_update(
     entity_t *entity
 )
 {
-    if (sfKeyboard_isKeyPressed(sfKeySpace)) {
+    if (engine->mouse_left) {
         set_entity_transition(entity, &(transition_t) {
             .duration = 0.05,
             .start = 0,
             .end = 4,
             .loop = false,
         });
+        sfMusic_play(GET_SOUND(engine, gun_shot));
     }
 }
 

@@ -9,7 +9,7 @@
     #define __MY_ENGINE_FACTORY_H__
     #include "engine.h"
     #include "my.h"
-#include "sprite_features.h"
+    #include "sprite_features.h"
     #define FACTORY_NULL ((entity_factory_t) { .data = NULL })
     #define FACTORY(e, s, ...) entity_factory(e, s, __VA_ARGS__, FACTORY_NULL)
     #define FUNC_DATA(f, d) ((func_data_t) {func = f, .data = d})
