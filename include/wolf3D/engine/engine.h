@@ -12,7 +12,8 @@
     #include <SFML/Window/Event.h>
     #include "vec.h"
     #include "hashtable.h"
-
+    #define TO_RAD(x) (0.017453292f * (x))
+    #define TO_DEG(x) ((x) * 57.295779513f)
     #define VOID(e) (void *) e
 
     #define CREATE_TEXTURE(p) sfTexture_createFromFile(p, NULL)

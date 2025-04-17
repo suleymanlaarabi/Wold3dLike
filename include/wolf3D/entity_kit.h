@@ -59,4 +59,8 @@ void cast_all_rays(
     sfRenderWindow *window,
     player_t *player
 );
+entity_t *create_player_view_entity(
+    engine_t *engine,
+    scene_t *scene
+);
 #endif

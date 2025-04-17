@@ -46,5 +46,6 @@ entity_t *create_player_entity(
         factory_update(update_player)
     );
 
+    entity->free_func = free;
     return entity;
 }

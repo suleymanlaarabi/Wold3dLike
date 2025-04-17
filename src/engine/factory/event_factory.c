@@ -17,6 +17,7 @@ static void add_click_data(
 )
 {
     add_clickable(entity, func_data->func, func_data->data);
+    free(func_data);
 }
 
 entity_factory_t factory_click(click_func_t func, void *data)

@@ -16,6 +16,7 @@ int main(void)
 {
     engine_t *engine = create_engine("The Wolf3D");
 
+    ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
     BUILD_SCENE(engine, game);
     BUILD_SCENE(engine, menu);
     SET_SCENE(engine, menu);

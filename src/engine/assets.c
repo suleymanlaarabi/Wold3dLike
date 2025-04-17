@@ -9,7 +9,6 @@
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
 #include "engine.h"
-#include <stdio.h>
 
 asset_server_t *create_asset_server(asset_server_t *server)
 {
