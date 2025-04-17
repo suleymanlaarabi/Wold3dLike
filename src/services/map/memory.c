@@ -14,4 +14,5 @@ void free_wolf_map(wolf_map_t *map)
         free(map->map[y]);
     }
     free(map->map);
+    free(map);
 }
