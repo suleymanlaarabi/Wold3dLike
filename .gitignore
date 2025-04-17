@@ -3,7 +3,6 @@ coding-style-reports.log
 .cache/
 compile_commands.json
 a.out
-tests
 tester.sh
 *.o
 *.a
