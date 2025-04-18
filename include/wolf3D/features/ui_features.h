@@ -50,7 +50,8 @@ entity_t *add_clickable(
     void *data
 );
 entity_t *add_bouncing_func(
-    entity_t *entity
+    entity_t *entity,
+    float *scale_factor
 );
 
 #endif

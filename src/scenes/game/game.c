@@ -10,6 +10,10 @@
 #include "map.h"
 #include "entity_kit.h"
 #include "scene_utils.h"
+#include "factory_position.h"
+#include "factory_sprite.h"
+#include "factory_hover.h"
+#include "factory_click.h"
 #include <string.h>
 
 static void game_start(void)
@@ -31,7 +35,7 @@ void game(engine_t *engine, scene_t *new)
     });
     new->start = (void *) game_start;
     FACTORY(engine, new, factory_sprite("QuitButton"),
-        factory_position(85, 85),
+        factory_position(85, 85, 0),
         factory_hover("QuitButtonHover", "QuitButton"),
         factory_click((click_func_t) change_scene_on_click, "menu")
     );

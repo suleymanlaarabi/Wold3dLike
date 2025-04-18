@@ -9,6 +9,8 @@
 #include "engine.h"
 #include "entity_kit.h"
 #include "factory.h"
+#include "factory_update.h"
+#include "factory_entity_data.h"
 #include "my.h"
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/CircleShape.h>

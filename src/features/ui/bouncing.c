@@ -13,10 +13,10 @@
 #include "vec.h"
 
 void increase_decrease_scale(sfVector2f scale,
-    sfVector2f origin_scale, int *scale_direction)
+    sfVector2f origin_scale, int *scale_direction, float scale_factor)
 {
-    if (scale.x > (origin_scale.x * 1.04) ||
-        scale.y > (origin_scale.y * 1.04))
+    if (scale.x > (origin_scale.x * scale_factor) ||
+        scale.y > (origin_scale.y * scale_factor))
         *scale_direction = 0;
     if (scale.x < (origin_scale.x) || scale.y < (origin_scale.y))
         *scale_direction = 1;
@@ -24,15 +24,17 @@ void increase_decrease_scale(sfVector2f scale,
 
 static void on_bouncing_entity(
     engine_t *engine,
-    entity_t *entity
+    entity_t *entity,
+    void *data
 )
 {
+    float scale_factor = *(float *)data;
     sfVector2f scale = sfSprite_getScale(entity->element.sprite);
     sfVector2f origin_scale = (sfVector2f){1, 1};
     sfSprite *sprite = entity->element.sprite;
     static int scale_direction = 0;
 
-    increase_decrease_scale(scale, origin_scale, &scale_direction);
+    increase_decrease_scale(scale, origin_scale, &scale_direction, scale_factor);
     if (!scale_direction)
         sfSprite_setScale(sprite,
             (sfVector2f){scale.x -(0.1 * engine->delta_time),
@@ -55,19 +57,14 @@ static void free_action(
 }
 
 entity_t *add_bouncing_func(
-    entity_t *entity
+    entity_t *entity,
+    float *scale_factor
 )
 {
-    action_t *action_data = malloc(sizeof(action_t));
-
-    action_data->on_action = NULL;
-    action_data->data = NULL;
-    action_data->on_end = NULL;
-    action_data->state = false;
     create_feature(
         my_vec_emplace(&entity->features),
         (void *) on_bouncing_entity,
-        action_data
-    )->free_func = (void *) free_action;
+        scale_factor
+    )->free_func = (void *) free;
     return entity;
 }

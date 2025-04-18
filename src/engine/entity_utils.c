@@ -5,6 +5,7 @@
 ** source file
 */
 
+#include <SFML/Graphics/Rect.h>
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/System.h>
 #include <SFML/System/Vector2.h>
@@ -12,13 +13,16 @@
 
 entity_t *set_position(entity_t *entity, sfVector2f pos)
 {
+    sfSprite_setPosition(entity->element.sprite, pos);
+    return entity;
+}
+
+entity_t *set_origin(entity_t *entity)
+{
     sfIntRect sprite_rect = sfSprite_getTextureRect(entity->element.sprite);
 
-    sfSprite_setOrigin(
-        entity->element.sprite,
-        VECF(sprite_rect.width / 2, sprite_rect.height / 2)
-    );
-    sfSprite_setPosition(entity->element.sprite, pos);
+    sfSprite_setOrigin(entity->element.sprite, (sfVector2f){(float)sprite_rect.width / 2,
+        (float)sprite_rect.height / 2});
     return entity;
 }
 

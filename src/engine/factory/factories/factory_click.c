@@ -6,7 +6,7 @@
 */
 
 #include "engine.h"
-#include "factory.h"
+#include "factory_click.h"
 #include "my.h"
 #include "features/ui_features.h"
 

@@ -8,7 +8,8 @@
 #include "engine.h"
 #include "player.h"
 #include "entity_kit.h"
-#include "factory.h"
+#include "factory_update.h"
+#include "factory_entity_data.h"
 #include "map.h"
 #include "raycast.h"
 #include <SFML/Graphics/Types.h>

@@ -25,5 +25,6 @@ entity_t *entity_with_sprite_position(
 
 entity_t *set_position(entity_t *entity, sfVector2f pos);
 entity_t *set_scale(entity_t *entity, sfVector2f scale);
+entity_t *set_origin(entity_t *entity);
 
 #endif
