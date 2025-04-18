@@ -14,8 +14,10 @@ entity_t *set_position(entity_t *entity, sfVector2f pos)
 {
     sfIntRect sprite_rect = sfSprite_getTextureRect(entity->element.sprite);
 
-    sfSprite_setOrigin(entity->element.sprite, (sfVector2f){(float)sprite_rect.width / 2,
-        (float)sprite_rect.height / 2});
+    sfSprite_setOrigin(
+        entity->element.sprite,
+        VECF(sprite_rect.width / 2, sprite_rect.height / 2)
+    );
     sfSprite_setPosition(entity->element.sprite, pos);
     return entity;
 }
