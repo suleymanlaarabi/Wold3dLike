@@ -5,13 +5,16 @@
 ** source file
 */
 
-#include "engine.h"
-#include "factory.h"
-#include "my.h"
-#include "sprite_features.h"
 #include <SFML/Audio/Music.h>
 #include <SFML/Window/Keyboard.h>
 #include <SFML/Window/Mouse.h>
+#include "factory_tiles_animation.h"
+#include "factory_update.h"
+#include "factory_position.h"
+#include "sprite_features.h"
+#include "factory_sprite.h"
+#include "engine.h"
+#include "my.h"
 
 static void player_view_update(
     NOUSED engine_t *engine,
@@ -37,7 +40,7 @@ entity_t *create_player_view_entity(
 {
     entity_t *entity = FACTORY(engine, scene,
         factory_sprite("gun"),
-        factory_position(550, 600),
+        factory_position(550, 600, 0),
         factory_update(player_view_update),
         factory_tiles_animation(&(sprite_sheet_animation_t) {
             .transition = {0},
