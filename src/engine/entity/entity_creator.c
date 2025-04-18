@@ -7,7 +7,8 @@
 
 #include "engine.h"
 #include "entity_utils.h"
-#include "factory.h"
+#include "factory_sprite.h"
+#include "factory_position.h"
 #include "hashtable.h"
 #include "vec.h"
 
@@ -33,7 +34,7 @@ entity_t *entity_with_sprite_position(
 {
     entity_t *entity = FACTORY(engine, scene,
         factory_sprite(texture_key),
-        factory_position(pos.x, pos.y)
+        factory_position(pos.x, pos.y, 0)
     );
 
     return entity;
