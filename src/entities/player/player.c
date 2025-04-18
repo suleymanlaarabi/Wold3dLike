@@ -6,9 +6,12 @@
 */
 
 #include "engine.h"
+#include "player.h"
 #include "entity_kit.h"
 #include "factory.h"
 #include "map.h"
+#include "raycast.h"
+#include <SFML/Graphics/Types.h>
 #include <math.h>
 #include <stdlib.h>
 
@@ -22,16 +25,17 @@ static void update_player(
 
     update_player_position(map, player);
     update_player_angle(player);
-    draw_floor_and_ceiling(engine->window);
-    cast_all_rays(map, engine->window, player);
+    draw_floor_and_ceiling(&player->renderer);
+    cast_player_rays(map, player);
 }
 
-static player_t *init_player(void)
+static player_t *init_player(sfRenderWindow *window)
 {
     player_t *player = malloc(sizeof(player_t));
 
-    player->x = 6 * TILE_SIZE;
-    player->y = 6 * TILE_SIZE;
+    init_wall_renderer(&player->renderer, window);
+    player->x = 1.1 * TILE_SIZE;
+    player->y = 1.1 * TILE_SIZE;
     player->angle = M_PI / 2;
     return player;
 }
@@ -42,10 +46,11 @@ entity_t *create_player_entity(
 )
 {
     entity_t *entity = FACTORY(engine, scene,
-        factory_entity_data(init_player()),
+        factory_entity_data(init_player(engine->window)),
         factory_update(update_player)
     );
 
     entity->free_func = free;
+    map_entity(engine, entity, "player");
     return entity;
 }
