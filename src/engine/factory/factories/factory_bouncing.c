@@ -7,18 +7,20 @@
 
 #include "engine.h"
 #include "factory.h"
+#include "factory_bouncing.h"
 #include "my.h"
 #include "features/ui_features.h"
 
 static void add_bouncing_data(
     NOUSED engine_t *engine,
-    entity_t *entity
+    entity_t *entity,
+    float *scale_factor
 )
 {
-    add_bouncing_func(entity);
+    add_bouncing_func(entity, scale_factor);
 }
 
-entity_factory_t factory_bouncing(void)
+entity_factory_t factory_bouncing(float scale_factor)
 {
-    return new_factory((sized_ptr_t){0}, add_bouncing_data);
+    return new_factory(SIZED_PTR(scale_factor), add_bouncing_data);
 }
