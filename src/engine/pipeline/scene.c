@@ -17,7 +17,12 @@ static void update_prev_scene(
     if (old_scene != engine->current_scene) {
         sfRenderWindow_setMouseCursor(
             engine->window, engine->available_cursor.normal);
+        if (engine->current_scene->start)
+            engine->current_scene->start(engine, engine->current_scene);
         old_scene = engine->current_scene;
+        if (old_scene->exit) {
+            old_scene->exit(engine, old_scene);
+        }
     }
 }
 
@@ -28,7 +33,7 @@ void process_scene(engine_t *engine, scene_t *scene)
     sfRenderWindow *window = engine->window;
 
     if (scene->update)
-        scene->update(engine);
+        scene->update(engine, scene);
     for (size_t i = 0; i < len; i++) {
         process_entity(engine, window, &entities[i]);
     }

@@ -30,7 +30,7 @@
     #define GET_SOUND(e, p) GET(e->asset_server.sounds, #p)
     #define GET_FONT(e, p) GET(e->asset_server.fonts, #p)
     #define NEXT_ENTITY(scene) my_vec_emplace(&scene->entities)
-    #define VECF(x, y) ((sfVector2f) {x, y})
+    #define VECF(x, y) ((sfVector2f) {(float) x, (float) y})
     #define ENTITY(s) NEXT_ENTITY(s)
     #define VECPUSH(t, e, ...) my_vec_push(&e, &(t) __VA_ARGS__ )
     #define VP VECPUSH
@@ -63,8 +63,9 @@ typedef void (*feature_update_t)(
     struct entity_s *,
     void *
 );
-typedef void (*scene_update_t)(
-    struct engine_s *
+typedef void (*scene_func_t)(
+    struct engine_s *,
+    struct scene_s *scene
 );
 typedef void (*entity_update_t)(
     struct engine_s *,
@@ -113,7 +114,9 @@ typedef struct {
 typedef struct scene_s {
     my_vec_t entities;
     my_vec_t events_list[sfKeyCount];
-    scene_update_t update;
+    scene_func_t update;
+    scene_func_t start;
+    scene_func_t exit;
     void *data;
     free_t free_func;
 } scene_t;
@@ -155,7 +158,7 @@ void free_engine(engine_t *engine);
 void run_engine(engine_t *engine);
 void update_engine(engine_runnable_t *ctx);
 
-scene_t *create_scene(scene_update_t update);
+scene_t *create_scene(scene_func_t update);
 void free_scene(scene_t *scene);
 void add_scene(add_scene_t scene_builder, char *key, engine_t *engine);
 

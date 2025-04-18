@@ -14,7 +14,7 @@ BUILD_TESTS 	=	build-tests
 INCLUDE_DIRS	=	include include/wolf3D include/wolf3D/engine \
 					include/my_vec include/my_lib include/my_hashtable \
 					include/my_array include/wolf3D/service \
-					include/wolf3D/features
+					include/wolf3D/features include/wolf3D/scene
 
 SRC          	=	$(shell find $(SRC_DIR) -name "*.c")
 TESTS        	=	$(shell find . -name "*.c" ! -name "main.c")

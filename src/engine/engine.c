@@ -5,7 +5,6 @@
 ** source file
 */
 
-#include <SFML/System/Clock.h>
 #include <stdlib.h>
 #include <string.h>
 #include <SFML/Graphics.h>
