@@ -25,6 +25,7 @@ static void player_view_update(
             .end = 4,
             .loop = false,
         });
+        sfMusic_stop(GET_SOUND(engine, gun_shot));
         sfMusic_play(GET_SOUND(engine, gun_shot));
     }
 }
