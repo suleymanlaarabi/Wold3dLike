@@ -13,6 +13,6 @@ void *alloc_struct(sized_ptr_t *ptr)
 {
     void *st = malloc(ptr->size);
 
-    mempcpy(st, ptr->ptr, ptr->size);
+    memcpy(st, ptr->ptr, ptr->size);
     return st;
 }
