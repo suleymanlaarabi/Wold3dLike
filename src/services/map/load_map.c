@@ -23,7 +23,7 @@ wolf_map_t *read_map(const char *filename)
     map = malloc(sizeof(wolf_map_t));
     fread(&map->len_x, sizeof(int), 1, file);
     fread(&map->len_y, sizeof(int), 1, file);
-    map->map = malloc(sizeof(int*) * map->len_y);
+    map->map = malloc(sizeof(int *) * map->len_y);
     for (int i = 0; i < map->len_y; i++) {
         map->map[i] = malloc(sizeof(int) * map->len_x);
         fread(map->map[i], sizeof(int), map->len_x, file);

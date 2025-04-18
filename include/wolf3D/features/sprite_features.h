@@ -8,7 +8,7 @@
 #ifndef __WOLF_SPRITE_FEATURE_H__
     #define __WOLF_SPRITE_FEATURE_H__
     #include "engine.h"
-#include "sprite_sheet.h"
+    #include "sprite_sheet.h"
     #include <sys/types.h>
     #include <SFML/System.h>
 

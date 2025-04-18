@@ -6,8 +6,12 @@
 */
 
 #include <SFML/Audio/Music.h>
+#include <SFML/Graphics/Sprite.h>
+#include <SFML/Graphics/Types.h>
+#include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
 #include <SFML/Window/Mouse.h>
+#include <math.h>
 #include "factory_tiles_animation.h"
 #include "factory_update.h"
 #include "factory_position.h"
@@ -16,11 +20,23 @@
 #include "engine.h"
 #include "my.h"
 
+#define SPEED 5.
+#define AMPL 10.
+
+static void update_gun_pos(float delta_time, sfSprite *sprite)
+{
+    static float y = 0;
+
+    y += delta_time * SPEED;
+    sfSprite_setPosition(sprite, VECF(775, 600 + (sinf(y) * AMPL)));
+}
+
 static void player_view_update(
     NOUSED engine_t *engine,
     entity_t *entity
 )
 {
+    update_gun_pos(engine->delta_time, entity->element.sprite);
     if (engine->mouse_left) {
         set_entity_transition(entity, &(transition_t) {
             .duration = 0.05,
@@ -40,7 +56,7 @@ entity_t *create_player_view_entity(
 {
     entity_t *entity = FACTORY(engine, scene,
         factory_sprite("gun"),
-        factory_position(550, 600, 0),
+        factory_position(775, 600, 0),
         factory_update(player_view_update),
         factory_tiles_animation(&(sprite_sheet_animation_t) {
             .transition = {0},

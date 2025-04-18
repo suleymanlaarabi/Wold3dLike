@@ -14,7 +14,9 @@ void set_entity_transition(
     transition_t *transition
 )
 {
-    sprite_sheet_animation_t *sheet = get_mapped_feature(entity, TILED_SPRITE)->data;
+    sprite_sheet_animation_t *sheet = get_mapped_feature(
+        entity, TILED_SPRITE
+    )->data;
 
     sheet->transition = *transition;
     sheet->transition.elapsed_time = transition->duration;

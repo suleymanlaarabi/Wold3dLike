@@ -7,6 +7,7 @@
 
 #include "entity_kit.h"
 #include "map.h"
+#include <SFML/Window/Event.h>
 #include <math.h>
 
 void update_player_position(wolf_map_t *map, player_t *player)

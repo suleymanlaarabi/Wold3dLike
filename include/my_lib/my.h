@@ -110,5 +110,6 @@ char *aloc_fill_str(uint len);
 char *my_trim_str(const char *str);
 int my_isspace(int c);
 void free_array(void **array);
+void *alloc_struct(sized_ptr_t *ptr);
 
 #endif

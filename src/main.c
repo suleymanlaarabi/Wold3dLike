@@ -7,7 +7,6 @@
 
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Texture.h>
 #include <stddef.h>
 #include "engine.h"
 #include "scene.h"

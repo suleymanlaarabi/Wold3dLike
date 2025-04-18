@@ -9,18 +9,9 @@
     #define __GAME_ENTITY_KIT_H__
     #include "engine.h"
     #include "map.h"
-    #define FOV (M_PI / 3)
-    #define ROTATION_SPEED 0.05f
-    #define MOVE_SPEED 2.5f
-    #define WINDOW_WIDTH 1920.
-    #define WINDOW_HEIGHT 1080.
-    #define NUM_RAYS WINDOW_WIDTH
-
-typedef struct {
-    float x;
-    float y;
-    float angle;
-} player_t;
+    #include <SFML/Graphics.h>
+    #include "player.h"
+    #include "raycast.h"
 
 entity_t *create_background_entity(
     scene_t *scene,
@@ -40,6 +31,19 @@ void create_map2d_entity(
     const char *map_path
 );
 
+// Minimap
+
+typedef struct {
+    sfRectangleShape *shape;
+    sfCircleShape *circle;
+    float size;
+} minimap_t;
+
+void create_minimap(
+    engine_t *engine,
+    scene_t *scene
+);
+
 // Player
 entity_t *create_player_entity(
     engine_t *engine,
@@ -48,12 +52,12 @@ entity_t *create_player_entity(
 void update_player_position(wolf_map_t *map, player_t *player);
 void update_player_angle(player_t *player);
 void render_wall_column(
-    sfRenderWindow *window,
-    int column,
+    wall_renderer_t *renderer,
     float wall_height,
+    int column,
     sfColor color
 );
-void draw_floor_and_ceiling(sfRenderWindow *window);
+void draw_floor_and_ceiling(wall_renderer_t *renderer);
 void cast_all_rays(
     wolf_map_t *map,
     sfRenderWindow *window,

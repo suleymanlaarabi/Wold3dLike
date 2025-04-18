@@ -6,6 +6,8 @@
 */
 
 #include "service/sprite_sheet.h"
+#include "engine.h"
+#include <SFML/Graphics/Sprite.h>
 #include <sys/types.h>
 
 void set_sprite_layout(
@@ -23,5 +25,6 @@ void set_sprite_layout(
         .width = layout->size.x
     };
 
+    sfSprite_setOrigin(sprite, VECF(0, 0));
     sfSprite_setTextureRect(sprite, rect);
 }

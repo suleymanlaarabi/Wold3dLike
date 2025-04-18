@@ -12,12 +12,14 @@
 #include "engine.h"
 #include "hashtable.h"
 
-scene_t *create_scene(scene_update_t update)
+scene_t *create_scene(scene_func_t update)
 {
     scene_t *scene = malloc(sizeof(scene_t));
 
     scene->data = NULL;
     scene->free_func = NULL;
+    scene->exit = NULL;
+    scene->start = NULL;
     scene->update = update;
     my_vec_init(&scene->entities, sizeof(entity_t), 30);
     for (uint i = 0; i < sfKeyCount; i++) {

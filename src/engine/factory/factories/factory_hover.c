@@ -19,7 +19,10 @@ void on_hover_start(
 
     sfSprite_setTexture(entity->element.sprite,
         GET(engine->asset_server.textures, action->mouse_on), sfTrue);
-    sfRenderWindow_setMouseCursor(engine->window, engine->available_cursor.hovered);
+    sfRenderWindow_setMouseCursor(
+        engine->window,
+        engine->available_cursor.hovered
+    );
 }
 
 void on_hover_end(
