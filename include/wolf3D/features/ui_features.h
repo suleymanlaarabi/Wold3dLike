@@ -49,5 +49,8 @@ entity_t *add_clickable(
     on_action_t on_click,
     void *data
 );
+entity_t *add_bouncing_func(
+    entity_t *entity
+);
 
 #endif
