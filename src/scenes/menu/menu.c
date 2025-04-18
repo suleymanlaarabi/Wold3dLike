@@ -6,7 +6,11 @@
 */
 
 #include "engine.h"
-#include "factory.h"
+#include "factory_sprite.h"
+#include "factory_bouncing.h"
+#include "factory_click.h"
+#include "factory_hover.h"
+#include "factory_position.h"
 #include "hashtable.h"
 #include "vec.h"
 #include "entity_utils.h"
@@ -47,23 +51,23 @@ entity_t *entity_sprite_with_position(
 void menu(engine_t *engine, scene_t *new)
 {
     FACTORY(engine, new, factory_sprite("background"),
-        factory_position(960, 540)
+        factory_position(960, 540, 1)
     );
     FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(300, 875),
+        factory_position(300, 875, 1),
         factory_hover("StartButtonHover", "StartButton"),
         factory_click((click_func_t)change_scene_on_click, "game"),
-        factory_bouncing()
+        factory_bouncing(100.0)
     );
     FACTORY(engine, new, factory_sprite("SettingsButton"),
-        factory_position(579, 877),
+        factory_position(579, 877, 1),
         factory_hover("SettingsButtonHover", "SettingsButton"),
-        factory_bouncing()
+        factory_bouncing(1.04)
     );
     FACTORY(engine, new, factory_sprite("QuitButton"),
-        factory_position(1813, 105),
+        factory_position(1813, 105, 1),
         factory_hover("QuitButtonHover", "QuitButton"),
         factory_click((void *)close_window_on_click, NULL),
-        factory_bouncing()
+        factory_bouncing(1.04)
     );
 }
