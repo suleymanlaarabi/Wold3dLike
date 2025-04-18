@@ -47,20 +47,23 @@ entity_t *entity_sprite_with_position(
 void menu(engine_t *engine, scene_t *new)
 {
     FACTORY(engine, new, factory_sprite("background"),
-        factory_position(0, 0)
+        factory_position(960, 540)
     );
     FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(150, 800),
+        factory_position(300, 875),
         factory_hover("StartButtonHover", "StartButton"),
-        factory_click((click_func_t)change_scene_on_click, "game")
+        factory_click((click_func_t)change_scene_on_click, "game"),
+        factory_bouncing()
     );
     FACTORY(engine, new, factory_sprite("SettingsButton"),
-        factory_position(500, 800),
-        factory_hover("SettingsButtonHover", "SettingsButton")
+        factory_position(579, 877),
+        factory_hover("SettingsButtonHover", "SettingsButton"),
+        factory_bouncing()
     );
     FACTORY(engine, new, factory_sprite("QuitButton"),
-        factory_position(1750, 15),
+        factory_position(1813, 105),
         factory_hover("QuitButtonHover", "QuitButton"),
-        factory_click((void *)close_window_on_click, NULL)
+        factory_click((void *)close_window_on_click, NULL),
+        factory_bouncing()
     );
 }
