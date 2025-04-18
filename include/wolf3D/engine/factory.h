@@ -50,5 +50,6 @@ entity_factory_t factory_hover(char *mouse_on, char *mouse_off);
 entity_factory_t factory_entity_data(void *data);
 entity_factory_t factory_update(entity_update_t update);
 entity_factory_t factory_tiles_animation(sprite_sheet_animation_t *sheet);
+entity_factory_t factory_bouncing(void);
 
 #endif
