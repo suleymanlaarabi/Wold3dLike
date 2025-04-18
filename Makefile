@@ -11,14 +11,12 @@ TESTS_DIR		=	tests
 BUILD_DIR   	=	build
 BUILD_DEBUG 	=	build-debug
 BUILD_TESTS 	=	build-tests
-INCLUDE_DIRS	=	include include/wolf3D include/wolf3D/engine \
-					include/my_vec include/my_lib include/my_hashtable \
-					include/my_array include/wolf3D/service \
-					include/wolf3D/features
+INCLUDE_DIRS	=	include
 
 SRC          	=	$(shell find $(SRC_DIR) -name "*.c")
 TESTS        	=	$(shell find . -name "*.c" ! -name "main.c")
 LIB_SRC      	=	$(shell find $(LIB_DIR) -name "*.c")
+INCLUDE_SRC		=	$(shell find $(INCLUDE_DIRS) -type d)
 
 OBJ          	= 	$(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 LIB_OBJ      	= 	$(LIB_SRC:$(LIB_DIR)/%.c=$(BUILD_DIR)/lib/%.o)
@@ -26,7 +24,7 @@ OBJ_DEBUG    	= 	$(SRC:$(SRC_DIR)/%.c=$(BUILD_DEBUG)/%.o)
 OBJ_TESTS    	= 	$(TESTS:$(TESTS_DIR)/%.c=$(BUILD_TESTS)/%.o)
 
 CC           	= 	gcc
-INCLUDE      	= 	$(INCLUDE_DIRS:%=-I%)
+INCLUDE      	= 	$(INCLUDE_SRC:%=-I%)
 CFLAGS       	= 	-Wall -Wextra -lm $(INCLUDE) -lcsfml-audio \
 					-lcsfml-graphics -lcsfml-window -lcsfml-network \
 					-lcsfml-system -Wno-unused-function
