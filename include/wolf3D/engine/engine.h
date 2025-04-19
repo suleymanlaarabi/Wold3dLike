@@ -152,7 +152,7 @@ typedef struct {
     engine_t *engine;
 } engine_runnable_t;
 
-engine_t *create_engine(char *title);
+engine_t *create_engine(char *title, char *icon_path);
 engine_runnable_t *create_ctx_engine(void);
 void free_engine(engine_t *engine);
 void run_engine(engine_t *engine);
