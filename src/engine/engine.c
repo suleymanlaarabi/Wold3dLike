@@ -5,6 +5,7 @@
 ** source file
 */
 
+#include <SFML/Graphics/Image.h>
 #include <stdlib.h>
 #include <string.h>
 #include <SFML/Graphics.h>
@@ -21,7 +22,21 @@ void create_textures(engine_t *engine)
     sfTexture_createFromFile(assets_table[i].path, NULL));
 }
 
-engine_t *create_engine(char *title)
+void set_icon(engine_t *engine, char *icon_path)
+{
+    const sfUint8 *icon = NULL;
+    sfImage *icon_image = NULL;
+
+    if (!icon_path)
+        return;
+    icon_image = sfImage_createFromFile(icon_path);
+    if (icon_image)
+        icon = sfImage_getPixelsPtr(icon_image);
+    if (icon)
+        sfRenderWindow_setIcon(engine->window, 32, 32, icon);
+}
+
+engine_t *create_engine(char *title, char *icon_path)
 {
     engine_t *engine = malloc(sizeof(engine_t));
 
@@ -40,6 +55,7 @@ engine_t *create_engine(char *title)
     engine->entity_map = init_table(400, NULL);
     sfRenderWindow_setFramerateLimit(engine->window, 120);
     create_textures(engine);
+    set_icon(engine, icon_path);
     return engine;
 }
 
@@ -47,7 +63,7 @@ engine_runnable_t *create_ctx_engine(void)
 {
     engine_runnable_t *ctx = malloc(sizeof(engine_runnable_t));
 
-    ctx->engine = create_engine("Debug");
+    ctx->engine = create_engine("Debug", "./");
     ctx->clock = sfClock_create();
     return ctx;
 }
