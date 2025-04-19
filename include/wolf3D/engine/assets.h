@@ -18,6 +18,7 @@ typedef struct {
 } resource_entry_t;
 
 static const resource_entry_t assets_table[] = {
+    {"icon", "./assets/ui/icon.png"},
     {"background", "./assets/ui/Background.png"},
     {"gun", "./assets/m4.png"},
     {"StartButton", "./assets/ui/Start.png"},
