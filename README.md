@@ -43,8 +43,8 @@ sudo apt update && sudo apt install build-essential libcsfml-dev git
 Commencez par cloner le dépôt sur votre machine locale :
 
 ```bash
-git clone https://github.com/your-username/Wolf3D.git
-cd Wolf3D
+git clone https://github.com/Akinator31/The-Wolf3D
+cd The-Wolf3D
 ```
 
 ### Compiler le Projet
