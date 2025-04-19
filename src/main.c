@@ -13,7 +13,7 @@
 
 int main(void)
 {
-    engine_t *engine = create_engine("The Wolf3D");
+    engine_t *engine = create_engine("The Wolf3D", "./assets/ui/icon.png");
 
     ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
     BUILD_SCENE(engine, game);
