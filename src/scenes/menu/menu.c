@@ -50,6 +50,7 @@ void menu(engine_t *engine, scene_t *new)
     FACTORY(engine, new, factory_sprite("SettingsButton"),
         factory_position(579, 877, 1),
         factory_hover("SettingsButtonHover", "SettingsButton"),
+        factory_click((click_func_t)change_scene_on_click, "settings"),
         factory_bouncing(1.04)
     );
     FACTORY(engine, new, factory_sprite("QuitButton"),
