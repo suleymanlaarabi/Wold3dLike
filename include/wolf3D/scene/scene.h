@@ -11,5 +11,6 @@
 
 void menu(engine_t *engine, scene_t *new);
 void game(engine_t *engine, scene_t *new);
+void settings(engine_t *engine, scene_t *new);
 
 #endif

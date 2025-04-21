@@ -27,6 +27,13 @@ static const resource_entry_t assets_table[] = {
     {"SettingsButtonHover", "./assets/ui/hover/SettingsHover.png"},
     {"QuitButton", "./assets/ui/QuitButton.png"},
     {"QuitButtonHover", "./assets/ui/hover/QuitButtonHover.png"},
+    {"SettingsBackground", "./assets/ui/settings/settings_background.png"},
+    {"4kButton", "./assets/ui/settings/button_4k.png"},
+    {"4kButtonHover", "./assets/ui/settings/hover/button_4k_hover.png"},
+    {"900Button", "./assets/ui/settings/button_900.png"},
+    {"900ButtonHover", "./assets/ui/settings/hover/button_900_hover.png"},
+    {"FullHdButton", "./assets/ui/settings/button_1920.png"},
+    {"FullHdButtonHover", "./assets/ui/settings/hover/button_1920_hover.png"},
     {NULL, NULL}
 };
 
