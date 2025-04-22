@@ -10,8 +10,12 @@
 #include "factory_bouncing.h"
 #include "factory_entity_data.h"
 #include "factory_sprite.h"
+#include "factory_click.h"
+#include "factory_hover.h"
 #include "factory_position.h"
+#include "scene_utils.h"
 #include <SFML/Graphics.h>
+#include <string.h>
 
 #define ALLOC_STRUCT(st) alloc_struct( &SIZED_PTR(st))
 
@@ -25,6 +29,12 @@ void settings(engine_t *engine, scene_t *new)
     map_entity(engine, entity, "settings");
     FACTORY(engine, new, factory_sprite("SettingsBackground"),
         factory_position(960, 540, 1)
+    );
+    FACTORY(engine, new, factory_sprite("QuitButton"),
+        factory_position(1813, 105, 1),
+        factory_hover("QuitButtonHover", "QuitButton"),
+        factory_click((click_func_t)change_scene_on_click, "menu"),
+        factory_bouncing(1.04)
     );
     window_size_buttons(engine, new);
 }

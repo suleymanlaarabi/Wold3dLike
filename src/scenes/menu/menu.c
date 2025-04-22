@@ -18,7 +18,6 @@
 #include <SFML/Graphics.h>
 #include <string.h>
 
-
 entity_t *entity_sprite_with_position(
     engine_t *engine,
     scene_t *scene,
