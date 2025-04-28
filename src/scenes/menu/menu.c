@@ -12,6 +12,7 @@
 #include "factory_hover.h"
 #include "factory_position.h"
 #include "hashtable.h"
+#include "settings.h"
 #include "vec.h"
 #include "entity_utils.h"
 #include "scene_utils.h"
@@ -37,6 +38,7 @@ entity_t *entity_sprite_with_position(
 
 void menu(engine_t *engine, scene_t *new)
 {
+    init_set(engine, new);
     FACTORY(engine, new, factory_sprite("background"),
         factory_position(960, 540, 1)
     );
