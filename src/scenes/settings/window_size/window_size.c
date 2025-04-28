@@ -41,17 +41,17 @@ void change_window_size
 void window_size_buttons(engine_t *engine, scene_t *new)
 {
     FACTORY(engine, new, factory_sprite("900Button"),
-        factory_position(400, 180, 0),
+        factory_position(550, 265, 1),
         factory_hover("900ButtonHover", "900Button"),
         factory_click((click_func_t)change_window_size, (void *)&window_size[0])
     );
     FACTORY(engine, new, factory_sprite("FullHdButton"),
-        factory_position(800, 180, 0),
+        factory_position(960, 265, 1),
         factory_hover("FullHdButtonHover", "FullHdButton"),
         factory_click((click_func_t)change_window_size, (void *)&window_size[1])
     );
     FACTORY(engine, new, factory_sprite("4kButton"),
-        factory_position(1200, 180, 0),
+        factory_position(1370, 265, 1),
         factory_hover("4kButtonHover", "4kButton"),
         factory_click((click_func_t)change_window_size, (void *)&window_size[2])
     );

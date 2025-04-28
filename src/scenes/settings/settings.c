@@ -7,6 +7,7 @@
 
 #include "settings.h"
 #include "engine.h"
+#include "factory.h"
 #include "factory_bouncing.h"
 #include "factory_entity_data.h"
 #include "factory_sprite.h"
@@ -15,18 +16,10 @@
 #include "factory_position.h"
 #include "scene_utils.h"
 #include <SFML/Graphics.h>
-#include <string.h>
-
-#define ALLOC_STRUCT(st) alloc_struct( &SIZED_PTR(st))
+#include <SFML/System/Vector2.h>
 
 void settings(engine_t *engine, scene_t *new)
 {
-    settings_t *set = ALLOC_STRUCT((settings_t) {});
-    entity_t *entity = FACTORY(engine, new,
-        factory_entity_data(set)
-    );
-
-    map_entity(engine, entity, "settings");
     FACTORY(engine, new, factory_sprite("SettingsBackground"),
         factory_position(960, 540, 1)
     );
@@ -36,5 +29,6 @@ void settings(engine_t *engine, scene_t *new)
         factory_click((click_func_t)change_scene_on_click, "menu"),
         factory_bouncing(1.04)
     );
+    build_slider(engine, new, (sfVector2f){425, 450.0});
     window_size_buttons(engine, new);
 }
