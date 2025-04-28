@@ -17,9 +17,10 @@ int main(void)
 
     ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
     BUILD_SCENE(engine, game);
-    BUILD_SCENE(engine, settings);
     BUILD_SCENE(engine, menu);
+    BUILD_SCENE(engine, settings);
     SET_SCENE(engine, menu);
     run_engine(engine);
     return 0;
 }
+// faire en sorte que lorsqu'on clique dans la zone, ça bouge le cerlce
