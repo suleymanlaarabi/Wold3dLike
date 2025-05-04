@@ -12,6 +12,8 @@
     #include <SFML/Graphics.h>
     #include <linux/limits.h>
     #include <stdbool.h>
+    #define BASE_X 200.0f
+    #define BASE_Y 200.0f
 
 void clear_editmap(
     NOUSED engine_t *engine,
@@ -37,5 +39,7 @@ void reduce_size(
     engine_t *engine,
     NOUSED entity_t *entity
 );
+
+void draw_map_edit(engine_t *engine, entity_t *entity);
 
 #endif

@@ -9,26 +9,17 @@
 #include "entity_kit.h"
 #include "factory.h"
 #include "factory_click.h"
+#include "factory_map.h"
 #include "factory_entity_data.h"
-#include "factory_hover.h"
-#include "factory_position.h"
-#include "factory_sprite.h"
+#include "prefab.h"
 #include "factory_update.h"
-#include "map.h"
 #include "scene.h"
 #include "scene_utils.h"
 #include <SFML/Graphics.h>
 #include <linux/limits.h>
 #include <stdbool.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include "edit_map.h"
-
-static const sfColor index_colors[3] = {
-    RGB(0, 0, 0),
-    RGB(255, 255, 255),
-    RGB(255, 0, 0)
-};
 
 static void free_editmap(editmap_state_t *map)
 {
@@ -51,84 +42,43 @@ static editmap_state_t *init_map_state(void)
     return ALLOC_STRUCT(state);
 }
 
-static void draw_map_edit(engine_t *engine, entity_t *entity)
+static void spawn_ui(engine_t *engine, scene_t *new)
 {
-    wolf_map_t *cur_map = get_mapped_entity(engine, "map")->data;
-    editmap_state_t *map = entity->data;
-    int **map_array = cur_map->map;
-    float posy = 200;
-    float posx = 200;
-    sfVector2i mouse_in_array = {
-        .x = (int) (engine->mouse_pos.x - (posx + map->cell_size)) /
-            map->cell_size,
-        .y = (int) (engine->mouse_pos.y - posy) / map->cell_size
-    };
-    bool is_mouse_hovered = 0;
-    int case_value = 0;
-
-    if (mouse_in_array.y < cur_map->len_y && mouse_in_array.y >= 0) {
-        if (mouse_in_array.x < cur_map->len_x && mouse_in_array.x >= 0) {
-            case_value = map_array[mouse_in_array.y][mouse_in_array.x];
-            is_mouse_hovered = 1;
-            if (sfMouse_isButtonPressed(sfMouseLeft)) {
-                map_array[mouse_in_array.y][mouse_in_array.x] = map->erase ? 0 : 2;
-                case_value = 2;
-            } else if (case_value != 2) {
-                map_array[mouse_in_array.y][mouse_in_array.x] = 1;
-                case_value = 1;
-            }
-        }
-    }
-    for (int y = 0; y < cur_map->len_y; y++) {
-        for (int x = 0; x < cur_map->len_x; x++) {
-            posx += map->cell_size;
-            sfRectangleShape_setFillColor(map->shape, index_colors[map_array[y][x]]);
-            sfRectangleShape_setPosition(map->shape, VECF(posx, posy));
-            sfRenderWindow_drawRectangleShape(engine->window, map->shape, NULL);
-        }
-        posx = 200;
-        posy += map->cell_size;
-    }
-    if (is_mouse_hovered && case_value != 2) {
-        map_array[mouse_in_array.y][mouse_in_array.x] = 0;
-    }
+    FACTORY(engine, new,
+        button_prefab(VECF(300, 950), "StartButton", "StartButtonHover"),
+        CLICK(save_editmap)
+    );
+    FACTORY(engine, new,
+        button_prefab(VECF(650, 950), "StartButton", "StartButtonHover"),
+        CLICK(clear_editmap)
+    );
+    FACTORY(engine, new,
+        button_prefab(VECF(1000, 950), "StartButton", "StartButtonHover"),
+        CLICK(increase_size)
+    );
+    FACTORY(engine, new,
+        button_prefab(VECF(1350, 950), "StartButton", "StartButtonHover"),
+        CLICK(reduce_size)
+    );
+    FACTORY(engine, new,
+        button_prefab(VECF(1700, 950), "StartButton", "StartButtonHover"),
+        CLICK(toggle_erase_mode)
+    );
 }
 
 void editmap(engine_t *engine, scene_t *new)
 {
-    entity_t *entity = FACTORY(engine, new,
-        factory_update(draw_map_edit),
-        factory_entity_data(init_map_state())
-    );
-
-    map_entity(engine, entity, "editmap");
-    entity->free_func = (void *) free_editmap;
-    add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     FACTORY(engine, new,
-        factory_sprite("StartButton"),
-        factory_position(300, 950, 1),
-        factory_hover("StartButtonHover", "StartButton"),
-        factory_click((void *) save_editmap, entity->data)
+        factory_update(draw_map_edit),
+        factory_entity_data(init_map_state()),
+        factory_map("editmap"),
+        factory_entity_free(free_editmap)
     );
-    FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(650, 950, 1),
-        factory_hover("StartButtonHover", "StartButton"),
-        factory_click((void *) clear_editmap, NULL)
+    add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
+    spawn_ui(engine, new);
+    map_entity(engine,
+        textbox_entity(engine, new, VECF(245, 110),
+        VECF(600, 40)),
+        "map_name"
     );
-    FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(1000, 950, 1),
-        factory_hover("StartButtonHover", "StartButton"),
-        factory_click((void *) increase_size, NULL)
-    );
-    FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(1350, 950, 1),
-        factory_hover("StartButtonHover", "StartButton"),
-        factory_click((void *) reduce_size, NULL)
-    );
-    FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(1700, 950, 1),
-        factory_hover("StartButtonHover", "StartButton"),
-        factory_click((void *) toggle_erase_mode, NULL)
-    );
-    map_entity(engine, textbox_entity(engine, new, VECF(245, 110), VECF(600, 40)), "map_name");
 }

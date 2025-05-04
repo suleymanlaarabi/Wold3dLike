@@ -53,3 +53,26 @@ entity_t *entity_factory(
     va_end(list);
     return entity;
 }
+
+void factorizz(
+    engine_t *engine,
+    scene_t *scene,
+    ...
+)
+{
+    entity_t *entity = NULL;
+    entity_factory_t factory;
+    va_list list;
+
+    va_start(list, scene);
+    factory = va_arg(list, entity_factory_t);
+    while (factory.data != NULL) {
+        entity = create_entity(
+            my_vec_emplace(&scene->entities),
+            NULL
+        );
+        factory.func(engine, entity, factory.data);
+        factory = va_arg(list, entity_factory_t);
+    }
+    va_end(list);
+}
