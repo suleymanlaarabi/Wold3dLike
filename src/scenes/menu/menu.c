@@ -47,6 +47,12 @@ void menu(engine_t *engine, scene_t *new)
         factory_click((click_func_t)change_scene_on_click, "game"),
         factory_bouncing(100.0)
     );
+    FACTORY(engine, new, factory_sprite("StartButton"),
+        factory_position(875, 875, 1),
+        factory_hover("StartButtonHover", "StartButton"),
+        factory_click((click_func_t)change_scene_on_click, "editmap"),
+        factory_bouncing(100.0)
+    );
     FACTORY(engine, new, factory_sprite("SettingsButton"),
         factory_position(579, 877, 1),
         factory_hover("SettingsButtonHover", "SettingsButton"),
