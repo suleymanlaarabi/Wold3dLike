@@ -15,7 +15,6 @@
 #include "factory_sprite.h"
 #include "factory_update.h"
 #include "map.h"
-#include "my.h"
 #include "scene.h"
 #include "scene_utils.h"
 #include <SFML/Graphics.h>
@@ -23,12 +22,13 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "edit_map.h"
 
-typedef struct {
-    float cell_size;
-    sfRectangleShape *shape;
-    bool erase;
-} editmap_state_t;
+static const sfColor index_colors[3] = {
+    RGB(0, 0, 0),
+    RGB(255, 255, 255),
+    RGB(255, 0, 0)
+};
 
 static void free_editmap(editmap_state_t *map)
 {
@@ -36,7 +36,7 @@ static void free_editmap(editmap_state_t *map)
     free(map);
 }
 
-static editmap_state_t *init_map_state()
+static editmap_state_t *init_map_state(void)
 {
     editmap_state_t state = {
         .cell_size = 50,
@@ -51,14 +51,6 @@ static editmap_state_t *init_map_state()
     return ALLOC_STRUCT(state);
 }
 
-#define COLOR_RGB(rc, gc, bc) ((sfColor) {.a = 255, .r = rc, .g = gc, .b = bc})
-
-static const sfColor index_colors[3] = {
-    COLOR_RGB(0, 0, 0),
-    COLOR_RGB(255, 255, 255),
-    COLOR_RGB(255, 0, 0)
-};
-
 static void draw_map_edit(engine_t *engine, entity_t *entity)
 {
     wolf_map_t *cur_map = get_mapped_entity(engine, "map")->data;
@@ -67,7 +59,8 @@ static void draw_map_edit(engine_t *engine, entity_t *entity)
     float posy = 200;
     float posx = 200;
     sfVector2i mouse_in_array = {
-        .x = (int) (engine->mouse_pos.x - (posx + map->cell_size)) / map->cell_size,
+        .x = (int) (engine->mouse_pos.x - (posx + map->cell_size)) /
+            map->cell_size,
         .y = (int) (engine->mouse_pos.y - posy) / map->cell_size
     };
     bool is_mouse_hovered = 0;
@@ -99,72 +92,6 @@ static void draw_map_edit(engine_t *engine, entity_t *entity)
     if (is_mouse_hovered && case_value != 2) {
         map_array[mouse_in_array.y][mouse_in_array.x] = 0;
     }
-}
-
-static void clear_editmap(
-    NOUSED engine_t *engine,
-    NOUSED entity_t *entity
-)
-{
-    wolf_map_t *cur_map = get_mapped_entity(engine, "map")->data;
-
-    for (int y = 0; y < cur_map->len_y; y++) {
-        for (int x = 0; x < cur_map->len_x; x++) {
-            cur_map->map[y][x] = 0;
-        }
-    }
-}
-
-static void save_editmap(
-    engine_t *engine,
-    NOUSED entity_t *entity
-)
-{
-    textbox_t *tb = get_mapped_entity(engine, "map_name")->data;
-    wolf_map_t *cur_map = get_mapped_entity(engine, "map")->data;
-    char path[PATH_MAX];
-
-    sprintf(path, "./assets/maps/%s.wtf", tb->input);
-    save_map(path, cur_map);
-}
-
-static void toggle_erase_mode(
-    engine_t *engine,
-    NOUSED entity_t *entity
-)
-{
-    editmap_state_t *state = get_mapped_entity(engine, "editmap")->data;
-
-    state->erase = !state->erase;
-}
-
-static void increase_size(
-    engine_t *engine,
-    NOUSED entity_t *entity
-)
-{
-    wolf_map_t *map = get_mapped_entity(engine, "map")->data;
-
-    for (int i = 0; i < map->len_y; i++) {
-        free(map->map[i]);
-    }
-    free(map->map);
-    map->len_y += 1;
-    map->len_x += 1;
-    map->map = malloc(sizeof(int *) * map->len_y);
-    for (int i = 0; i < map->len_y; i++) {
-        map->map[i] = calloc(map->len_x, sizeof(int));
-    }
-}
-
-static void reduce_size(
-    engine_t *engine,
-    NOUSED entity_t *entity
-)
-{
-    wolf_map_t *map = get_mapped_entity(engine, "map")->data;
-
-    map->len_y -= 1;
 }
 
 void editmap(engine_t *engine, scene_t *new)

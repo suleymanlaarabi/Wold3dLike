@@ -21,6 +21,7 @@ typedef struct {
 } hover_func_action_t;
 
 entity_factory_t factory_hover(char *mouse_on, char *mouse_off);
-entity_factory_t factory_hover_func(on_action_t mouse_on, on_action_t mouse_off);
+entity_factory_t factory_hover_func(on_action_t mouse_on,
+    on_action_t mouse_off);
 
 #endif

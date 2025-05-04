@@ -10,7 +10,7 @@
     #include "engine.h"
     #include "map.h"
     #include <SFML/Graphics.h>
-#include <stdbool.h>
+    #include <stdbool.h>
     #include "player.h"
     #include "raycast.h"
     #define MAX_INPUT_LENGTH 128

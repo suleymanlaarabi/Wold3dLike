@@ -36,16 +36,26 @@ entity_t *entity_sprite_with_position(
     return entity;
 }
 
-void menu(engine_t *engine, scene_t *new)
+void init_start_and_quit_button(engine_t *engine, scene_t *new)
 {
-    FACTORY(engine, new, factory_sprite("background"),
-        factory_position(960, 540, 1)
-    );
     FACTORY(engine, new, factory_sprite("StartButton"),
         factory_position(300, 875, 1),
         factory_hover("StartButtonHover", "StartButton"),
         factory_click((click_func_t)change_scene_on_click, "game"),
         factory_bouncing(100.0)
+    );
+    FACTORY(engine, new, factory_sprite("QuitButton"),
+        factory_position(1813, 105, 1),
+        factory_hover("QuitButtonHover", "QuitButton"),
+        factory_click((void *)close_window_on_click, NULL),
+        factory_bouncing(1.04)
+    );
+}
+
+void menu(engine_t *engine, scene_t *new)
+{
+    FACTORY(engine, new, factory_sprite("background"),
+        factory_position(960, 540, 1)
     );
     FACTORY(engine, new, factory_sprite("StartButton"),
         factory_position(875, 875, 1),
@@ -58,10 +68,5 @@ void menu(engine_t *engine, scene_t *new)
         factory_hover("SettingsButtonHover", "SettingsButton"),
         factory_bouncing(1.04)
     );
-    FACTORY(engine, new, factory_sprite("QuitButton"),
-        factory_position(1813, 105, 1),
-        factory_hover("QuitButtonHover", "QuitButton"),
-        factory_click((void *)close_window_on_click, NULL),
-        factory_bouncing(1.04)
-    );
+    init_start_and_quit_button(engine, new);
 }
