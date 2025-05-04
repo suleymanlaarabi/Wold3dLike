@@ -5,12 +5,23 @@
 ** source file
 */
 
+#include <SFML/Window.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <sys/types.h>
 #include "vec.h"
 #include "engine.h"
 #include "hashtable.h"
+
+static void create_pool_event(scene_t *scene)
+{
+    for (uint i = 0; i < sfEvtCount; i++) {
+        my_vec_init(&scene->event_handlers[i], sizeof(event_handler_t), 4);
+    }
+    for (uint i = 0; i < sfKeyCount; i++) {
+        my_vec_init(&scene->events_list[i], sizeof(event_t), 5);
+    }
+}
 
 scene_t *create_scene(scene_func_t update)
 {
@@ -22,9 +33,7 @@ scene_t *create_scene(scene_func_t update)
     scene->start = NULL;
     scene->update = update;
     my_vec_init(&scene->entities, sizeof(entity_t), 30);
-    for (uint i = 0; i < sfKeyCount; i++) {
-        my_vec_init(&scene->events_list[i], sizeof(event_t), 5);
-    }
+    create_pool_event(scene);
     return scene;
 }
 
@@ -46,8 +55,24 @@ void free_scene(scene_t *scene)
     for (size_t i = 0; i < len; i++)
         free_entity(&entities[i]);
     my_vec_free(&scene->entities);
-    for (uint i = 0; i < sfKeyCount; i++) {
+    for (uint i = 0; i < sfKeyCount; i++)
         my_vec_free(&scene->events_list[i]);
-    }
+    for (uint i = 0; i < sfEvtCount; i++)
+        my_vec_free(&scene->event_handlers[i]);
     free(scene);
+}
+
+void add_event(
+    scene_t *scene,
+    sfKeyCode key,
+    void (*func) (engine_t *, void *),
+    void *data
+)
+{
+    event_t evt = {
+        .func = func,
+        .data = data
+    };
+
+    my_vec_push(&scene->events_list[key], &evt);
 }

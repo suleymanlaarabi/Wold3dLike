@@ -6,6 +6,7 @@
 */
 
 #include "engine.h"
+#include <stdio.h>
 
 static void check_key_pressed(engine_t *engine, sfEvent *evt)
 {
@@ -18,6 +19,17 @@ static void check_key_pressed(engine_t *engine, sfEvent *evt)
         for (uint i = 0; i < event_len; i++)
             events[i].func(engine, events[i].data);
     }
+}
+
+static void check_key_evt(engine_t *engine, sfEvent *evt)
+{
+    event_handler_t *events = NULL;
+    uint event_len = 0;
+
+    events = engine->current_scene->event_handlers[evt->type].data;
+    event_len = engine->current_scene->event_handlers[evt->type].length;
+    for (uint i = 0; i < event_len; i++)
+        events[i].func(engine, evt, events[i].data);
 }
 
 void analyze_event(engine_t *engine)
@@ -35,5 +47,6 @@ void analyze_event(engine_t *engine)
             continue;
         }
         check_key_pressed(engine, &engine->evt);
+        check_key_evt(engine, &engine->evt);
     }
 }
