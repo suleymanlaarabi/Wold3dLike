@@ -5,7 +5,6 @@
 ** source file
 */
 
-#include <SFML/Graphics/Image.h>
 #include <stdlib.h>
 #include <string.h>
 #include <SFML/Graphics.h>
@@ -53,7 +52,7 @@ engine_t *create_engine(char *title, char *icon_path)
         title, sfClose, NULL
     );
     engine->entity_map = init_table(400, NULL);
-    sfRenderWindow_setFramerateLimit(engine->window, 120);
+    sfRenderWindow_setFramerateLimit(engine->window, 60);
     create_textures(engine);
     set_icon(engine, icon_path);
     return engine;
