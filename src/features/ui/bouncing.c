@@ -28,19 +28,17 @@ static void on_bouncing_entity(
     void *data
 )
 {
-    float scale_factor = *(float *)data;
     sfVector2f scale = sfSprite_getScale(entity->element.sprite);
-    sfVector2f origin_scale = (sfVector2f){1, 1};
-    sfSprite *sprite = entity->element.sprite;
     static int scale_direction = 0;
 
-    increase_decrease_scale(scale, origin_scale, &scale_direction, scale_factor);
+    increase_decrease_scale(
+        scale, VECF_SPLAT(1), &scale_direction, *(float *)data);
     if (!scale_direction)
-        sfSprite_setScale(sprite,
+        sfSprite_setScale(entity->element.sprite,
             (sfVector2f){scale.x -(0.1 * engine->delta_time),
             scale.y - (0.1 * engine->delta_time)});
     else
-        sfSprite_setScale(sprite,
+        sfSprite_setScale(entity->element.sprite,
             (sfVector2f){scale.x + (0.1 * engine->delta_time),
             scale.y + (0.1 * engine->delta_time)});
 }
@@ -49,8 +47,6 @@ static void free_action(
     action_t *action_data
 )
 {
-    if (!action_data)
-        return;
     if (action_data->data)
         free(action_data->data);
     free(action_data);

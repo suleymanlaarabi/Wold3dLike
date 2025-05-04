@@ -23,6 +23,7 @@ static void on_clickable_update(
     if (engine->mouse_left &&
         sfFloatRect_contains(&bounds, engine->mouse_pos.x, engine->mouse_pos.y)
     ) {
+        engine->mouse_left = false;
         data->on_action(engine, entity, data->data);
     }
 }

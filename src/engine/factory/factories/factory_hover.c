@@ -34,7 +34,8 @@ void on_hover_end(
 
     sfSprite_setTexture(entity->element.sprite,
         GET(engine->asset_server.textures, action->mouse_off), sfTrue);
-    sfRenderWindow_setMouseCursor(engine->window, engine->available_cursor.normal);
+    sfRenderWindow_setMouseCursor(
+        engine->window, engine->available_cursor.normal);
 }
 
 static void add_hover_data(
