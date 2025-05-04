@@ -7,38 +7,37 @@
 
 #include "entity_kit.h"
 #include "map.h"
-#include <SFML/Window/Event.h>
 #include <math.h>
 
-void update_player_position(wolf_map_t *map, player_t *player)
+void update_player_position(
+    wolf_map_t *map,
+    player_t *player,
+    float delta_time
+)
 {
-    float next_x = player->x;
-    float next_y = player->y;
-    int map_x = 0;
-    int map_y = 0;
+    float next_x = player->pos.x;
+    float next_y = player->pos.y;
 
     if (sfKeyboard_isKeyPressed(sfKeyZ)) {
-        next_x += cosf(player->angle) * MOVE_SPEED;
-        next_y += sinf(player->angle) * MOVE_SPEED;
+        next_x += cosf(player->angle) * MOVE_SPEED * delta_time;
+        next_y += sinf(player->angle) * MOVE_SPEED * delta_time;
     }
     if (sfKeyboard_isKeyPressed(sfKeyS)) {
-        next_x -= cosf(player->angle) * MOVE_SPEED;
-        next_y -= sinf(player->angle) * MOVE_SPEED;
+        next_x -= cosf(player->angle) * MOVE_SPEED * delta_time;
+        next_y -= sinf(player->angle) * MOVE_SPEED * delta_time;
     }
-    map_x = (int)(next_x / TILE_SIZE);
-    map_y = (int)(next_y / TILE_SIZE);
-    if (!is_wall(map, map_x, map_y)) {
-        player->x = next_x;
-        player->y = next_y;
+    if (!is_wall(map, next_x / TILE_SIZE, next_y / TILE_SIZE)) {
+        player->pos.x = next_x;
+        player->pos.y = next_y;
     }
 }
 
-void update_player_angle(player_t *player)
+void update_player_angle(player_t *player, float delta_time)
 {
     if (sfKeyboard_isKeyPressed(sfKeyQ))
-        player->angle -= ROTATION_SPEED;
+        player->angle -= ROTATION_SPEED * delta_time;
     if (sfKeyboard_isKeyPressed(sfKeyD))
-        player->angle += ROTATION_SPEED;
+        player->angle += ROTATION_SPEED * delta_time;
     if (player->angle < 0)
         player->angle += 2 * M_PI;
     if (player->angle >= 2 * M_PI)

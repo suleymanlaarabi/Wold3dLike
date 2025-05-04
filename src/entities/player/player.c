@@ -12,7 +12,8 @@
 #include "factory_entity_data.h"
 #include "map.h"
 #include "raycast.h"
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
+#include <SFML/Window/Keyboard.h>
 #include <math.h>
 #include <stdlib.h>
 
@@ -24,8 +25,9 @@ static void update_player(
     player_t *player = entity->data;
     wolf_map_t *map = get_mapped_entity(engine, "map")->data;
 
-    update_player_position(map, player);
-    update_player_angle(player);
+    player->renderer.top = sfKeyboard_isKeyPressed(sfKeyLControl) ? 100. : 0;
+    update_player_position(map, player, engine->delta_time);
+    update_player_angle(player, engine->delta_time);
     draw_floor_and_ceiling(&player->renderer);
     cast_player_rays(map, player);
 }
@@ -35,10 +37,16 @@ static player_t *init_player(sfRenderWindow *window)
     player_t *player = malloc(sizeof(player_t));
 
     init_wall_renderer(&player->renderer, window);
-    player->x = 1.1 * TILE_SIZE;
-    player->y = 1.1 * TILE_SIZE;
+    player->pos.x = 1.1 * TILE_SIZE;
+    player->pos.y = 1.1 * TILE_SIZE;
     player->angle = M_PI / 2;
     return player;
+}
+
+static void free_player(player_t *player)
+{
+    sfRectangleShape_destroy(player->renderer.wall);
+    free(player);
 }
 
 entity_t *create_player_entity(
@@ -51,7 +59,7 @@ entity_t *create_player_entity(
         factory_update(update_player)
     );
 
-    entity->free_func = free;
+    entity->free_func = (void *) free_player;
     map_entity(engine, entity, "player");
     return entity;
 }
