@@ -5,49 +5,49 @@
 ** source file
 */
 
+#include <SFML/Graphics.h>
+#include <stdlib.h>
+#include <sys/types.h>
 #include "map.h"
 #include "engine.h"
 #include "entity_kit.h"
 #include "factory.h"
 #include "factory_update.h"
 #include "factory_entity_data.h"
-#include "my.h"
-#include <SFML/Graphics.h>
-#include <SFML/Graphics/CircleShape.h>
-#include <SFML/Graphics/RectangleShape.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <sys/types.h>
+
+static void draw_rect(
+    sfRectangleShape *shape,
+    sfVector2f pos,
+    sfRenderWindow *window,
+    int map_index
+)
+{
+    sfRectangleShape_setPosition(shape, pos);
+    if (map_index != 0)
+        sfRectangleShape_setFillColor(shape, sfWhite);
+    else
+        sfRectangleShape_setFillColor(shape, sfBlack);
+    sfRenderWindow_drawRectangleShape(window, shape, NULL);
+}
 
 static void draw_map(engine_t *engine, entity_t *entity)
 {
     minimap_t *shapes = entity->data;
     player_t *player = get_mapped_entity(engine, "player")->data;
     wolf_map_t *map = get_mapped_entity(engine, "map")->data;
-    float size = 30;
-    sfVector2f pos = {
-        0,
-        0
-    };
+    sfVector2f pos = VECF_SPLAT(0);
 
     sfCircleShape_setPosition(
         shapes->circle,
-        VECF(1630 + player->x / 2.2, player->y / 2.2)
+        VECF(1630 + player->pos.x / 2.2, player->pos.y / 2.2)
     );
     for (int y = 0; y < map->len_y; y++) {
         pos.x = 1630;
         for (int x = 0; x < map->len_x; x++) {
-            sfRectangleShape_setPosition(shapes->shape, pos);
-            if (map->map[y][x] != 0)
-                sfRectangleShape_setFillColor(shapes->shape, sfWhite);
-            else
-                sfRectangleShape_setFillColor(shapes->shape, sfBlack);
-            sfRenderWindow_drawRectangleShape(engine->window, shapes->shape, NULL);
-            pos.x += size;
+            draw_rect(shapes->shape, pos, engine->window, map->map[y][x]);
+            pos.x += 30;
         }
-        pos.y += size;
+        pos.y += 30;
     }
     sfRenderWindow_drawCircleShape(engine->window, shapes->circle, NULL);
 }
@@ -64,11 +64,12 @@ void create_minimap(
     scene_t *scene
 )
 {
-    minimap_t *map = alloc_struct(&SIZED_PTR(((minimap_t) {
+    minimap_t st = {
         .circle = sfCircleShape_create(),
         .shape = sfRectangleShape_create(),
         .size = 30
-    })));
+    };
+    minimap_t *map = ALLOC_STRUCT(st);
 
     sfCircleShape_setOrigin(map->circle, VECF(8. / 2, 8. / 2));
     sfRectangleShape_setSize(map->shape, VECF(map->size, map->size));

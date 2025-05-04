@@ -15,12 +15,13 @@
 
 wolf_map_t *read_map(const char *filename)
 {
-    FILE *file = fopen(filename, "rb");
-    wolf_map_t *map = NULL;
+    FILE *file = fopen(filename, "r");
+    wolf_map_t *map = malloc(sizeof(wolf_map_t));
 
-    if (!file)
+    if (!file) {
+        puts("ok");
         return NULL;
-    map = malloc(sizeof(wolf_map_t));
+    }
     fread(&map->len_x, sizeof(int), 1, file);
     fread(&map->len_y, sizeof(int), 1, file);
     map->map = malloc(sizeof(int *) * map->len_y);

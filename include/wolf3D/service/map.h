@@ -18,7 +18,7 @@ typedef struct {
 } wolf_map_t;
 
 wolf_map_t *read_map(const char *filename);
-bool save_map_file(wolf_map_t *map, const char *path);
+bool save_map(const char *path, wolf_map_t *map);
 void free_wolf_map(wolf_map_t *map);
 
 bool is_wall(wolf_map_t *map, int x, int y);
