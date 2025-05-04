@@ -9,6 +9,7 @@
 #include "player.h"
 #include "raycast.h"
 #include <SFML/Graphics.h>
+#include <SFML/Window/Keyboard.h>
 
 void init_wall_renderer(
     wall_renderer_t *renderer,
@@ -22,31 +23,30 @@ void init_wall_renderer(
 void draw_floor_and_ceiling(wall_renderer_t *renderer)
 {
     sfRectangleShape *rect = renderer->wall;
-    sfVector2f size = {WINDOW_WIDTH, WINDOW_HEIGHT_DIV_2};
+    sfVector2f size = {WINDOW_WIDTH, WINDOW_HEIGHT};
 
     sfRectangleShape_setSize(rect, size);
     sfRectangleShape_setPosition(rect, VECF(0, 0));
     sfRectangleShape_setFillColor(rect, sfColor_fromRGB(100, 100, 100));
     sfRenderWindow_drawRectangleShape(renderer->window, rect, NULL);
-    sfRectangleShape_setPosition(rect, VECF(0, WINDOW_HEIGHT_DIV_2));
+    sfRectangleShape_setPosition(
+        rect, VECF(0, WINDOW_HEIGHT_DIV_2 - renderer->top));
     sfRectangleShape_setFillColor(rect, sfColor_fromRGB(50, 50, 50));
     sfRenderWindow_drawRectangleShape(renderer->window, rect, NULL);
 }
 
 void render_wall_column(
-    wall_renderer_t *renderer,
+    wall_renderer_t *rdr,
     float wall_height,
     int column,
     sfColor color
 )
 {
-    sfRectangleShape *rect = renderer->wall;
-    float wall_top = (WINDOW_HEIGHT / 2) - (wall_height / 2.0f);
+    sfRectangleShape *rect = rdr->wall;
+    float wall_top = WINDOW_HEIGHT_DIV_2 - (wall_height / 2.0f) - rdr->top;
 
-    if (wall_top < 0)
-        wall_top = 0;
     sfRectangleShape_setSize(rect, (sfVector2f){1, wall_height});
     sfRectangleShape_setPosition(rect, (sfVector2f){column, wall_top});
     sfRectangleShape_setFillColor(rect, color);
-    sfRenderWindow_drawRectangleShape(renderer->window, rect, NULL);
+    sfRenderWindow_drawRectangleShape(rdr->window, rect, NULL);
 }

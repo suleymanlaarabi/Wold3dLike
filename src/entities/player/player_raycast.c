@@ -5,11 +5,14 @@
 ** source file
 */
 
-#include "entity_kit.h"
-#include "player.h"
-#include "raycast.h"
 #include <SFML/Graphics.h>
 #include <math.h>
+#include <math.h>
+#include "engine.h"
+#include "map.h"
+#include "player.h"
+#include "raycast.h"
+
 
 void cast_player_rays(
     wolf_map_t *map,
@@ -19,22 +22,17 @@ void cast_player_rays(
     float ray_angle = player->angle - FOV_DIV_2;
     raycast_result_t result;
     float corrected = 0.0;
-    float wall_height = 0.0;
-    raycast_t ray = {
-        .start = {.x = player->x, .y = player->y },
-    };
+    raycast_t ray = { .start = player->pos };
 
     for (int i = 0; i < NUM_RAYS; i++) {
-        ray.direction.x = cosf(ray_angle);
-        ray.direction.y = sinf(ray_angle);
+        ray.direction = VECF(cosf(ray_angle), sinf(ray_angle));
         result = cast_ray(map, ray);
         corrected = result.distance * cos(ray_angle - player->angle);
-        wall_height = (TILE_SIZE / corrected) * WINDOW_WIDTH_DIV_2;
         render_wall_column(
             &player->renderer,
-            wall_height,
+            (TILE_SIZE / corrected) * WINDOW_WIDTH_DIV_2,
             i,
-            result.is_side_left ? sfRed: sfColor_fromRGB(200, 0, 0)
+            result.is_side_left ? sfRed : sfColor_fromRGB(200, 0, 0)
         );
         ray_angle += ANGLE_STEP;
     }

@@ -6,66 +6,92 @@
 */
 
 #include "raycast.h"
+#include "map.h"
 #include <math.h>
+
+static dda_state_t dda_init(
+    sfVector2f pos,
+    sfVector2f dir
+)
+{
+    dda_state_t s = {
+        .delta = { fabsf(1.0f / dir.x), fabsf(1.0f / dir.y) },
+        .map = { (pos.x / TILE_SIZE), (pos.y / TILE_SIZE) }
+    };
+
+    if (dir.x < 0) {
+        s.step.x = -1;
+        s.side.x = (pos.x - s.map.x * TILE_SIZE) / TILE_SIZE * s.delta.x;
+    } else {
+        s.step.x = 1;
+        s.side.x = ((s.map.x + 1) * TILE_SIZE - pos.x) / TILE_SIZE * s.delta.x;
+    }
+    if (dir.y < 0) {
+        s.step.y = -1;
+        s.side.y = (pos.y - s.map.y * TILE_SIZE) / TILE_SIZE * s.delta.y;
+    } else {
+        s.step.y = 1;
+        s.side.y = ((s.map.y + 1) * TILE_SIZE - pos.y) / TILE_SIZE * s.delta.y;
+    }
+    return s;
+}
+
+static int dda_traverse(wolf_map_t *map, dda_state_t *s)
+{
+    int hit_vertical;
+
+    while (1) {
+        hit_vertical = s->side.x < s->side.y;
+        if (hit_vertical) {
+            s->side.x += s->delta.x;
+            s->map.x += s->step.x;
+        } else {
+            s->side.y += s->delta.y;
+            s->map.y += s->step.y;
+        }
+        if (is_wall(map, s->map.x, s->map.y))
+            return !hit_vertical;
+    }
+}
+
+static float dda_distance(
+    dda_state_t *s,
+    sfVector2f start,
+    sfVector2f dir,
+    int side
+)
+{
+    float dist;
+
+    if (side == 0) {
+        dist =
+            (s->map.x - start.x / TILE_SIZE + (1 - s->step.x) * 0.5f) / dir.x;
+        s->perp_wall_dist = (s->side.x - s->delta.x);
+    } else {
+        dist =
+            (s->map.y - start.y / TILE_SIZE + (1 - s->step.y) * 0.5f) / dir.y;
+        s->perp_wall_dist = (s->side.y - s->delta.y);
+    }
+    return fabsf(dist) * TILE_SIZE;
+}
 
 raycast_result_t cast_ray(wolf_map_t *map, raycast_t ray)
 {
-    int map_x = (ray.start.x / TILE_SIZE);
-    int map_y = (ray.start.y / TILE_SIZE);
+    dda_state_t s = dda_init(ray.start, ray.direction);
+    int side = dda_traverse(map, &s);
+    float dist = dda_distance(&s, ray.start, ray.direction, side);
+    float wallx;
+    float hit_x;
 
-    float delta_dist_x = fabsf(1.0f / ray.direction.x);
-    float delta_dist_y = fabsf(1.0f / ray.direction.y);
-
-    float side_dist_x = 0;
-    float side_dist_y = 0;
-
-    int step_x = 0;
-    int step_y = 0;
-    int hit = 0;
-    int side = 0;
-
-    float distance = 0;
-
-    if (ray.direction.x < 0) {
-        step_x = -1;
-        side_dist_x = (ray.start.x - map_x * TILE_SIZE) / TILE_SIZE * delta_dist_x;
-    } else {
-        step_x = 1;
-        side_dist_x = ((map_x + 1) * TILE_SIZE - ray.start.x) / TILE_SIZE * delta_dist_x;
-    }
-
-    if (ray.direction.y < 0) {
-        step_y = -1;
-        side_dist_y = (ray.start.y - map_y * TILE_SIZE) / TILE_SIZE * delta_dist_y;
-    } else {
-        step_y = 1;
-        side_dist_y = ((map_y + 1) * TILE_SIZE - ray.start.y) / TILE_SIZE * delta_dist_y;
-    }
-
-    while (!hit) {
-        if (side_dist_x < side_dist_y) {
-            side_dist_x += delta_dist_x;
-            map_x += step_x;
-            side = 0;
-        } else {
-            side_dist_y += delta_dist_y;
-            map_y += step_y;
-            side = 1;
-        }
-
-        if (is_wall(map, map_x, map_y)) {
-            hit = 1;
-        }
-    }
-    if (side == 0) {
-        distance = (map_x - ray.start.x / TILE_SIZE + (1 - step_x) / 2.0f) / ray.direction.x;
-    } else {
-        distance = (map_y - ray.start.y / TILE_SIZE + (1 - step_y) / 2.0f) / ray.direction.y;
-    }
-
-
+    if (side == 0)
+        hit_x = ray.start.y / TILE_SIZE + s.perp_wall_dist * ray.direction.y;
+    else
+        hit_x = ray.start.x / TILE_SIZE + s.perp_wall_dist * ray.direction.x;
+    hit_x -= floorf(hit_x);
+    wallx = hit_x * TILE_SIZE;
     return (raycast_result_t) {
-        .distance = fabsf(distance) * TILE_SIZE,
-        .is_side_left = side
+        .is_side_left = side,
+        .distance = dist,
+        .wallx = wallx
     };
 }
