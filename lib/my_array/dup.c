@@ -23,3 +23,16 @@ char **dup_str_array(char **array)
     new[i] = NULL;
     return new;
 }
+
+int **dup_int_array(int **array, int len_y, int len_x)
+{
+    int **new = malloc(sizeof(int *) * len_y);
+
+    for (int i = 0; i < len_y; i++) {
+        new[i] = malloc(sizeof(int) * len_x);
+        for (int x = 0; x < len_x; x++) {
+            new[i][x] = array[i][x];
+        }
+    }
+    return new;
+}

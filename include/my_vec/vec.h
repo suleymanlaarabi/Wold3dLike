@@ -19,7 +19,13 @@ typedef struct my_vec_s {
     size_t capacity;
 } my_vec_t;
 
-typedef void (*func_transform_t)(void *, void *);
+typedef void (*func_transform_t)(void *, void *, void *);
+
+typedef struct {
+    func_transform_t func;
+    size_t new_size;
+    void *data;
+} vec_transform_t;
 
 void my_vec_init(my_vec_t *vec, size_t elem_size, size_t capacity);
 void my_vec_free(my_vec_t *vec);
@@ -34,13 +40,8 @@ my_vec_t *new_vec(
     size_t element_size,
     size_t capacity
 );
+bool my_vec_emplace_bulk(my_vec_t *vec, size_t count);
 void str_to_vector(my_vec_t *vec, char *str, const char *delim);
-void my_vec_transform(
-    my_vec_t *vec,
-    my_vec_t *new,
-    func_transform_t func,
-    size_t new_size
-);
 typedef my_vec_t string_t;
 
 // STRING

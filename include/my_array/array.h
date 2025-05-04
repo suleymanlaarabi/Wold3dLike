@@ -17,5 +17,6 @@ void print_str_array(char **array);
 char **dup_str_array(char **array);
 uint array_size(char **array);
 char **trime_all(char **array);
+int **dup_int_array(int **array, int len_y, int len_x);
 
 #endif
