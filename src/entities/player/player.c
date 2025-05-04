@@ -9,11 +9,11 @@
 #include "player.h"
 #include "entity_kit.h"
 #include "factory_update.h"
+#include "factory_map.h"
 #include "factory_entity_data.h"
 #include "map.h"
 #include "raycast.h"
 #include <SFML/Graphics.h>
-#include <SFML/Window/Keyboard.h>
 #include <math.h>
 #include <stdlib.h>
 
@@ -56,7 +56,8 @@ entity_t *create_player_entity(
 {
     entity_t *entity = FACTORY(engine, scene,
         factory_entity_data(init_player(engine->window)),
-        factory_update(update_player)
+        factory_update(update_player),
+        factory_map("player")
     );
 
     entity->free_func = (void *) free_player;

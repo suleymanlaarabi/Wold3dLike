@@ -20,7 +20,7 @@ static void add_click_data(
     free(func_data);
 }
 
-entity_factory_t factory_click(click_func_t func, void *data)
+entity_factory_t factory_click(void *func, void *data)
 {
     return new_factory(
         SIZED_PTR(FUNC_DATA(func, data)),

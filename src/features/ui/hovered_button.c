@@ -41,19 +41,15 @@ entity_t *add_hovered_button(
 {
     sfFloatRect bounds = sfSprite_getGlobalBounds(entity->element.sprite);
 
-    sfSprite_move(
-        entity->element.sprite,
+    sfSprite_move(entity->element.sprite,
+        VECF(bounds.width / 2, bounds.height / 2)
+    );
+    sfSprite_setOrigin(entity->element.sprite,
         VECF(bounds.width / 2,
             bounds.height / 2
         )
     );
-    sfSprite_setOrigin(
-        entity->element.sprite,
-        VECF(bounds.width / 2,
-            bounds.height / 2
-        ));
-    add_hovered_func(
-        entity,
+    add_hovered_func(entity,
         (void *) update_hovered,
         (void *) remove_hovered,
         NULL

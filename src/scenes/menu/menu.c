@@ -6,11 +6,10 @@
 */
 
 #include "engine.h"
-#include "factory_sprite.h"
+#include "factory.h"
+#include "prefab.h"
 #include "factory_bouncing.h"
 #include "factory_click.h"
-#include "factory_hover.h"
-#include "factory_position.h"
 #include "hashtable.h"
 #include "vec.h"
 #include "entity_utils.h"
@@ -38,34 +37,30 @@ entity_t *entity_sprite_with_position(
 
 void init_start_and_quit_button(engine_t *engine, scene_t *new)
 {
-    FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(300, 875, 1),
-        factory_hover("StartButtonHover", "StartButton"),
-        factory_click((click_func_t)change_scene_on_click, "game"),
+    FACTORY(engine, new,
+        button_prefab(VECF(300, 875), "StartButton", "StartButtonHover"),
+        factory_click(change_scene_on_click, "game"),
         factory_bouncing(100.0)
     );
-    FACTORY(engine, new, factory_sprite("QuitButton"),
-        factory_position(1813, 105, 1),
-        factory_hover("QuitButtonHover", "QuitButton"),
-        factory_click((void *)close_window_on_click, NULL),
+    FACTORY(engine, new,
+        button_prefab(VECF(1813, 105), "QuitButton", "QuitButtonHover"),
+        CLICK(close_window_on_click),
         factory_bouncing(1.04)
     );
 }
 
 void menu(engine_t *engine, scene_t *new)
 {
-    FACTORY(engine, new, factory_sprite("background"),
-        factory_position(960, 540, 1)
+    FACTORY(engine, new,
+        sprite_prefab(960, 540, "background")
     );
-    FACTORY(engine, new, factory_sprite("StartButton"),
-        factory_position(875, 875, 1),
-        factory_hover("StartButtonHover", "StartButton"),
-        factory_click((click_func_t)change_scene_on_click, "editmap"),
+    FACTORY(engine, new,
+        button_prefab(VECF(875, 875), "StartButton", "StartButtonHover"),
+        factory_click(change_scene_on_click, "editmap"),
         factory_bouncing(100.0)
     );
-    FACTORY(engine, new, factory_sprite("SettingsButton"),
-        factory_position(579, 877, 1),
-        factory_hover("SettingsButtonHover", "SettingsButton"),
+    FACTORY(engine, new,
+        button_prefab(VECF(579, 877), "SettingsButton", "SettingsButtonHover"),
         factory_bouncing(1.04)
     );
     init_start_and_quit_button(engine, new);

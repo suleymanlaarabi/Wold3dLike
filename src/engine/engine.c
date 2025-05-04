@@ -5,6 +5,7 @@
 ** source file
 */
 
+#include <SFML/Graphics/Image.h>
 #include <stdlib.h>
 #include <string.h>
 #include <SFML/Graphics.h>
@@ -29,8 +30,10 @@ void set_icon(engine_t *engine, char *icon_path)
     if (!icon_path)
         return;
     icon_image = sfImage_createFromFile(icon_path);
-    if (icon_image)
+    if (icon_image) {
         icon = sfImage_getPixelsPtr(icon_image);
+        sfImage_destroy(icon_image);
+    }
     if (icon)
         sfRenderWindow_setIcon(engine->window, 32, 32, icon);
 }

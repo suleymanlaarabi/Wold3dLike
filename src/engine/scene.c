@@ -61,18 +61,3 @@ void free_scene(scene_t *scene)
         my_vec_free(&scene->event_handlers[i]);
     free(scene);
 }
-
-void add_event(
-    scene_t *scene,
-    sfKeyCode key,
-    void (*func) (engine_t *, void *),
-    void *data
-)
-{
-    event_t evt = {
-        .func = func,
-        .data = data
-    };
-
-    my_vec_push(&scene->events_list[key], &evt);
-}

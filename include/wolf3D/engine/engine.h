@@ -32,6 +32,7 @@
     #define GET_FONT(e, p) GET(e->asset_server.fonts, #p)
     #define NEXT_ENTITY(scene) my_vec_emplace(&scene->entities)
     #define VECF(x, y) ((sfVector2f) {(float) x, (float) y})
+    #define VECI(x, y) ((sfVector2i) {(int) x, (int) y})
     #define VECF_SPLAT(x) VECF(x, x)
     #define ENTITY(s) NEXT_ENTITY(s)
     #define VECPUSH(t, e, ...) my_vec_push(&e, &(t) __VA_ARGS__ )
