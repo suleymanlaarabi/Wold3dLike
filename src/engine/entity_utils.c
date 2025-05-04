@@ -5,6 +5,7 @@
 ** source file
 */
 
+#include <SFML/Graphics/CircleShape.h>
 #include <SFML/Graphics/Rect.h>
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/System.h>
@@ -13,7 +14,10 @@
 
 entity_t *set_position(entity_t *entity, sfVector2f pos)
 {
-    sfSprite_setPosition(entity->element.sprite, pos);
+    if (entity->type == ENTITY_SPRITE)
+        sfSprite_setPosition(entity->element.sprite, pos);
+    else if (entity->type == ENTITY_CIRCLE_SHAPE)
+        sfCircleShape_setPosition(entity->element.circle, pos);
     return entity;
 }
 
@@ -21,8 +25,16 @@ entity_t *set_origin(entity_t *entity)
 {
     sfIntRect sprite_rect = sfSprite_getTextureRect(entity->element.sprite);
 
-    sfSprite_setOrigin(entity->element.sprite, (sfVector2f){(float)sprite_rect.width / 2,
-        (float)sprite_rect.height / 2});
+    if (entity->type == ENTITY_SPRITE)
+        sfSprite_setOrigin(
+            entity->element.sprite,
+            VECF(sprite_rect.width / 2, sprite_rect.height / 2)
+        );
+    else if (entity->type == ENTITY_CIRCLE_SHAPE)
+        sfCircleShape_setOrigin(
+            entity->element.circle,
+            VECF(sprite_rect.width / 2, sprite_rect.height / 2)
+        );
     return entity;
 }
 
