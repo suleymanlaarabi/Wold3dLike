@@ -13,7 +13,36 @@
 #include "vectors.h"
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/System/Vector2.h>
+#include <SFML/Window/Event.h>
+#include <SFML/Window/Joystick.h>
 #include <math.h>
+
+static sfVector2f compute_controller_pos(
+    sfVector2f next,
+    float *speed
+)
+{
+    float x_axis = .0;
+    float y_axis = .0;
+    float x_factor = .0;
+    float y_factor = .0;
+    float dead_zone = .0;
+
+    if (sfJoystick_isConnected(0)) {
+        x_axis = sfJoystick_getAxisPosition(0, sfJoystickX);
+        y_axis = sfJoystick_getAxisPosition(0, sfJoystickY);
+        x_factor = x_axis / 100.f;
+        y_factor = y_axis / 100.f;
+        dead_zone = 0.2f;
+        if (fabs(x_factor) < dead_zone)
+            x_factor = 0.f;
+        if (fabs(y_factor) < dead_zone)
+            y_factor = 0.f;
+        next.x += *speed * x_factor;
+        next.y += *speed * y_factor;
+    }
+    return next;
+}
 
 static sfVector2f compute_pos(
     sfVector2f next,
@@ -22,6 +51,7 @@ static sfVector2f compute_pos(
     float angle
 )
 {
+    next = compute_controller_pos(next, &speed);
     if (sfKeyboard_isKeyPressed(sfKeyZ)) {
         next.x += direction.x;
         next.y += direction.y;
