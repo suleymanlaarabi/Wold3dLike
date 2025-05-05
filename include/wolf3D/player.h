@@ -11,7 +11,7 @@
     #include <SFML/System/Vector2.h>
     #define FOV 1.0471975512
     #define FOV_DIV_2 0.52359877559
-    #define ROTATION_SPEED 3.f
+    #define ROTATION_SPEED 0.2f
     #define ANGLE_STEP 0.00054541539
     #define COS_STEP 0.99999985126
     #define SIN_STEP 0.00054541536
@@ -34,6 +34,11 @@ extern sfVector2f ray_directions[NUM_RAYS];
 extern float ray_dot_products[NUM_RAYS];
 
 typedef struct {
+    int ammo;
+    float life;
+} player_inventory_t;
+
+typedef struct {
     sfVector2f pos;
     float angle;
     wall_renderer_t renderer;
@@ -45,10 +50,10 @@ void cast_player_rays(
 );
 
 void render_wall_column(
-    wall_renderer_t *renderer,
+    wall_renderer_t *rdr,
+    raycast_result_t result,
     float wall_height,
-    int column,
-    sfColor color
+    int column
 );
 
 // VIEW

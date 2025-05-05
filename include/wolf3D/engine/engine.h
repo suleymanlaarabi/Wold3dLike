@@ -108,6 +108,8 @@ typedef struct entity_s {
     free_t free_func;
 } entity_t;
 
+typedef my_vec_t entity_collection_t;
+
 typedef struct {
     command_func_t func;
     void *data;

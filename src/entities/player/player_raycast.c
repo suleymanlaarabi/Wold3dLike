@@ -30,9 +30,9 @@ void cast_player_rays(
         corrected = result.distance * cos(ray_angle - player->angle);
         render_wall_column(
             &player->renderer,
+            result,
             (TILE_SIZE / corrected) * WINDOW_WIDTH_DIV_2,
-            i,
-            result.is_side_left ? sfRed : sfColor_fromRGB(200, 0, 0)
+            i
         );
         ray_angle += ANGLE_STEP;
     }
