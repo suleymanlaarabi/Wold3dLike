@@ -30,6 +30,8 @@ typedef struct {
     float window_height;
     float window_height_div_2;
     float num_ray;
+    uint music_volume;
+    uint sound_effect_volume;
 } settings_t;
 
 typedef struct {
@@ -54,5 +56,7 @@ void change_window_size
 
 entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos);
 void init_set(engine_t *engine, scene_t *scene);
+void music_manager(engine_t *engine, scene_t *new);
+void sound_effect_manager(engine_t *engine, scene_t *new);
 
 #endif

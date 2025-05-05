@@ -28,6 +28,7 @@ void settings(engine_t *engine, scene_t *new)
         factory_click((click_func_t)change_scene_on_click, "menu"),
         factory_bouncing(1.04)
     );
-    build_slider(engine, new, (sfVector2f){425, 450.0});
     window_size_buttons(engine, new);
+    music_manager(engine, new);
+    sound_effect_manager(engine, new);
 }
