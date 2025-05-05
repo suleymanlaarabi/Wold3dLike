@@ -42,7 +42,7 @@ static editmap_state_t *init_map_state(void)
     return ALLOC_STRUCT(state);
 }
 
-static void spawn_ui(engine_t *engine, scene_t *new)
+static void spawn_first_button(engine_t *engine, scene_t *new)
 {
     FACTORY(engine, new,
         button_prefab(VECF(300, 950), "SaveMapButton", "SaveMapButtonHover"),
@@ -52,16 +52,23 @@ static void spawn_ui(engine_t *engine, scene_t *new)
         button_prefab(VECF(650, 950), "ResetMapButton", "ResetMapButtonHover"),
         CLICK(clear_editmap)
     );
+}
+
+static void spawn_ui(engine_t *engine, scene_t *new)
+{
     FACTORY(engine, new,
-        button_prefab(VECF(1000, 950), "UpscaleMapButton", "UpscaleMapButtonHover"),
+        button_prefab(VECF(1000, 950), "UpscaleMapButton",
+        "UpscaleMapButtonHover"),
         CLICK(increase_size)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(1350, 950), "DownscaleMapButton", "DownscaleMapButtonHover"),
+        button_prefab(VECF(1350, 950), "DownscaleMapButton",
+        "DownscaleMapButtonHover"),
         CLICK(reduce_size)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(1700, 950), "ChangePenButton", "ChangePenButtonHover"),
+        button_prefab(VECF(1700, 950), "ChangePenButton",
+        "ChangePenButtonHover"),
         CLICK(toggle_erase_mode)
     );
 }
@@ -75,6 +82,7 @@ void editmap(engine_t *engine, scene_t *new)
         factory_entity_free(free_editmap)
     );
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
+    spawn_first_button(engine, new);
     spawn_ui(engine, new);
     map_entity(engine,
         textbox_entity(engine, new, VECF(245, 110),
