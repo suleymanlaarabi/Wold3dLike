@@ -31,4 +31,5 @@ void settings(engine_t *engine, scene_t *new)
     window_size_buttons(engine, new);
     music_manager(engine, new);
     sound_effect_manager(engine, new);
+    mouse_sensibilty(engine, new);
 }

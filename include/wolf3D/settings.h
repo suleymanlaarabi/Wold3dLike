@@ -58,5 +58,6 @@ entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos);
 void init_set(engine_t *engine, scene_t *scene);
 void music_manager(engine_t *engine, scene_t *new);
 void sound_effect_manager(engine_t *engine, scene_t *new);
+void mouse_sensibilty(engine_t *engine, scene_t *new);
 
 #endif

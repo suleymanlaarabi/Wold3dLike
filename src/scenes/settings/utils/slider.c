@@ -25,22 +25,21 @@
 #include <math.h>
 #include <stdbool.h>
 
-static slider_t *set_slider(settings_t *set)
+static slider_t *set_slider(settings_t *set, sfVector2f *rect_size)
 {
     slider_t *data = malloc(sizeof(slider_t));
-    sfVector2f rect_size = {
-        set->window_width - (0.45 * set->window_width),
-        RECT_THICKNESS
-    };
+     
     sfColor outline_color = {210.0, 66.0, 35.0, 255.0};
 
+    rect_size->x = set->window_width - (0.65 * set->window_width);
+    rect_size->y =RECT_THICKNESS;
     data->level = 50;
     data->rect_shape = sfRectangleShape_create();
     data->circle_shape = sfCircleShape_create();
     sfCircleShape_setRadius(data->circle_shape, SLIDER_CIRCLE_RADIUS);
     sfCircleShape_setFillColor(data->circle_shape, outline_color);
     sfRectangleShape_setFillColor(data->rect_shape, outline_color);
-    sfRectangleShape_setSize(data->rect_shape, rect_size);
+    sfRectangleShape_setSize(data->rect_shape, *rect_size);
     return data;
 }
 
@@ -84,7 +83,8 @@ void update_slider(engine_t *engine, entity_t *entity)
 entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
-    slider_t *data = set_slider(set);
+    sfVector2f rect_size = {0, 0};
+    slider_t *data = set_slider(set, &rect_size);
     entity_t *entity = NULL;
     sfVector2f circle_pos = {
         set->window_width_div_2 - SLIDER_CIRCLE_RADIUS,
@@ -93,6 +93,8 @@ entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos)
 
     sfCircleShape_setOrigin(data->circle_shape,
         (sfVector2f){SLIDER_CIRCLE_RADIUS, SLIDER_CIRCLE_RADIUS});
+        // sfRectangleShape_setOrigin(data->rect_shape,
+        //     (sfVector2f){rect_size.x * 1.5, 0.0});
     sfRectangleShape_setPosition(data->rect_shape, pos);
     sfCircleShape_setPosition(data->circle_shape, circle_pos);
     entity = FACTORY(engine, scene,
