@@ -45,23 +45,23 @@ static editmap_state_t *init_map_state(void)
 static void spawn_ui(engine_t *engine, scene_t *new)
 {
     FACTORY(engine, new,
-        button_prefab(VECF(300, 950), "StartButton", "StartButtonHover"),
+        button_prefab(VECF(300, 950), "SaveMapButton", "SaveMapButtonHover"),
         CLICK(save_editmap)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(650, 950), "StartButton", "StartButtonHover"),
+        button_prefab(VECF(650, 950), "ResetMapButton", "ResetMapButtonHover"),
         CLICK(clear_editmap)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(1000, 950), "StartButton", "StartButtonHover"),
+        button_prefab(VECF(1000, 950), "UpscaleMapButton", "UpscaleMapButtonHover"),
         CLICK(increase_size)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(1350, 950), "StartButton", "StartButtonHover"),
+        button_prefab(VECF(1350, 950), "DownscaleMapButton", "DownscaleMapButtonHover"),
         CLICK(reduce_size)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(1700, 950), "StartButton", "StartButtonHover"),
+        button_prefab(VECF(1700, 950), "ChangePenButton", "ChangePenButtonHover"),
         CLICK(toggle_erase_mode)
     );
 }
