@@ -9,7 +9,6 @@
 #include "settings.h"
 #include "engine.h"
 #include "factory_sprite.h"
-#include "factory_bouncing.h"
 #include "factory_click.h"
 #include "factory_hover.h"
 #include "factory_position.h"
