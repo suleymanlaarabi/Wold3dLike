@@ -22,7 +22,9 @@
 static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
 {
     entity_t *entity = create_entity(
-        my_vec_emplace(&scene->entities), NULL);
+        my_vec_emplace(&scene->entities),
+        NULL
+    );
 
     entity->data = read_map("./map.wtf");
     entity->free_func = (void *) free_wolf_map;
@@ -35,16 +37,18 @@ void game(engine_t *engine, scene_t *new)
     create_player_entity(engine, new);
     create_player_view_entity(engine, new);
     create_minimap(engine, new);
-    FACTORY(engine, new,
-        factory_circle_shape(4, sfWhite),
-        factory_position(WINDOW_WIDTH_DIV_2, WINDOW_HEIGHT_DIV_2, 1)
-    );
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
-    FACTORY(engine, new,
-        factory_sprite("QuitButton"),
-        factory_position(85, 85, 1),
-        factory_hover("QuitButtonHover", "QuitButton"),
-        factory_click((click_func_t) change_scene_on_click, "menu")
+    SPAWN(engine, new,
+        (
+            factory_sprite("QuitButton"),
+            factory_position(85, 85, 1),
+            factory_hover("QuitButtonHover", "QuitButton"),
+            factory_click((click_func_t) change_scene_on_click, "menu")
+        ),
+        (
+            factory_circle_shape(4, sfWhite),
+            factory_position(WINDOW_WIDTH_DIV_2, WINDOW_HEIGHT_DIV_2, 1)
+        )
     );
     add_map_xy_entity(engine, new);
 }

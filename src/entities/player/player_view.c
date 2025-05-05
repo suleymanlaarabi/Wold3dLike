@@ -7,6 +7,7 @@
 
 #include <SFML/Audio/Music.h>
 #include <SFML/Graphics.h>
+#include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
 #include <math.h>
 #include "factory.h"
@@ -19,13 +20,13 @@
 #include "engine.h"
 #include "my.h"
 
-static void update_gun_pos(float delta_time, sfSprite *sprite)
+static void update_gun_pos(engine_t *engine, sfSprite *sprite)
 {
     static float y = 0;
 
     if (!(sfKeyboard_isKeyPressed(sfKeyZ) || sfKeyboard_isKeyPressed(sfKeyS)))
         return;
-    y += delta_time * SPEED;
+    y += engine->delta_time * SPEED;
     sfSprite_setPosition(sprite, VECF(775, 600 + (sinf(y) * AMPL)));
 }
 
@@ -36,7 +37,7 @@ static void player_view_update(
 {
     transition_t transition;
 
-    update_gun_pos(engine->delta_time, entity->element.sprite);
+    update_gun_pos(engine, entity->element.sprite);
     if (engine->mouse_left) {
         transition = (transition_t) {
             .duration = 0.05,

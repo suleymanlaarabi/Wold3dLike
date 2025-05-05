@@ -27,16 +27,16 @@ static void update_player(
 
     player->renderer.top = sfKeyboard_isKeyPressed(sfKeyLControl) ? 100. : 0;
     update_player_position(map, player, engine->delta_time);
-    update_player_angle(player, engine->delta_time);
+    update_player_angle(engine, player);
     draw_floor_and_ceiling(&player->renderer);
     cast_player_rays(map, player);
 }
 
-static player_t *init_player(sfRenderWindow *window)
+static player_t *init_player(engine_t *engine)
 {
     player_t *player = malloc(sizeof(player_t));
 
-    init_wall_renderer(&player->renderer, window);
+    init_wall_renderer(engine, &player->renderer);
     player->pos.x = 1.1 * TILE_SIZE;
     player->pos.y = 1.1 * TILE_SIZE;
     player->angle = M_PI / 2;
@@ -55,7 +55,7 @@ entity_t *create_player_entity(
 )
 {
     entity_t *entity = FACTORY(engine, scene,
-        factory_entity_data(init_player(engine->window)),
+        factory_entity_data(init_player(engine)),
         factory_update(update_player),
         factory_map("player")
     );

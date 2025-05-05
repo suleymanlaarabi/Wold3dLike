@@ -40,6 +40,7 @@ static const resource_entry_t assets_table[] = {
         "DownscaleMapButtonHover.png"},
     {"ChangePenButton", "./assets/ui/ChangePenButton.png"},
     {"ChangePenButtonHover", "./assets/ui/hover/ChangePenButtonHover.png"},
+    {"brick", "./assets/brick.png"},
     {NULL, NULL}
 };
 

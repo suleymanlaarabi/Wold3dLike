@@ -75,7 +75,10 @@ void update_player_position(
     player_t *player,
     float delta_time
 );
-void update_player_angle(player_t *player, float delta_time);
+void update_player_angle(
+    engine_t *engine,
+    player_t *player
+);
 void draw_floor_and_ceiling(wall_renderer_t *renderer);
 void cast_all_rays(
     wolf_map_t *map,

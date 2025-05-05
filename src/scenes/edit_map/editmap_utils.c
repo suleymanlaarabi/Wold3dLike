@@ -81,4 +81,5 @@ void reduce_size(
     wolf_map_t *map = get_mapped_entity(engine, "map")->data;
 
     map->len_y -= 1;
+    map->len_x -= 1;
 }
