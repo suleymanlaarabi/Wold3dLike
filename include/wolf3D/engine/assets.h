@@ -27,6 +27,8 @@ static const resource_entry_t assets_table[] = {
     {"SettingsButtonHover", "./assets/ui/hover/SettingsHover.png"},
     {"QuitButton", "./assets/ui/QuitButton.png"},
     {"QuitButtonHover", "./assets/ui/hover/QuitButtonHover.png"},
+    {"MapButton", "./assets/ui/MapButton.png"},
+    {"MapButtonHover", "./assets/ui/hover/MapButtonHover.png"},
     {NULL, NULL}
 };
 

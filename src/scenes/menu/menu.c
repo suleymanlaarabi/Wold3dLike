@@ -55,7 +55,7 @@ void menu(engine_t *engine, scene_t *new)
         sprite_prefab(960, 540, "background")
     );
     FACTORY(engine, new,
-        button_prefab(VECF(875, 875), "StartButton", "StartButtonHover"),
+        button_prefab(VECF(780, 875), "MapButton", "MapButtonHover"),
         factory_click(change_scene_on_click, "editmap"),
         factory_bouncing(100.0)
     );
