@@ -19,5 +19,6 @@ const sfUint8 *pixels_from_texture_col(sfTexture *texture, uint col)
     const sfUint8 *pixels = sfImage_getPixelsPtr(img);
     sfVector2u size = sfImage_getSize(img);
 
+    sfImage_destroy(img);
     return pixels + (col * size.y * 4);
 }
