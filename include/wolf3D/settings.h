@@ -11,7 +11,7 @@
     #include "my.h"
     #include <SFML/Graphics/Types.h>
     #include <SFML/System/Vector2.h>
-#include <stdbool.h>
+    #include <stdbool.h>
     #define MAX_SIZE_WIDTH 3840.0
     #define MAX_SIZE_HEIGHT 2160.0
     #define FULL_HD_WIDTH 1920.0
@@ -47,8 +47,8 @@ typedef struct {
 void window_size_buttons(engine_t *engine, scene_t *new);
 void change_window_size
 (
-    engine_t *engine, 
-    NOUSED entity_t *entity, 
+    engine_t *engine,
+    NOUSED entity_t *entity,
     window_size_t *window_size
 );
 

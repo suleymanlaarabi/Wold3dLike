@@ -30,7 +30,7 @@ static slider_t *set_slider(settings_t *set)
     slider_t *data = malloc(sizeof(slider_t));
     sfVector2f rect_size = {
         set->window_width - (0.45 * set->window_width),
-        RECT_THICKNESS 
+        RECT_THICKNESS
     };
     sfColor outline_color = {210.0, 66.0, 35.0, 255.0};
 
@@ -51,28 +51,34 @@ uint compute_level(sfFloatRect *float_rect, float x_circle_pos)
     return level;
 }
 
+void handle_click_slider(slider_t *slider, sfVector2f *mouse_pos,
+    sfFloatRect *float_rect)
+{
+    sfVector2f new_circle_pos = {mouse_pos->x,
+        sfCircleShape_getPosition(slider->circle_shape).y};
+
+    sfCircleShape_setPosition(slider->circle_shape,
+    new_circle_pos);
+    slider->level = compute_level(float_rect,
+        mouse_pos->x);
+}
+
 void update_slider(engine_t *engine, entity_t *entity)
 {
     slider_t *slider = entity->data;
-    sfFloatRect rect_shape = 
+    sfFloatRect float_rect =
         sfRectangleShape_getGlobalBounds(slider->rect_shape);
     sfVector2f mouse_pos = {engine->mouse_pos.x, engine->mouse_pos.y};
-    sfVector2f new_circle_pos = {mouse_pos.x,
-        sfCircleShape_getPosition(slider->circle_shape).y};
 
-    rect_shape.height += 30.0;
-    rect_shape.top -= 10.0;
+    float_rect.height += 30.0;
+    float_rect.top -= 10.0;
     sfRenderWindow_drawRectangleShape(engine->window, slider->rect_shape,
         NULL);
     sfRenderWindow_drawCircleShape(engine->window, slider->circle_shape,
         NULL);
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue &&
-        sfFloatRect_contains(&rect_shape, mouse_pos.x, mouse_pos.y) == sfTrue) {
-        sfCircleShape_setPosition(((slider_t *)entity->data)->circle_shape,
-        new_circle_pos);
-        ((slider_t *)entity->data)->level = compute_level(&rect_shape,
-            mouse_pos.x);
-    }
+        sfFloatRect_contains(&float_rect, mouse_pos.x, mouse_pos.y) == sfTrue)
+        handle_click_slider(entity->data, &mouse_pos, &float_rect);
 }
 
 entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos)
