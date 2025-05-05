@@ -1,140 +1,97 @@
-# Wolf3D
+# The Wolf3D
 
-## Présentation
+Welcome to **The Wolf3D**, an immersive project built as part of the Epitech curriculum. This project is inspired by classic first-person shooters like Wolfenstein 3D, showcasing fundamental concepts in 3D rendering, raycasting, and game development.
 
-**Wolf3D** est un moteur de jeu en 3D inspiré du célèbre jeu de tir à la première personne *Wolfenstein 3D*. Ce projet représente l’aboutissement de techniques de programmation avancées, utilisant le **langage C** et la bibliothèque **CSFML** pour créer un moteur de rendu 3D entièrement fonctionnel. Le jeu intègre un moteur de raycasting, des entités dynamiques, une interface utilisateur interactive, et une architecture modulaire pensée pour être évolutive et maintenable.
-
-L’objectif de ce projet est de fournir une expérience de jeu immersive tout en démontrant la puissance de la programmation bas niveau et d’algorithmes efficaces. Il s’agit également d’un exercice d’apprentissage dans le développement de jeux, la programmation graphique et les principes d’ingénierie logicielle.
-
----
-
-## Fonctionnalités
-
-- **Moteur de Raycasting** : Un moteur de rendu 2.5D qui simule un environnement 3D à l’aide de techniques de raycasting.
-- **Entités Dynamiques** : Prise en charge d’entités interactives comme les joueurs, ennemis et objets.
-- **Scènes Personnalisables** : Système modulaire de gestion de scènes pour créer des menus, niveaux et états du jeu.
-- **Interface Interactive** : Boutons survolables, éléments cliquables et animations pour une expérience utilisateur soignée.
-- **Intégration Audio** : Musique de fond et effets sonores via le module audio de CSFML.
-- **Éditeur de Cartes** : Outil séparé pour la création et l’édition de cartes du jeu.
+## Table of Contents
+- [About the Project](#about-the-project)
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Controls](#controls)
+- [Technologies Used](#technologies-used)
+- [Project Structure](#project-structure)
+- [Credits](#credits)
 
 ---
 
-## Prérequis
+## About the Project
 
-Avant de compiler et exécuter le projet, assurez-vous d’avoir les éléments suivants installés sur votre système :
+The Wolf3D project is a lightweight 3D renderer that uses raycasting to simulate a 3D environment from a 2D map. The primary goal of this project is to provide an introduction to basic rendering techniques and game mechanics.
 
-- **GCC** (GNU Compiler Collection)
-- **Make** (Outil d’automatisation de la compilation)
-- **CSFML** (Simple and Fast Multimedia Library pour C)
-- **Git** (Système de gestion de version)
-
-Sur Linux, vous pouvez installer les dépendances nécessaires avec la commande suivante :
-
-```bash
-sudo apt update && sudo apt install build-essential libcsfml-dev git
-```
+This project is not only a technical challenge but also a creative opportunity to explore the development of a simple game engine from scratch.
 
 ---
 
-## Compilation du Projet
+## Features
 
-### Cloner le Dépôt
-
-Commencez par cloner le dépôt sur votre machine locale :
-
-```bash
-git clone https://github.com/Akinator31/The-Wolf3D
-cd The-Wolf3D
-```
-
-### Compiler le Projet
-
-Pour compiler le projet, il suffit de lancer la commande suivante :
-
-```bash
-make
-```
-
-Cela compilera le code source et générera l’exécutable `wolf3D` dans le répertoire du projet.
-
-### Compilation en Mode Debug
-
-Pour compiler le projet avec les symboles de débogage et l’activation de l’assainisseur d’adresses :
-
-```bash
-make debug
-```
-
-### Nettoyage Complet
-
-Pour supprimer tous les fichiers compilés et repartir sur une base propre :
-
-```bash
-make fclean
-```
+- **Raycasting Engine**: Render a pseudo-3D world using 2D maps.
+- **Player Controls**: Move through the environment with smooth navigation.
+- **Simple Enemies and Obstacles**: Basic map objects to interact with.
+- **Customizable Maps**: Create your own levels using map files.
+- **Lightweight and Fast**: Optimized for performance in C.
 
 ---
 
-## Lancement du Projet
+## Installation
 
-Une fois le projet compilé, vous pouvez lancer le jeu avec la commande suivante :
-
-```bash
-./wolf3D
-```
-
-### Lancer les Tests
-
-Pour exécuter les tests unitaires du projet :
-
-```bash
-make tests_run
-```
-
-Cela compilera et exécutera la suite de tests, avec des détails sur chaque cas de test.
-
----
-
-## Éditeur de Cartes
-
-Le projet comprend un **éditeur de cartes** pour créer et modifier les maps du jeu. Pour le compiler et le lancer :
-
-1. Allez dans le dossier de l’éditeur :
+1. Clone the repository:
    ```bash
-   cd The-wolf3D-map-editor
+   git clone https://github.com/Akinator31/The-Wolf3D.git
+   cd The-Wolf3D
    ```
 
-2. Compilez l’éditeur :
+2. Build the project using the provided `Makefile`:
    ```bash
-   cargo build --release
+   make
    ```
 
-3. Lancez l’éditeur :
+3. Run the executable:
    ```bash
-   ./target/release/The-wolf3D-map-editor
+   ./wolf3d
    ```
 
 ---
 
-## Structure du Projet
+## Usage
 
-Le projet est organisé comme suit :
+After launching the program, you'll be able to explore the 3D environment. The map file determines the layout of the world, and you can load custom maps by placing them in the appropriate directory.
 
-- **src** : Contient le code source du moteur de jeu et de la logique.
-- **include** : Fichiers d’en-tête définissant les APIs et structures de données du projet.
-- **lib** : Bibliothèques personnalisées utilisées (ex. vecteurs, tables de hachage).
-- **assets** : Ressources du jeu comme les textures, sons et polices.
-- **tests** : Tests unitaires.
-- **The-wolf3D-map-editor** : Code source de l’éditeur de cartes.
+To customize the game, edit the map files located in the `maps/` directory.
 
 ---
 
-## Contrôles
+## Controls
 
-- **W/A/S/D** : Avancer, aller à gauche, reculer, aller à droite.
-- **Souris** : Regarder autour et interagir avec l’interface.
-- **Échap** : Pause ou retour au menu principal.
+- **W/A/S/D**: Move forward, left, backward, and right
+- **Arrow Keys**: Rotate the player's view
+- **ESC**: Quit the game
 
 ---
 
-Projet de fin d'année réalisé par 3 étudiants d'Epitech Toulouse en première année : [@Akinator31](https://github.com/Akinator31), [@suleymanlaarabi](https://github.com/suleymanlaarabi) et [@Nogo4](https://github.com/Nogo4)
+## Technologies Used
+
+- **C Language**: Core programming language for the project.
+- **Raycasting Algorithm**: To simulate 3D perspectives.
+- **Makefile**: For building the project efficiently.
+- **Simple Graphics Library**: Lightweight rendering for 2D and 3D visuals.
+
+---
+
+## Project Structure
+
+```
+The-Wolf3D/
+│
+├── src/                # Source files for the engine and game logic
+├── include/            # Header files
+├── assets/             # Textures, sprites, and other assets
+├── maps/               # Customizable map files
+├── Makefile            # Build automation
+└── README.md           # Project documentation
+```
+
+---
+
+## Credits
+
+This project was developed as part of the **Epitech curriculum** by [@Akinator31](https://github.com/Akinator31), [@suleymanlaarabi](https://github.com/suleymanlaarabi) et [@Nogo4](https://github.com/Nogo4).
