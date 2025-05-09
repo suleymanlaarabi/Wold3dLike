@@ -36,7 +36,7 @@ static dda_state_t dda_init(
     return s;
 }
 
-static int dda_traverse(wolf_map_t *map, dda_state_t *s)
+static int dda_traverse(wolf_map_t *map, dda_state_t *s, map_el_t *el)
 {
     int hit_vertical;
 
@@ -49,8 +49,10 @@ static int dda_traverse(wolf_map_t *map, dda_state_t *s)
             s->side.y += s->delta.y;
             s->map.y += s->step.y;
         }
-        if (is_wall(map, s->map.x, s->map.y))
+        if (is_wall(map, s->map.x, s->map.y)) {
+            *el = map->map[s->map.y][s->map.x];
             return !hit_vertical;
+        }
     }
 }
 
@@ -78,7 +80,8 @@ static float dda_distance(
 raycast_result_t cast_ray(wolf_map_t *map, raycast_t ray)
 {
     dda_state_t s = dda_init(ray.start, ray.direction);
-    int side = dda_traverse(map, &s);
+    map_el_t el = {0};
+    int side = dda_traverse(map, &s, &el);
     float dist = dda_distance(&s, ray.start, ray.direction, side);
     float wallx;
     float hit_x;
@@ -92,6 +95,7 @@ raycast_result_t cast_ray(wolf_map_t *map, raycast_t ray)
     return (raycast_result_t) {
         .is_side_left = side,
         .distance = dist,
-        .wallx = wallx
+        .wallx = wallx,
+        .map_value = el
     };
 }
