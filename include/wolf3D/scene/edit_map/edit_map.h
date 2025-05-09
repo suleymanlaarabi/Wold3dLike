@@ -9,11 +9,10 @@
     #define INCLUDED_EDIT_MAP_H
     #include "engine.h"
     #include "my.h"
+    #include "scene.h"
     #include <SFML/Graphics.h>
     #include <linux/limits.h>
     #include <stdbool.h>
-    #define BASE_X 200.0f
-    #define BASE_Y 200.0f
 
 void clear_editmap(
     NOUSED engine_t *engine,
@@ -40,6 +39,41 @@ void reduce_size(
     NOUSED entity_t *entity
 );
 
+void reduce_cell_size(
+    engine_t *engine,
+    NOUSED entity_t *entity
+);
+
+void increase_cell_size(
+    engine_t *engine,
+    NOUSED entity_t *entity
+);
+
+void bottom_map(
+    engine_t *engine
+);
+
+void top_map(
+    engine_t *engine
+);
+
+void left_map(
+    engine_t *engine
+);
+
+void right_map(
+    engine_t *engine
+);
+
+void update_size(
+    engine_t *engine,
+    sfEvent *evt
+);
+
+void reset_tile_rect_shape(editmap_state_t *state);
+
 void draw_map_edit(engine_t *engine, entity_t *entity);
+
+void spawn_ui(engine_t *engine, scene_t *new);
 
 #endif
