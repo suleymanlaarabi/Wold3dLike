@@ -10,6 +10,7 @@
     #include "engine.h"
     #include "map.h"
     #include "vec.h"
+    #include <SFML/System.h>
 
 typedef struct {
     char *name;
@@ -17,6 +18,7 @@ typedef struct {
 } map_file_t;
 
 typedef struct {
+    sfVector2f pos;
     float cell_size;
     sfRectangleShape *shape;
     bool erase;

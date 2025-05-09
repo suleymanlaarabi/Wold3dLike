@@ -11,7 +11,7 @@
 void add_event(
     scene_t *scene,
     sfKeyCode key,
-    void (*func) (engine_t *, void *),
+    void *func,
     void *data
 )
 {

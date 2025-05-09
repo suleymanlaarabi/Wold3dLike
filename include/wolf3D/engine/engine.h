@@ -11,7 +11,9 @@
     #include <SFML/System.h>
     #include <SFML/Window.h>
     #include "vec.h"
+    #include "my.h"
     #include "hashtable.h"
+    #define VIDEO_MODE ((sfVideoMode) {1920, 1080, 32})
     #define TO_RAD(x) (0.017453292f * (x))
     #define TO_DEG(x) ((x) * 57.295779513f)
     #define VOID(e) (void *) e
@@ -142,10 +144,23 @@ typedef struct scene_s {
 } scene_t;
 
 typedef struct {
+    void (*free_func) (void *);
+    void *value;
+} asset_entry_t;
+
+typedef struct {
     hashtable_t *textures;
     hashtable_t *sounds;
     hashtable_t *fonts;
+    hashtable_t *assets;
 } asset_server_t;
+
+void push_asset(
+    asset_server_t *server,
+    const char *id,
+    void *element,
+    void *free_func
+);
 
 typedef struct {
     sfCursor *hovered;
@@ -184,7 +199,13 @@ void add_scene(add_scene_t scene_builder, char *key, engine_t *engine);
 void add_event(
     scene_t *scene,
     sfKeyCode key,
-    void (*func) (engine_t *, void *),
+    void *func,
+    void *data
+);
+void add_event_handler(
+    scene_t *scene,
+    sfEventType type,
+    void (*func) (engine_t *, sfEvent *evt, void *),
     void *data
 );
 
@@ -210,5 +231,9 @@ feature_t *get_mapped_feature(entity_t *entity, mapped_feature_t type);
 
 void free_asset_server(asset_server_t *server);
 asset_server_t *create_asset_server(asset_server_t *server);
+void *get_asset(
+    engine_t *engine,
+    char *id
+);
 
 #endif
