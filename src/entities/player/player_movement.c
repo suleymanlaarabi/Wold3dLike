@@ -81,19 +81,19 @@ void update_player_position(
 {
     float speed = MOVE_SPEED * delta_time;
     sfVector2f direction = {
-        cosf(player->angle) * speed,
-        sinf(player->angle) * speed
+        cosf(player->renderer.camera.angle) * speed,
+        sinf(player->renderer.camera.angle) * speed
     };
     sfVector2f next = compute_pos(
-        VECF(player->pos.x, player->pos.y),
+        VECF(player->renderer.camera.pos.x, player->renderer.camera.pos.y),
         direction,
         speed,
-        player->angle
+        player->renderer.camera.angle
     );
 
     if (!is_wall(map, next.x / TILE_SIZE, next.y / TILE_SIZE)) {
-        player->pos.x = next.x;
-        player->pos.y = next.y;
+        player->renderer.camera.pos.x = next.x;
+        player->renderer.camera.pos.y = next.y;
     }
 }
 
@@ -102,15 +102,16 @@ void update_player_angle(
     player_t *player
 )
 {
-    float x = sfMouse_getPositionRenderWindow(
-        engine->window
-    ).x - WINDOW_WIDTH_DIV_2;
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(engine->window);
+    float x = mouse_pos.x - WINDOW_WIDTH_DIV_2;
+    float y = mouse_pos.y - WINDOW_HEIGHT_DIV_2;
 
-    player->angle += (ROTATION_SPEED * x) * engine->delta_time;
-    if (player->angle < 0)
-        player->angle += 2 * M_PI;
-    if (player->angle >= 2 * M_PI)
-        player->angle -= 2 * M_PI;
+    player->renderer.camera.angle += (ROTATION_SPEED * x) * engine->delta_time;
+    if (player->renderer.camera.angle < 0)
+        player->renderer.camera.angle += 2 * M_PI;
+    if (player->renderer.camera.angle >= 2 * M_PI)
+        player->renderer.camera.angle -= 2 * M_PI;
+    player->renderer.camera.angle_y += (130 * y) * engine->delta_time;
     sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
     sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
     sfMouse_setPositionRenderWindow(

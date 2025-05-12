@@ -7,7 +7,6 @@
 
 #ifndef __WOLF_RAYCAST_H_
     #define __WOLF_RAYCAST_H_
-    #include "engine.h"
     #include "map.h"
     #include <SFML/Graphics.h>
     #include <SFML/System.h>
@@ -32,22 +31,10 @@ typedef struct {
     bool is_side_left;
     float distance;
     int wallx;
+    map_el_t map_value;
 } raycast_result_t;
 
 float cast_single_ray(wolf_map_t *map, raycast_t ray);
 raycast_result_t cast_ray(wolf_map_t *map, raycast_t ray);
-
-typedef struct {
-    sfIntRect rect;
-    sfSprite *spr;
-    sfRectangleShape *wall;
-    sfRenderWindow *window;
-    float top;
-} wall_renderer_t;
-
-void init_wall_renderer(
-    engine_t *engine,
-    wall_renderer_t *renderer
-);
 
 #endif
