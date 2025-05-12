@@ -43,15 +43,6 @@ static void on_bouncing_entity(
             scale.y + (0.1 * engine->delta_time)});
 }
 
-static void free_action(
-    action_t *action_data
-)
-{
-    if (action_data->data)
-        free(action_data->data);
-    free(action_data);
-}
-
 entity_t *add_bouncing_func(
     entity_t *entity,
     float *scale_factor
