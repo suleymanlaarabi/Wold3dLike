@@ -9,11 +9,15 @@
     #define __GAME_ENTITY_KIT_H__
     #include "engine.h"
     #include "map.h"
+    #include <SFML/Config.h>
     #include <SFML/Graphics.h>
     #include <stdbool.h>
     #include "player.h"
-    #include "raycast.h"
     #define MAX_INPUT_LENGTH 128
+    #define MINIMAP_PIXEL_SIZE 256.0f
+
+static const sfVector2f minimap_pos = { MINIMAP_POS_X, MINIMAP_POS_Y };
+static const sfVector2f minimap_size = { 256.0f, 256.0f };
 
 entity_t *create_background_entity(
     scene_t *scene,
@@ -36,10 +40,32 @@ sfSprite *sprite_sized_by_rect(sfRectangleShape *rect);
 
 // Minimap
 typedef struct {
+    bool state;
+    sfUint8 opacity;
     sfRectangleShape *shape;
     sfCircleShape *circle;
     float size;
 } minimap_t;
+
+typedef struct map_dimensions {
+    int radius;
+    int player_x, player_y;
+    int min_x, max_x;
+    int min_y, max_y;
+    int display_len_x, display_len_y;
+    float size;
+    float player_fx;
+    float player_fy;
+} map_dimensions_t;
+
+typedef struct {
+    minimap_t *shapes;
+    sfRenderWindow *window;
+    wolf_map_t *map;
+    map_dimensions_t dim;
+} draw_context_t;
+
+void draw_map(engine_t *engine, entity_t *entity);
 
 void create_minimap(
     engine_t *engine,

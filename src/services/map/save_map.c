@@ -18,7 +18,7 @@ bool save_map(const char *path, wolf_map_t *map)
     fwrite(&map->len_x, sizeof(int), 1, f);
     fwrite(&map->len_y, sizeof(int), 1, f);
     for (int i = 0; i < map->len_y; i++) {
-        fwrite(map->map[i], sizeof(int), map->len_x, f);
+        fwrite(map->map[i], sizeof(map_el_t), map->len_x, f);
     }
     fclose(f);
     return true;

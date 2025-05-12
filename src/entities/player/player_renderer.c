@@ -6,16 +6,10 @@
 */
 
 #include "engine.h"
-#include "entity_kit.h"
+#include "renderer.h"
 #include "player.h"
 #include "raycast.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Color.h>
-#include <SFML/Graphics/Rect.h>
-#include <SFML/Graphics/RenderStates.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/Window/Keyboard.h>
 #include <stdio.h>
 
 void init_wall_renderer(
@@ -41,7 +35,7 @@ void init_wall_renderer(
 void draw_floor_and_ceiling(wall_renderer_t *renderer)
 {
     sfRectangleShape *rect = renderer->wall;
-    sfVector2f size = {WINDOW_WIDTH, WINDOW_HEIGHT};
+    sfVector2f size = {WINDOW_WIDTH, WINDOW_HEIGHT * 6};
 
     sfRectangleShape_setSize(rect, size);
     sfRectangleShape_setPosition(rect, VECF(0, 0));

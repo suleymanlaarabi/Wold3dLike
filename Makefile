@@ -27,7 +27,7 @@ CC           	= 	gcc
 INCLUDE      	= 	$(INCLUDE_SRC:%=-I%)
 CFLAGS       	= 	-Wall -Wextra -lm $(INCLUDE) -lcsfml-audio \
 					-lcsfml-graphics -lcsfml-window -lcsfml-network \
-					-lcsfml-system -Wno-unused-function
+					-lcsfml-system
 DEBUG_FLAGS  	= 	-fsanitize=address -g3 $(CFLAGS)
 TEST_FLAGS   	= 	$(CFLAGS) --coverage -lgcov -lcriterion
 

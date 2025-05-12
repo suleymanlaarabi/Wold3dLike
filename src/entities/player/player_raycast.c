@@ -13,23 +13,23 @@
 #include "player.h"
 #include "raycast.h"
 
-
 void cast_player_rays(
     wolf_map_t *map,
     player_t *player
 )
 {
-    float ray_angle = player->angle - FOV_DIV_2;
+    float angle = player->renderer.camera.angle;
+    float ray_angle = angle - FOV_DIV_2;
     raycast_result_t result;
     float corrected = 0.0;
-    raycast_t ray = { .start = player->pos };
+    raycast_t ray = { .start = player->renderer.camera.pos };
 
     for (int i = 0; i < NUM_RAYS; i++) {
         ray.direction = VECF(cosf(ray_angle), sinf(ray_angle));
         result = cast_ray(map, ray);
-        corrected = result.distance * cos(ray_angle - player->angle);
+        corrected = result.distance * cos(ray_angle - angle);
         render_wall_column(
-            &player->renderer,
+            &player->renderer.wall_renderer,
             result,
             (TILE_SIZE / corrected) * WINDOW_WIDTH_DIV_2,
             i

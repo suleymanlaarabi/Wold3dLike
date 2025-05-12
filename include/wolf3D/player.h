@@ -8,7 +8,9 @@
 #ifndef __WOLF_PLAYER_H_
     #define __WOLF_PLAYER_H_
     #include "raycast.h"
-    #include <SFML/System/Vector2.h>
+    #include "renderer.h"
+    #include <SFML/System.h>
+    #include <SFML/Graphics.h>
     #define FOV 1.0471975512
     #define FOV_DIV_2 0.52359877559
     #define ROTATION_SPEED 0.2f
@@ -30,24 +32,33 @@
     #include <sys/types.h>
     #include <stdbool.h>
 
-extern sfVector2f ray_directions[NUM_RAYS];
-extern float ray_dot_products[NUM_RAYS];
-
 typedef struct {
     int ammo;
     float life;
 } player_inventory_t;
 
 typedef struct {
-    sfVector2f pos;
-    float angle;
-    wall_renderer_t renderer;
+    world_renderer_t renderer;
+    player_inventory_t inventory;
 } player_t;
 
 void cast_player_rays(
     wolf_map_t *map,
     player_t *player
 );
+void cast_player_rays_simd(
+    wolf_map_t *map,
+    player_t *player
+);
+void cast_rays_auto(
+    wolf_map_t *map,
+    player_t *player
+);
+void cast_player_rays_neon(
+    wolf_map_t *map,
+    player_t *player
+);
+void init_precalculated_rays(void);
 
 void render_wall_column(
     wall_renderer_t *rdr,
@@ -60,6 +71,17 @@ void render_wall_column(
 entity_t *new_player_view(
     engine_t *engine,
     scene_t *scene
+);
+
+entity_t *player_life_entity(
+    scene_t *scene,
+    engine_t *engine,
+    player_inventory_t *inventory
+);
+
+entity_t *create_player_ammo_entity(
+    scene_t *scene,
+    engine_t *engine
 );
 
 #endif

@@ -34,9 +34,12 @@ static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
 
 void game(engine_t *engine, scene_t *new)
 {
-    create_player_entity(engine, new);
+    entity_t *pentity = create_player_entity(engine, new);
+
     create_player_view_entity(engine, new);
     create_minimap(engine, new);
+    create_player_ammo_entity(new, engine);
+    player_life_entity(new, engine, &((player_t *) pentity->data)->inventory);
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     SPAWN(engine, new,
         (

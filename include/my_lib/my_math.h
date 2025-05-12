@@ -15,7 +15,8 @@
     #define MY_ISNAN(x) __builtin_isnan(x)
     #define MY_ABS(x) (x > 0 ? x : -x)
     #define MY_IS_NEG(x) (x > 0 ? 0 : 1)
-
+    #define MAX(a, b) ((a) > (b) ? (a) : (b))
+    #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // -- SECTION DEF --
 typedef struct {
