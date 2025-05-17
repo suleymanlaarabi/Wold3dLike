@@ -10,8 +10,8 @@
 
 void mouse_sensibilty(engine_t *engine, scene_t *new)
 {
-    slider_t *mouse_sensibilty = (slider_t *)build_slider(engine, new,
-        (sfVector2f){605.0, 800.0});
+    slider_t *mouse_sensibilty = build_slider(engine, new,
+        (sfVector2f){605.0, 800.0})->data;
     settings_t *set = get_mapped_entity(engine, "settings")->data;
 
     set->rotation_speed = mouse_sensibilty->level;

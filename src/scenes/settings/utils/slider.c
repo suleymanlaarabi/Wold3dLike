@@ -80,6 +80,13 @@ void update_slider(engine_t *engine, entity_t *entity)
         handle_click_slider(entity->data, &mouse_pos, &float_rect);
 }
 
+void free_slider(slider_t *slider)
+{
+    sfRectangleShape_destroy(slider->rect_shape);
+    sfCircleShape_destroy(slider->circle_shape);
+    free(slider);
+}
+
 entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
@@ -93,13 +100,12 @@ entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos)
 
     sfCircleShape_setOrigin(data->circle_shape,
         (sfVector2f){SLIDER_CIRCLE_RADIUS, SLIDER_CIRCLE_RADIUS});
-        // sfRectangleShape_setOrigin(data->rect_shape,
-        //     (sfVector2f){rect_size.x * 1.5, 0.0});
     sfRectangleShape_setPosition(data->rect_shape, pos);
     sfCircleShape_setPosition(data->circle_shape, circle_pos);
     entity = FACTORY(engine, scene,
         factory_update(update_slider),
         factory_entity_data(data)
     );
+    entity->free_func = (void *)free_slider;
     return entity;
 }

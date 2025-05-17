@@ -10,8 +10,8 @@
 
 void sound_effect_manager(engine_t *engine, scene_t *new)
 {
-    slider_t *sound_slider = (slider_t *)build_slider(engine, new,
-        (sfVector2f){605, 650.0});
+    slider_t *sound_slider = build_slider(engine, new,
+        (sfVector2f){605, 650.0})->data;
     settings_t *set = get_mapped_entity(engine, "settings")->data;
 
     set->sound_effect_volume = sound_slider->level;
