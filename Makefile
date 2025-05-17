@@ -28,7 +28,7 @@ INCLUDE      	= 	$(INCLUDE_SRC:%=-I%)
 CFLAGS       	= 	-Wall -Wextra -lm $(INCLUDE) -lcsfml-audio \
 					-lcsfml-graphics -lcsfml-window -lcsfml-network \
 					-lcsfml-system -Wno-unused-function
-DEBUG_FLAGS  	= 	 -g3 $(CFLAGS)
+DEBUG_FLAGS  	= 	-fsanitize=address -g3 $(CFLAGS)
 TEST_FLAGS   	= 	$(CFLAGS) --coverage -lgcov -lcriterion
 
 NAME         	= 	wolf3D

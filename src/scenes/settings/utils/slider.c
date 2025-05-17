@@ -28,11 +28,10 @@
 static slider_t *set_slider(settings_t *set, sfVector2f *rect_size)
 {
     slider_t *data = malloc(sizeof(slider_t));
-     
     sfColor outline_color = {210.0, 66.0, 35.0, 255.0};
 
     rect_size->x = set->window_width - (0.65 * set->window_width);
-    rect_size->y =RECT_THICKNESS;
+    rect_size->y = RECT_THICKNESS;
     data->level = 50;
     data->rect_shape = sfRectangleShape_create();
     data->circle_shape = sfCircleShape_create();

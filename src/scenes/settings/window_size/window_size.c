@@ -37,7 +37,8 @@ void change_window_size
     set->window_height_div_2 = window_size->height / 2.0;
     set->window_width_div_2 = window_size->width / 2.0;
     set->num_ray = set->window_width;
-    sfRenderWindow_setSize(engine->window, (sfVector2u){set->window_width, set->window_height});
+    sfRenderWindow_setSize(engine->window,
+        (sfVector2u){set->window_width, set->window_height});
 }
 
 void fill_set(settings_t *set, sfVideoMode *video_mod)
