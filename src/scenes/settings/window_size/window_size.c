@@ -13,6 +13,7 @@
 #include "factory_hover.h"
 #include "factory_position.h"
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/RenderWindow.h>
 #include <SFML/System/Vector2.h>
 
 static const window_size_t window_size[] = {
@@ -35,6 +36,7 @@ void change_window_size
     set->window_height_div_2 = window_size->height / 2.0;
     set->window_width_div_2 = window_size->width / 2.0;
     set->num_ray = set->window_width;
+    sfRenderWindow_setSize(engine->window, (sfVector2u){set->window_width, set->window_height});
 }
 
 void window_size_buttons(engine_t *engine, scene_t *new)
