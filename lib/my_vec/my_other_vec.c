@@ -49,14 +49,10 @@ bool my_vec_remove_fast(my_vec_t *vec, size_t index)
 
 const void *my_vec_get(const my_vec_t *vec, size_t i)
 {
-    if (i >= vec->length)
-        return NULL;
     return vec->data + i * vec->elem_size;
 }
 
 void *my_vec_get_mut(my_vec_t *vec, size_t i)
 {
-    if (i >= vec->length)
-        return NULL;
     return vec->data + i * vec->elem_size;
 }

@@ -59,5 +59,6 @@ void init_set(engine_t *engine, scene_t *scene);
 void music_manager(engine_t *engine, scene_t *new);
 void sound_effect_manager(engine_t *engine, scene_t *new);
 void mouse_sensibilty(engine_t *engine, scene_t *new);
+void settings(engine_t *engine, scene_t *new);
 
 #endif

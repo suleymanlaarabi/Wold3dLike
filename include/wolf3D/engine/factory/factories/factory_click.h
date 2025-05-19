@@ -8,9 +8,10 @@
 #ifndef INCLUDED_FACTORY_CLICK_H
     #define INCLUDED_FACTORY_CLICK_H
     #include "factory.h"
+    #define CLICK(func) factory_click(func, NULL)
 
 typedef void (*click_func_t) (engine_t *, entity_t *, void *);
 
-entity_factory_t factory_click(click_func_t func, void *data);
+entity_factory_t factory_click(void *func, void *data);
 
 #endif

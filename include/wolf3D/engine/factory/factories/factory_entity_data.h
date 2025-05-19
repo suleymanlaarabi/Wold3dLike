@@ -10,5 +10,6 @@
     #include "factory.h"
 
 entity_factory_t factory_entity_data(void *data);
+entity_factory_t factory_entity_free(void *func);
 
 #endif

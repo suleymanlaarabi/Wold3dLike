@@ -6,8 +6,7 @@
 */
 
 #include "service/sprite_sheet.h"
-#include "engine.h"
-#include <SFML/Graphics/Sprite.h>
+#include <SFML/Graphics.h>
 #include <sys/types.h>
 
 void set_sprite_layout(
@@ -16,15 +15,14 @@ void set_sprite_layout(
     uint index
 )
 {
-    int top = 0;
-    int left = index * layout->size.x;
+    uint col = index % layout->cols;
+    uint row = index / layout->cols;
     sfIntRect rect = {
-        .left = left,
-        .top = top,
-        .height = layout->size.y,
-        .width = layout->size.x
+        .left = col * (layout->size.x + layout->padding.x),
+        .top = row * (layout->size.y + layout->padding.y),
+        .width = layout->size.x,
+        .height = layout->size.y
     };
 
-    sfSprite_setOrigin(sprite, VECF(0, 0));
     sfSprite_setTextureRect(sprite, rect);
 }

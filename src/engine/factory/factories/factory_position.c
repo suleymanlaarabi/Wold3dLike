@@ -7,7 +7,8 @@
 
 #include "factory_position.h"
 #include "entity_utils.h"
-#include <SFML/System/Vector2.h>
+#include "my.h"
+#include <SFML/System.h>
 
 static void position_factory_func(
     NOUSED engine_t *engine,
@@ -23,8 +24,10 @@ static void position_factory_func(
 
 entity_factory_t factory_position(float x, float y, bool set_origin)
 {
-    return new_factory(SIZED_PTR(((position_action_t){
+    position_action_t data = {
         .position = VECF(x, y),
         .set_origin = set_origin
-    })), position_factory_func);
+    };
+
+    return new_factory(SIZED_PTR(data), position_factory_func);
 }

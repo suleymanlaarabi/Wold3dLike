@@ -30,8 +30,10 @@ void set_icon(engine_t *engine, char *icon_path)
     if (!icon_path)
         return;
     icon_image = sfImage_createFromFile(icon_path);
-    if (icon_image)
+    if (icon_image) {
         icon = sfImage_getPixelsPtr(icon_image);
+        sfImage_destroy(icon_image);
+    }
     if (icon)
         sfRenderWindow_setIcon(engine->window, 32, 32, icon);
 }
@@ -48,10 +50,7 @@ engine_t *create_engine(char *title, char *icon_path)
     my_vec_init(&engine->commands_pool, sizeof(command_t), 30);
     engine->mouse_left = false;
     create_asset_server(&engine->asset_server);
-    engine->window = sfRenderWindow_create(
-        (sfVideoMode) {1920, 1080, 32},
-        title, sfClose, NULL
-    );
+    engine->window = sfRenderWindow_create(VIDEO_MODE, title, sfClose, NULL);
     engine->entity_map = init_table(400, NULL);
     sfRenderWindow_setFramerateLimit(engine->window, 120);
     create_textures(engine);

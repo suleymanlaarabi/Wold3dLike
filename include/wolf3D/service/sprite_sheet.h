@@ -23,5 +23,6 @@ void set_sprite_layout(
     sprite_sheet_t *layout,
     uint index
 );
+sfSprite *sprite_sized_by_rect(sfRectangleShape *rect);
 
 #endif

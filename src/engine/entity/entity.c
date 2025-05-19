@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/CircleShape.h>
 #include <stdlib.h>
 #include "engine.h"
 #include "hashtable.h"
@@ -39,6 +40,8 @@ void free_entity(entity_t *entity)
         entity->free_func(entity->data);
     if (entity->type == ENTITY_SPRITE)
         sfSprite_destroy(entity->element.sprite);
+    if (entity->type == ENTITY_CIRCLE_SHAPE)
+        sfCircleShape_destroy(entity->element.circle);
     for (uint i = 0; i < len; i++) {
         if (features[i].free_func != NULL)
             features[i].free_func(features[i].data);

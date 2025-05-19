@@ -27,13 +27,13 @@ CC           	= 	gcc
 INCLUDE      	= 	$(INCLUDE_SRC:%=-I%)
 CFLAGS       	= 	-Wall -Wextra -lm $(INCLUDE) -lcsfml-audio \
 					-lcsfml-graphics -lcsfml-window -lcsfml-network \
-					-lcsfml-system -Wno-unused-function
+					-lcsfml-system
 DEBUG_FLAGS  	= 	-fsanitize=address -g3 $(CFLAGS)
 TEST_FLAGS   	= 	$(CFLAGS) --coverage -lgcov -lcriterion
 
-NAME         	= 	wolf3D
+NAME         	= 	wolf3d
 DEBUG_NAME   	= 	debug
-TESTS_NAME   	= 	tests_wolf3D
+TESTS_NAME   	= 	tests_wolf3d
 
 COLOR_RED		=	\e[1;34m
 COLOR_GREEN		=	\e[1;32m

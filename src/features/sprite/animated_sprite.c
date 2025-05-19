@@ -18,9 +18,8 @@ static bool handle_end_animation(
 )
 {
     if (sheet->index > sheet->transition.end) {
-        if(sheet->transition.loop == false) {
+        if (sheet->transition.loop == false)
             sheet->transition.duration = 0;
-        }
         sheet->index = sheet->transition.start;
         return true;
     }
@@ -40,7 +39,8 @@ static void update_animation(
         sheet->index += 1;
         if (handle_end_animation(sheet))
             return;
-        set_sprite_layout(entity->element.sprite, &sheet->layout, sheet->index);
+        set_sprite_layout(
+            entity->element.sprite, &sheet->layout, sheet->index);
         sheet->transition.elapsed_time = sheet->transition.duration;
     }
 }

@@ -6,12 +6,12 @@
 */
 
 #include <SFML/Audio/Music.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
-#include <SFML/Window/Mouse.h>
 #include <math.h>
+#include "factory.h"
+#include "player.h"
 #include "factory_tiles_animation.h"
 #include "factory_update.h"
 #include "factory_position.h"
@@ -20,14 +20,13 @@
 #include "engine.h"
 #include "my.h"
 
-#define SPEED 5.
-#define AMPL 10.
-
-static void update_gun_pos(float delta_time, sfSprite *sprite)
+static void update_gun_pos(engine_t *engine, sfSprite *sprite)
 {
     static float y = 0;
 
-    y += delta_time * SPEED;
+    if (!(sfKeyboard_isKeyPressed(sfKeyZ) || sfKeyboard_isKeyPressed(sfKeyS)))
+        return;
+    y += engine->delta_time * SPEED;
     sfSprite_setPosition(sprite, VECF(775, 600 + (sinf(y) * AMPL)));
 }
 
@@ -36,14 +35,17 @@ static void player_view_update(
     entity_t *entity
 )
 {
-    update_gun_pos(engine->delta_time, entity->element.sprite);
+    transition_t transition;
+
+    update_gun_pos(engine, entity->element.sprite);
     if (engine->mouse_left) {
-        set_entity_transition(entity, &(transition_t) {
+        transition = (transition_t) {
             .duration = 0.05,
             .start = 0,
             .end = 4,
             .loop = false,
-        });
+        };
+        set_entity_transition(entity, &transition);
         sfMusic_stop(GET_SOUND(engine, gun_shot));
         sfMusic_play(GET_SOUND(engine, gun_shot));
     }
@@ -54,20 +56,21 @@ entity_t *create_player_view_entity(
     scene_t *scene
 )
 {
+    sprite_sheet_animation_t sheet = {
+        .transition = {0},
+        .layout = {
+            .size = {.x = 1550, .y = 1550},
+            .cols = 5,
+            .rows = 1,
+            .padding = {0}
+        },
+        .index = 0
+    };
     entity_t *entity = FACTORY(engine, scene,
         factory_sprite("gun"),
         factory_position(775, 600, 0),
         factory_update(player_view_update),
-        factory_tiles_animation(&(sprite_sheet_animation_t) {
-            .transition = {0},
-            .layout = {
-                .size = {.x = 1550, .y = 1550},
-                .cols = 4,
-                .rows = 1,
-                .padding = {0}
-            },
-            .index = 0
-        })
+        factory_tiles_animation(&sheet)
     );
 
     return entity;

@@ -10,16 +10,33 @@
     #include <sys/types.h>
     #include <stdbool.h>
     #define TILE_SIZE 64
+    #define MINIMAP_SIZE 256
+    #define MINIMAP_POS_X 1665
+    #define MINIMAP_POS_Y 0
+    #define WORLD_CELL_SIZE 64.0f
+
+typedef enum {
+    NONE,
+    WHITE,
+    BRICK_WALL,
+    DOOR,
+    MAP_EL_LEN
+} map_el_type_t;
+
+typedef struct {
+    map_el_type_t type;
+} map_el_t;
 
 typedef struct {
     int len_x;
     int len_y;
-    int **map;
+    map_el_t **map;
 } wolf_map_t;
 
 wolf_map_t *read_map(const char *filename);
-bool save_map_file(wolf_map_t *map, const char *path);
+bool save_map(const char *path, wolf_map_t *map);
 void free_wolf_map(wolf_map_t *map);
+void fill_map_border(wolf_map_t *map);
 
 bool is_wall(wolf_map_t *map, int x, int y);
 

@@ -42,3 +42,12 @@ sfVector2f subtraction_by_vector(
     return (sfVector2f){original_vector.x - vector_to_add.x,
         original_vector.y - vector_to_add.y};
 }
+
+sfVector2i subtraction_by_vectori(
+    sfVector2i original_vector,
+    sfVector2i vector_to_add
+)
+{
+    return (sfVector2i){original_vector.x - vector_to_add.x,
+        original_vector.y - vector_to_add.y};
+}
