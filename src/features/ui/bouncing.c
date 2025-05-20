@@ -12,8 +12,12 @@
 #include "engine.h"
 #include "vec.h"
 
-void increase_decrease_scale(sfVector2f scale,
-    sfVector2f origin_scale, int *scale_direction, float scale_factor)
+void increase_decrease_scale(
+    sfVector2f scale,
+    sfVector2f origin_scale,
+    int *scale_direction,
+    float scale_factor
+)
 {
     if (scale.x > (origin_scale.x * scale_factor) ||
         scale.y > (origin_scale.y * scale_factor))
@@ -41,15 +45,6 @@ static void on_bouncing_entity(
         sfSprite_setScale(entity->element.sprite,
             (sfVector2f){scale.x + (0.1 * engine->delta_time),
             scale.y + (0.1 * engine->delta_time)});
-}
-
-static void free_action(
-    action_t *action_data
-)
-{
-    if (action_data->data)
-        free(action_data->data);
-    free(action_data);
 }
 
 entity_t *add_bouncing_func(

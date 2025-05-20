@@ -18,6 +18,7 @@ entity_t *create_entity(entity_t *entity, entity_update_t update)
     my_vec_init(&entity->features, sizeof(feature_t), 10);
     entity->update = update;
     entity->type = ENTITY_NONE;
+    entity->th_update = NULL;
     return entity;
 }
 

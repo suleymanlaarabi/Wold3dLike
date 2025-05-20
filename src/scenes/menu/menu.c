@@ -47,6 +47,11 @@ void init_start_and_quit_button(engine_t *engine, scene_t *new)
         CLICK(close_window_on_click),
         factory_bouncing(1.04)
     );
+    FACTORY(engine, new,
+        button_prefab(VECF(1250, 875), "StartButton", "StartButtonHover"),
+        factory_click(change_scene_on_click, "game"),
+        factory_bouncing(100.0)
+    );
 }
 
 void menu(engine_t *engine, scene_t *new)
@@ -57,6 +62,11 @@ void menu(engine_t *engine, scene_t *new)
     FACTORY(engine, new,
         button_prefab(VECF(780, 875), "MapButton", "MapButtonHover"),
         factory_click(change_scene_on_click, "editmap"),
+        factory_bouncing(100.0)
+    );
+    FACTORY(engine, new,
+        button_prefab(VECF(970, 875), "MapButton", "MapButtonHover"),
+        factory_click(change_scene_on_click, "maps"),
         factory_bouncing(100.0)
     );
     FACTORY(engine, new,

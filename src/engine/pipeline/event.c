@@ -8,7 +8,7 @@
 #include "engine.h"
 #include <stdio.h>
 
-static void check_key_pressed(engine_t *engine, sfEvent *evt)
+static __inline__ void check_key_pressed(engine_t *engine, sfEvent *evt)
 {
     event_t *events = NULL;
     size_t event_len = 0;
@@ -21,7 +21,7 @@ static void check_key_pressed(engine_t *engine, sfEvent *evt)
     }
 }
 
-static void check_key_evt(engine_t *engine, sfEvent *evt)
+static __inline__ void check_key_evt(engine_t *engine, sfEvent *evt)
 {
     event_handler_t *events = NULL;
     uint event_len = 0;

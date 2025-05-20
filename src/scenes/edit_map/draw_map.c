@@ -12,11 +12,14 @@
 #include "scene.h"
 #include <SFML/System/Vector2.h>
 #include <math.h>
+#include <stdio.h>
+#include <sys/types.h>
 
-static const sfColor index_colors[3] = {
+static const sfColor index_colors[4] = {
     RGB(0, 0, 0),
+    RGB(255, 0, 0),
     RGB(255, 255, 255),
-    RGB(255, 0, 0)
+    RGB(0, 0, 0)
 };
 
 static sfVector2i get_mouse_cell(
@@ -43,15 +46,16 @@ static bool cell_in_bounds(const wolf_map_t *map, sfVector2i cell)
 static bool handle_cell_interaction(
     map_el_t **map_array,
     sfVector2i cell,
-    bool erase
+    bool erase,
+    int val
 )
 {
     if (sfMouse_isButtonPressed(sfMouseLeft)) {
-        map_array[cell.y][cell.x].type = erase ? 0 : 2;
+        map_array[cell.y][cell.x].type = erase ? NONE : val;
         return true;
     }
-    if (map_array[cell.y][cell.x].type != 2) {
-        map_array[cell.y][cell.x].type = 1;
+    if (map_array[cell.y][cell.x].type != MAP_EL_LEN) {
+        map_array[cell.y][cell.x].type = val;
     }
     return false;
 }
@@ -85,6 +89,8 @@ static void draw_cells(
 
 void draw_map_edit(engine_t *engine, entity_t *entity)
 {
+    ulong selected_map = (ulong) get_mapped_entity(engine,
+        "selector")->data + 1;
     wolf_map_t *cur_map = get_mapped_entity(engine, "map")->data;
     editmap_state_t *map_state = entity->data;
     map_el_t **map_array = cur_map->map;
@@ -95,7 +101,8 @@ void draw_map_edit(engine_t *engine, entity_t *entity)
 
     if (in_bounds) {
         original = map_array[hover.y][hover.x].type;
-        clicked = handle_cell_interaction(map_array, hover, map_state->erase);
+        clicked = handle_cell_interaction(
+            map_array, hover, map_state->erase, (int) selected_map);
     }
     draw_cells(engine, cur_map, map_state);
     if (in_bounds && !clicked) {

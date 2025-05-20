@@ -99,7 +99,7 @@ entity_t *create_player_entity(
 void update_player_position(
     wolf_map_t *map,
     player_t *player,
-    float delta_time
+    engine_t *engine
 );
 void update_player_angle(
     engine_t *engine,

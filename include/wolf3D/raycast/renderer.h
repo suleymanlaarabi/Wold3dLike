@@ -9,6 +9,7 @@
     #define __WOLF_RAYCAST_RENDERER_H_
     #include "engine.h"
     #include "camera.h"
+    #include "vec.h"
     #include <SFML/Graphics.h>
     #include <SFML/System.h>
     #include <sys/types.h>
@@ -20,6 +21,7 @@ typedef struct {
     sfRectangleShape *wall;
     sfRenderWindow *window;
     float top;
+    my_vec_t *assets;
 } wall_renderer_t;
 
 typedef struct {

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** secured
+** vec
 ** File description:
 ** vec header file
 */
@@ -45,6 +45,8 @@ my_vec_t *new_vec(
 bool my_vec_emplace_bulk(my_vec_t *vec, size_t count);
 void str_to_vector(my_vec_t *vec, char *str, const char *delim);
 typedef my_vec_t string_t;
+void my_vec_push_all(my_vec_t *vec, ...);
+void my_vec_remove(my_vec_t *vec, size_t index);
 
 // STRING
 char *string_as_str(string_t *str);

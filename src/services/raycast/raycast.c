@@ -9,7 +9,7 @@
 #include "map.h"
 #include <math.h>
 
-static dda_state_t dda_init(
+static __inline__ dda_state_t dda_init(
     sfVector2f pos,
     sfVector2f dir
 )
@@ -36,9 +36,14 @@ static dda_state_t dda_init(
     return s;
 }
 
-static int dda_traverse(wolf_map_t *map, dda_state_t *s, map_el_t *el)
+static __inline__ int dda_traverse(
+    wolf_map_t *map,
+    dda_state_t *s,
+    map_el_t *el
+)
 {
     int hit_vertical;
+    map_el_t **array = map->map;
 
     while (1) {
         hit_vertical = s->side.x < s->side.y;
@@ -49,14 +54,14 @@ static int dda_traverse(wolf_map_t *map, dda_state_t *s, map_el_t *el)
             s->side.y += s->delta.y;
             s->map.y += s->step.y;
         }
-        if (is_wall(map, s->map.x, s->map.y)) {
-            *el = map->map[s->map.y][s->map.x];
+        if (array[s->map.y][s->map.x].type != NONE) {
+            *el = array[s->map.y][s->map.x];
             return !hit_vertical;
         }
     }
 }
 
-static float dda_distance(
+static __inline__ float dda_distance(
     dda_state_t *s,
     sfVector2f start,
     sfVector2f dir,
@@ -77,7 +82,7 @@ static float dda_distance(
     return fabsf(dist) * TILE_SIZE;
 }
 
-raycast_result_t cast_ray(wolf_map_t *map, raycast_t ray)
+void cast_ray(wolf_map_t *map, raycast_t ray, raycast_result_t *res)
 {
     dda_state_t s = dda_init(ray.start, ray.direction);
     map_el_t el = {0};
@@ -92,9 +97,9 @@ raycast_result_t cast_ray(wolf_map_t *map, raycast_t ray)
         hit_x = ray.start.x / TILE_SIZE + s.perp_wall_dist * ray.direction.x;
     hit_x -= floorf(hit_x);
     wallx = hit_x * TILE_SIZE;
-    return (raycast_result_t) {
+    *res = (raycast_result_t) {
         .is_side_left = side,
-        .distance = dist,
+        .dist = dist,
         .wallx = wallx,
         .map_value = el
     };

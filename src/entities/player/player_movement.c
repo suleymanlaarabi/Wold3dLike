@@ -11,8 +11,7 @@
 #include "player.h"
 #include "my_math.h"
 #include "vectors.h"
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/System/Vector2.h>
+#include <SFML/Window/Joystick.h>
 #include <math.h>
 
 static sfVector2f compute_pos(
@@ -46,16 +45,16 @@ static sfVector2f compute_pos(
 void update_player_position(
     wolf_map_t *map,
     player_t *player,
-    float delta_time
+    engine_t *engine
 )
 {
-    float speed = MOVE_SPEED * delta_time;
+    float speed = MOVE_SPEED * engine->delta_time;
     sfVector2f direction = {
-        cosf(player->renderer.camera.angle) * speed,
-        sinf(player->renderer.camera.angle) * speed
+        cos(player->renderer.camera.angle) * speed,
+        sin(player->renderer.camera.angle) * speed
     };
     sfVector2f next = compute_pos(
-        VECF(player->renderer.camera.pos.x, player->renderer.camera.pos.y),
+        player->renderer.camera.pos,
         direction,
         speed,
         player->renderer.camera.angle
@@ -74,14 +73,12 @@ void update_player_angle(
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(engine->window);
     float x = mouse_pos.x - WINDOW_WIDTH_DIV_2;
-    float y = mouse_pos.y - WINDOW_HEIGHT_DIV_2;
 
     player->renderer.camera.angle += (ROTATION_SPEED * x) * engine->delta_time;
     if (player->renderer.camera.angle < 0)
         player->renderer.camera.angle += 2 * M_PI;
     if (player->renderer.camera.angle >= 2 * M_PI)
         player->renderer.camera.angle -= 2 * M_PI;
-    player->renderer.camera.angle_y += (130 * y) * engine->delta_time;
     sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
     sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
     sfMouse_setPositionRenderWindow(

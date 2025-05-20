@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 
 wolf_map_t *read_map(const char *filename)
@@ -19,9 +20,9 @@ wolf_map_t *read_map(const char *filename)
     wolf_map_t *map = malloc(sizeof(wolf_map_t));
 
     if (!file) {
-        puts("ok");
         return NULL;
     }
+    map->name = strdup(filename);
     fread(&map->len_x, sizeof(int), 1, file);
     fread(&map->len_y, sizeof(int), 1, file);
     map->map = malloc(sizeof(int *) * map->len_y);
