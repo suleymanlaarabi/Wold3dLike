@@ -7,6 +7,7 @@
 
 #include "settings.h"
 #include "engine.h"
+#include "prefab.h"
 #include "factory.h"
 #include "factory_bouncing.h"
 #include "factory_sprite.h"
@@ -19,8 +20,8 @@
 
 void settings(engine_t *engine, scene_t *new)
 {
-    FACTORY(engine, new, factory_sprite("SettingsBackground"),
-        factory_position(960, 540, 1)
+    FACTORY(engine, new,
+        sprite_prefab(960, 540, "SettingsBackground")
     );
     FACTORY(engine, new, factory_sprite("QuitButton"),
         factory_position(1813, 105, 1),

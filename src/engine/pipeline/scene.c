@@ -35,7 +35,7 @@ void process_scene(engine_t *engine, scene_t *scene)
     if (scene->update)
         scene->update(engine, scene);
     for (size_t i = 0; i < len; i++) {
-        process_entity(engine, window, &entities[i]);
+        process_entity(engine, window, entities + i);
     }
     update_prev_scene(engine);
 }

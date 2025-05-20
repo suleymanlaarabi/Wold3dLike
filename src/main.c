@@ -47,10 +47,10 @@ int main(void)
 
     ADD_FONT(engine, arial, "./assets/fonts/arial.ttf");
     ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
-    BUILD_SCENE(engine, game);
     BUILD_SCENE(engine, editmap);
     BUILD_SCENE(engine, menu);
     BUILD_SCENE(engine, settings);
+    BUILD_SCENE(engine, game);
     SET_SCENE(engine, menu);
     insert_asset(engine);
     run_engine(engine);

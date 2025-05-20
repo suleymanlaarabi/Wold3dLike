@@ -20,6 +20,7 @@ typedef struct {
 static const resource_entry_t assets_table[] = {
     {"icon", "./assets/ui/icon.png"},
     {"background", "./assets/ui/Background.png"},
+    {"SettingsBackground", "./assets/ui/settings/settings_background.png"},
     {"gun", "./assets/m4.png"},
     {"StartButton", "./assets/ui/Start.png"},
     {"StartButtonHover", "./assets/ui/hover/StartHover.png"},
@@ -44,7 +45,6 @@ static const resource_entry_t assets_table[] = {
     {"door", "./assets/door/door.png"},
     {"heart", "./assets/heart.png"},
     {"bullet", "./assets/bullet.png"},
-    {"SettingsBackground", "./assets/ui/settings/settings_background.png"},
     {"4kButton", "./assets/ui/settings/button_4k.png"},
     {"4kButtonHover", "./assets/ui/settings/hover/button_4k_hover.png"},
     {"900Button", "./assets/ui/settings/button_900.png"},
