@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics/Image.h>
+#include <SFML/Window/WindowBase.h>
 #include <stdlib.h>
 #include <string.h>
 #include <SFML/Graphics.h>

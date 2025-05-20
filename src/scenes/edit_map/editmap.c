@@ -87,4 +87,5 @@ void editmap(engine_t *engine, scene_t *new)
         VECF(600, 40)),
         "map_name"
     );
+    add_map_selector(new, engine);
 }

@@ -10,7 +10,7 @@
 #include <SFML/System/Clock.h>
 #include <SFML/System/Types.h>
 
-static void update_mouse_pos(engine_t *engine)
+static __inline__ void update_mouse_pos(engine_t *engine)
 {
     sfVector2u window_size = sfRenderWindow_getSize(engine->window);
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(engine->window);

@@ -46,7 +46,7 @@ static map_dimensions_t calculate_dimensions(
     const float inv_cell = 1.0f / WORLD_CELL_SIZE;
     map_dimensions_t d;
 
-    d.radius = 25;
+    d.radius = 10;
     d.player_x = (player->renderer.camera.pos.x * inv_cell);
     d.player_y = (player->renderer.camera.pos.y * inv_cell);
     d.min_x = MAX(d.player_x - d.radius, 0);

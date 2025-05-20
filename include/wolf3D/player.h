@@ -9,19 +9,29 @@
     #define __WOLF_PLAYER_H_
     #include "raycast.h"
     #include "renderer.h"
+    #include "vec.h"
     #include <SFML/System.h>
     #include <SFML/Graphics.h>
-    #define FOV 1.0471975512
-    #define FOV_DIV_2 0.52359877559
-    #define ROTATION_SPEED 0.2f
-    #define ANGLE_STEP 0.00054541539
-    #define COS_STEP 0.99999985126
-    #define SIN_STEP 0.00054541536
-    #define MOVE_SPEED 270.f
-    #define WINDOW_WIDTH 1920
-    #define WINDOW_WIDTH_DIV_2 960
+
+    #define WINDOW_WIDTH 1920.f
     #define WINDOW_HEIGHT 1080.f
+    #define WINDOW_WIDTH_DIV_2 960.f
+    #define WINDOW_WIDTH_DIV_4 480.f
+    #define WINDOW_WIDTH_DIV_2_ADD_2 1440.f
+    #define FOV 1.0471975511965976
+    #define FOV_DIV_2 0.5235987755982988
+    #define TAN_FOV_D2 0.5773502691896257
+    #define WINDOWD2TAN 3325.537551628214
+    #define MOVE_SPEED 270.0f
+    #define ROTATION_SPEED 0.2f
+    #define ANGLE_STEP 0.000545415386
+    #define COS_STEP 0.9999998512636817
+    #define SIN_STEP 0.0005454153586606204
+    #define ROTATION_SPEED 0.2f
+    #define WINDOW_WIDTH_DIV_2_ADD_2 1440.f
+
     #define WINDOW_HEIGHT_DIV_2 540.f
+
     #define NUM_RAYS WINDOW_WIDTH
     #define SPEED 7.
     #define AMPL 10.
@@ -35,36 +45,36 @@
 typedef struct {
     int ammo;
     float life;
+    float light;
+    bool light_enabled;
 } player_inventory_t;
 
 typedef struct {
     world_renderer_t renderer;
     player_inventory_t inventory;
+    my_vec_t objs;
+    sfVector2f dir;
 } player_t;
 
 void cast_player_rays(
+    engine_t *engine,
     wolf_map_t *map,
     player_t *player
 );
-void cast_player_rays_simd(
-    wolf_map_t *map,
-    player_t *player
-);
-void cast_rays_auto(
-    wolf_map_t *map,
-    player_t *player
-);
-void cast_player_rays_neon(
-    wolf_map_t *map,
-    player_t *player
-);
+
 void init_precalculated_rays(void);
 
 void render_wall_column(
-    wall_renderer_t *rdr,
+    player_t *player,
     raycast_result_t result,
     float wall_height,
     int column
+);
+
+void draw_objs(
+    engine_t *engine,
+    player_t *player,
+    raycast_result_t *rays
 );
 
 // VIEW
@@ -83,5 +93,7 @@ entity_t *create_player_ammo_entity(
     scene_t *scene,
     engine_t *engine
 );
+
+my_vec_t *get_player_objs(player_t *player);
 
 #endif

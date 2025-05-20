@@ -7,10 +7,15 @@
 
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/Graphics/Types.h>
+#include <SFML/System/Sleep.h>
+#include <SFML/System/Thread.h>
+#include <SFML/System/Types.h>
 #include <stddef.h>
 #include "engine.h"
+#include "hashtable.h"
 #include "map.h"
 #include "scene.h"
 #include "vec.h"
@@ -25,18 +30,34 @@ static sfSprite *sprite_from_texture(sfTexture *texture)
     return spr;
 }
 
+static void free_spr(my_vec_t *vec)
+{
+    sfSprite **array = vec->data;
+
+    for (uint i = 0; i < vec->length; i++) {
+        sfSprite_destroy(array[i]);
+    }
+    my_vec_free_allocated(vec);
+}
+
 static void insert_asset(engine_t *engine)
 {
     my_vec_t *map_textures = new_vec(sizeof(sfSprite *), MAP_EL_LEN);
+    sfSprite *brick = sprite_from_texture(GET_TEXTURE(engine, brick));
+    sfSprite *door = sprite_from_texture(GET_TEXTURE(engine, door));
 
-    my_vec_push(map_textures,
-        sprite_from_texture(GET_TEXTURE(engine, brick)));
-    my_vec_push(map_textures,
-        sprite_from_texture(GET_TEXTURE(engine, door)));
+    my_vec_push(map_textures, &brick);
+    my_vec_push(map_textures, &door);
     push_asset(
         &engine->asset_server,
         "map_textures",
         map_textures,
+        free_spr
+    );
+    push_asset(
+        &engine->asset_server,
+        "sprites",
+        new_vec(sizeof(obj_t), 30),
         my_vec_free_allocated
     );
 }
@@ -47,12 +68,13 @@ int main(void)
 
     ADD_FONT(engine, arial, "./assets/fonts/arial.ttf");
     ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
+    insert_asset(engine);
+    BUILD_SCENE(engine, game);
+    BUILD_SCENE(engine, maps);
     BUILD_SCENE(engine, editmap);
     BUILD_SCENE(engine, menu);
     BUILD_SCENE(engine, settings);
-    BUILD_SCENE(engine, game);
     SET_SCENE(engine, menu);
-    insert_asset(engine);
     run_engine(engine);
     return 0;
 }

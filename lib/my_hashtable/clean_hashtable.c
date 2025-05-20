@@ -25,7 +25,7 @@ void clear_hashtable(hashtable_t *table)
     free(table);
 }
 
-static hashtable_t *clear_intermediary(
+static __inline__ hashtable_t *clear_intermediary(
     hashtable_t *table,
     void (*clear)(void *),
     int i

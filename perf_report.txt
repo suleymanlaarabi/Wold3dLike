@@ -1,0 +1,1058 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 25.00      0.05     0.05     1312     0.04     0.14  cast_player_rays
+ 20.00      0.09     0.04  2518994     0.00     0.00  dda_traverse
+ 20.00      0.13     0.04  2518727     0.00     0.00  cast_ray
+ 15.00      0.16     0.03  2519012     0.00     0.00  render_wall_column
+ 10.00      0.18     0.02  2518993     0.00     0.00  dda_init
+  5.00      0.19     0.01     1312     0.01     0.01  draw_minimap_tiles
+  5.00      0.20     0.01        1    10.00   200.02  run_engine
+  0.00      0.20     0.00  2519012     0.00     0.00  dda_distance
+  0.00      0.20     0.00   131200     0.00     0.00  draw_rect
+  0.00      0.20     0.00    12312     0.00     0.00  draw_entity
+  0.00      0.20     0.00    12312     0.00     0.02  process_entity
+  0.00      0.20     0.00     6564     0.00     0.00  get_mapped_entity
+  0.00      0.20     0.00     2243     0.00     0.00  check_key_evt
+  0.00      0.20     0.00     2243     0.00     0.00  check_key_pressed
+  0.00      0.20     0.00     1732     0.00     0.00  on_hover_entity
+  0.00      0.20     0.00     1648     0.00     0.00  on_clickable_update
+  0.00      0.20     0.00     1396     0.00     0.00  analyze_event
+  0.00      0.20     0.00     1396     0.00     0.00  process_commands
+  0.00      0.20     0.00     1396     0.00     0.14  process_scene
+  0.00      0.20     0.00     1396     0.00     0.00  update_mouse_pos
+  0.00      0.20     0.00     1396     0.00     0.00  update_prev_scene
+  0.00      0.20     0.00     1329     0.00     0.00  set_position
+  0.00      0.20     0.00     1312     0.00     0.00  ammo_update
+  0.00      0.20     0.00     1312     0.00     0.00  calculate_dimensions
+  0.00      0.20     0.00     1312     0.00     0.00  calculate_player_pos
+  0.00      0.20     0.00     1312     0.00     0.00  compute_pos
+  0.00      0.20     0.00     1312     0.00     0.00  draw_floor_and_ceiling
+  0.00      0.20     0.00     1312     0.00     0.01  draw_map
+  0.00      0.20     0.00     1312     0.00     0.00  draw_minimap_background
+  0.00      0.20     0.00     1312     0.00     0.00  is_wall
+  0.00      0.20     0.00     1312     0.00     0.00  life_update
+  0.00      0.20     0.00     1312     0.00     0.01  minimap_update
+  0.00      0.20     0.00     1312     0.00     0.00  player_view_update
+  0.00      0.20     0.00     1312     0.00     0.00  update_animation
+  0.00      0.20     0.00     1312     0.00     0.00  update_gun_pos
+  0.00      0.20     0.00     1312     0.00     0.14  update_player
+  0.00      0.20     0.00     1312     0.00     0.00  update_player_angle
+  0.00      0.20     0.00     1311     0.00     0.00  update_player_position
+  0.00      0.20     0.00      420     0.00     0.00  increase_decrease_scale
+  0.00      0.20     0.00      420     0.00     0.00  on_bouncing_entity
+  0.00      0.20     0.00       50     0.00     0.00  factory_data
+  0.00      0.20     0.00       50     0.00     0.00  new_factory
+  0.00      0.20     0.00       32     0.00     0.00  on_hover_start
+  0.00      0.20     0.00       31     0.00     0.00  create_feature
+  0.00      0.20     0.00       26     0.00     0.00  create_entity
+  0.00      0.20     0.00       26     0.00     0.00  free_entity
+  0.00      0.20     0.00       23     0.00     0.00  entity_factory
+  0.00      0.20     0.00       17     0.00     0.00  factory_position
+  0.00      0.20     0.00       17     0.00     0.00  factory_sprite
+  0.00      0.20     0.00       17     0.00     0.00  position_factory_func
+  0.00      0.20     0.00       17     0.00     0.00  sprite_factory_func
+  0.00      0.20     0.00       16     0.00     0.00  set_origin
+  0.00      0.20     0.00       15     0.00     0.00  entity_prefab_func
+  0.00      0.20     0.00       15     0.00     0.00  factory_prefab
+  0.00      0.20     0.00       14     0.00     0.00  add_hovered_func
+  0.00      0.20     0.00       14     0.00     0.00  free_action
+  0.00      0.20     0.00       13     0.00     0.00  add_hover_data
+  0.00      0.20     0.00       13     0.00     0.00  factory_hover
+  0.00      0.20     0.00       12     0.00     0.00  add_click_data
+  0.00      0.20     0.00       12     0.00     0.00  add_clickable
+  0.00      0.20     0.00       12     0.00     0.00  add_event
+  0.00      0.20     0.00       12     0.00     0.00  button_prefab
+  0.00      0.20     0.00       12     0.00     0.00  factory_click
+  0.00      0.20     0.00        8     0.00     0.00  factory_update
+  0.00      0.20     0.00        8     0.00     0.00  update_factory_func
+  0.00      0.20     0.00        7     0.00     0.00  data_factory_func
+  0.00      0.20     0.00        7     0.00     0.00  factory_entity_data
+  0.00      0.20     0.00        7     0.00     0.00  map_entity
+  0.00      0.20     0.00        5     0.00     0.00  add_bouncing_data
+  0.00      0.20     0.00        5     0.00     0.00  add_bouncing_func
+  0.00      0.20     0.00        5     0.00     0.00  factory_bouncing
+  0.00      0.20     0.00        5     0.00     0.00  factory_map
+  0.00      0.20     0.00        5     0.00     0.00  map_factory_func
+  0.00      0.20     0.00        4     0.00     0.00  add_scene
+  0.00      0.20     0.00        4     0.00     0.00  create_pool_event
+  0.00      0.20     0.00        4     0.00     0.00  create_scene
+  0.00      0.20     0.00        4     0.00     0.00  free_scene
+  0.00      0.20     0.00        4     0.00     0.00  toggle_flash_light
+  0.00      0.20     0.00        3     0.00     0.00  read_map
+  0.00      0.20     0.00        2     0.00     0.00  factory_scale
+  0.00      0.20     0.00        2     0.00     0.00  free_entry
+  0.00      0.20     0.00        2     0.00     0.00  get_player_objs
+  0.00      0.20     0.00        2     0.00     0.00  push_asset
+  0.00      0.20     0.00        2     0.00     0.00  scale_factory_func
+  0.00      0.20     0.00        2     0.00     0.00  set_scale
+  0.00      0.20     0.00        2     0.00     0.00  sprite_from_texture
+  0.00      0.20     0.00        1     0.00     0.00  add_event_handler
+  0.00      0.20     0.00        1     0.00     0.00  add_hover_func_data
+  0.00      0.20     0.00        1     0.00     0.00  add_map_selector
+  0.00      0.20     0.00        1     0.00     0.00  add_map_xy_entity
+  0.00      0.20     0.00        1     0.00     0.00  add_tiled_animation_feature
+  0.00      0.20     0.00        1     0.00     0.00  change_scene_on_click
+  0.00      0.20     0.00        1     0.00     0.00  circle_shape_factory_func
+  0.00      0.20     0.00        1     0.00     0.00  create_asset_server
+  0.00      0.20     0.00        1     0.00     0.00  create_engine
+  0.00      0.20     0.00        1     0.00     0.00  create_minimap
+  0.00      0.20     0.00        1     0.00     0.00  create_obj
+  0.00      0.20     0.00        1     0.00     0.00  create_player_ammo_entity
+  0.00      0.20     0.00        1     0.00     0.00  create_player_entity
+  0.00      0.20     0.00        1     0.00     0.00  create_player_view_entity
+  0.00      0.20     0.00        1     0.00     0.00  create_textures
+  0.00      0.20     0.00        1     0.00     0.00  editmap
+  0.00      0.20     0.00        1     0.00     0.00  factorizz
+  0.00      0.20     0.00        1     0.00     0.00  factory_circle_shape
+  0.00      0.20     0.00        1     0.00     0.00  factory_entity_free
+  0.00      0.20     0.00        1     0.00     0.00  factory_hover_func
+  0.00      0.20     0.00        1     0.00     0.00  factory_tiles_animation
+  0.00      0.20     0.00        1     0.00     0.00  free_asset_server
+  0.00      0.20     0.00        1     0.00     0.00  free_data_factory_func
+  0.00      0.20     0.00        1     0.00     0.00  free_editmap
+  0.00      0.20     0.00        1     0.00     0.00  free_engine
+  0.00      0.20     0.00        1     0.00     0.00  free_minimap
+  0.00      0.20     0.00        1     0.00     0.00  free_player
+  0.00      0.20     0.00        1     0.00     0.00  free_wolf_map
+  0.00      0.20     0.00        1     0.00     0.00  func_factory_tiles_animation
+  0.00      0.20     0.00        1     0.00     0.00  game
+  0.00      0.20     0.00        1     0.00     0.00  get_asset
+  0.00      0.20     0.00        1     0.00     0.00  init_map_state
+  0.00      0.20     0.00        1     0.00     0.00  init_player
+  0.00      0.20     0.00        1     0.00     0.00  init_start_and_quit_button
+  0.00      0.20     0.00        1     0.00     0.00  init_textbox_data
+  0.00      0.20     0.00        1     0.00     0.00  init_textbox_shape
+  0.00      0.20     0.00        1     0.00     0.00  init_textbox_text
+  0.00      0.20     0.00        1     0.00     0.00  init_wall_renderer
+  0.00      0.20     0.00        1     0.00     0.00  init_world_renderer
+  0.00      0.20     0.00        1     0.00     0.00  inser_scene_event
+  0.00      0.20     0.00        1     0.00     0.00  insert_asset
+  0.00      0.20     0.00        1     0.00     0.00  list_maps
+  0.00      0.20     0.00        1     0.00     0.00  map_feature
+  0.00      0.20     0.00        1     0.00     0.00  maps
+  0.00      0.20     0.00        1     0.00     0.00  menu
+  0.00      0.20     0.00        1     0.00     0.00  on_hover_end
+  0.00      0.20     0.00        1     0.00     0.00  player_life_entity
+  0.00      0.20     0.00        1     0.00     0.00  reset_tile_rect_shape
+  0.00      0.20     0.00        1     0.00     0.00  set_icon
+  0.00      0.20     0.00        1     0.00     0.00  set_sprite_layout
+  0.00      0.20     0.00        1     0.00     0.00  spawn_first_button
+  0.00      0.20     0.00        1     0.00     0.00  spawn_ui
+  0.00      0.20     0.00        1     0.00     0.00  spawn_zoom_ui
+  0.00      0.20     0.00        1     0.00     0.00  sprite_prefab
+  0.00      0.20     0.00        1     0.00     0.00  sprite_sized_by_rect
+  0.00      0.20     0.00        1     0.00     0.00  textbox_destroy
+  0.00      0.20     0.00        1     0.00     0.00  textbox_entity
+
+ %         the percentage of the total running time of the
+time       program used by this function.
+
+cumulative a running sum of the number of seconds accounted
+ seconds   for by this function and those listed above it.
+
+ self      the number of seconds accounted for by this
+seconds    function alone.  This is the major sort for this
+           listing.
+
+calls      the number of times this function was invoked, if
+           this function is profiled, else blank.
+
+ self      the average number of milliseconds spent in this
+ms/call    function per call, if this function is profiled,
+	   else blank.
+
+ total     the average number of milliseconds spent in this
+ms/call    function and its descendents per call, if this
+	   function is profiled, else blank.
+
+name       the name of the function.  This is the minor sort
+           for this listing. The index shows the location of
+	   the function in the gprof listing. If the index is
+	   in parenthesis it shows where it would appear in
+	   the gprof listing if it were to be printed.
+
+Copyright (C) 2012-2025 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+		     Call graph (explanation follows)
+
+
+granularity: each sample hit covers 2 byte(s) for 5.00% of 0.20 seconds
+
+index % time    self  children    called     name
+                0.01    0.19       1/1           main [2]
+[1]    100.0    0.01    0.19       1         run_engine [1]
+                0.00    0.19    1396/1396        process_scene [4]
+                0.00    0.00    1396/1396        update_mouse_pos [24]
+                0.00    0.00    1396/1396        analyze_event [22]
+                0.00    0.00    1396/1396        process_commands [23]
+                0.00    0.00       1/1           free_engine [112]
+-----------------------------------------------
+                                                 <spontaneous>
+[2]    100.0    0.00    0.20                 main [2]
+                0.01    0.19       1/1           run_engine [1]
+                0.00    0.00       4/4           add_scene [75]
+                0.00    0.00       1/1           create_engine [96]
+                0.00    0.00       1/1           insert_asset [128]
+-----------------------------------------------
+                0.00    0.19   12312/12312       process_scene [4]
+[3]     95.0    0.00    0.19   12312         process_entity [3]
+                0.00    0.18    1312/1312        update_player [6]
+                0.00    0.01    1312/1312        minimap_update [13]
+                0.00    0.00   12312/12312       draw_entity [16]
+                0.00    0.00    1732/1732        on_hover_entity [20]
+                0.00    0.00    1648/1648        on_clickable_update [21]
+                0.00    0.00    1312/1312        update_animation [36]
+                0.00    0.00    1312/1312        life_update [34]
+                0.00    0.00    1312/1312        ammo_update [27]
+                0.00    0.00    1312/1312        player_view_update [35]
+                0.00    0.00     420/420         on_bouncing_entity [41]
+-----------------------------------------------
+                0.00    0.19    1396/1396        run_engine [1]
+[4]     95.0    0.00    0.19    1396         process_scene [4]
+                0.00    0.19   12312/12312       process_entity [3]
+                0.00    0.00    1396/1396        update_prev_scene [25]
+-----------------------------------------------
+                0.05    0.13    1312/1312        update_player [6]
+[5]     90.0    0.05    0.13    1312         cast_player_rays [5]
+                0.04    0.06 2518727/2518727     cast_ray [7]
+                0.03    0.00 2519012/2519012     render_wall_column [9]
+-----------------------------------------------
+                0.00    0.18    1312/1312        process_entity [3]
+[6]     90.0    0.00    0.18    1312         update_player [6]
+                0.05    0.13    1312/1312        cast_player_rays [5]
+                0.00    0.00    1312/6564        get_mapped_entity [17]
+                0.00    0.00    1312/1312        update_player_angle [38]
+                0.00    0.00    1312/1312        draw_floor_and_ceiling [31]
+                0.00    0.00    1311/1311        update_player_position [39]
+-----------------------------------------------
+                0.04    0.06 2518727/2518727     cast_player_rays [5]
+[7]     50.0    0.04    0.06 2518727         cast_ray [7]
+                0.04    0.00 2518994/2518994     dda_traverse [8]
+                0.02    0.00 2518993/2518993     dda_init [10]
+                0.00    0.00 2519012/2519012     dda_distance [14]
+-----------------------------------------------
+                0.04    0.00 2518994/2518994     cast_ray [7]
+[8]     20.0    0.04    0.00 2518994         dda_traverse [8]
+-----------------------------------------------
+                0.03    0.00 2519012/2519012     cast_player_rays [5]
+[9]     15.0    0.03    0.00 2519012         render_wall_column [9]
+-----------------------------------------------
+                0.02    0.00 2518993/2518993     cast_ray [7]
+[10]    10.0    0.02    0.00 2518993         dda_init [10]
+-----------------------------------------------
+                0.00    0.01    1312/1312        minimap_update [13]
+[11]     5.0    0.00    0.01    1312         draw_map [11]
+                0.01    0.00    1312/1312        draw_minimap_tiles [12]
+                0.00    0.00    2624/6564        get_mapped_entity [17]
+                0.00    0.00    1312/1312        calculate_dimensions [28]
+                0.00    0.00    1312/1312        calculate_player_pos [29]
+                0.00    0.00    1312/1312        draw_minimap_background [32]
+-----------------------------------------------
+                0.01    0.00    1312/1312        draw_map [11]
+[12]     5.0    0.01    0.00    1312         draw_minimap_tiles [12]
+                0.00    0.00  131200/131200      draw_rect [15]
+-----------------------------------------------
+                0.00    0.01    1312/1312        process_entity [3]
+[13]     5.0    0.00    0.01    1312         minimap_update [13]
+                0.00    0.01    1312/1312        draw_map [11]
+-----------------------------------------------
+                0.00    0.00 2519012/2519012     cast_ray [7]
+[14]     0.0    0.00    0.00 2519012         dda_distance [14]
+-----------------------------------------------
+                0.00    0.00  131200/131200      draw_minimap_tiles [12]
+[15]     0.0    0.00    0.00  131200         draw_rect [15]
+-----------------------------------------------
+                0.00    0.00   12312/12312       process_entity [3]
+[16]     0.0    0.00    0.00   12312         draw_entity [16]
+-----------------------------------------------
+                0.00    0.00       4/6564        toggle_flash_light [79]
+                0.00    0.00    1312/6564        life_update [34]
+                0.00    0.00    1312/6564        ammo_update [27]
+                0.00    0.00    1312/6564        update_player [6]
+                0.00    0.00    2624/6564        draw_map [11]
+[17]     0.0    0.00    0.00    6564         get_mapped_entity [17]
+-----------------------------------------------
+                0.00    0.00    2243/2243        analyze_event [22]
+[18]     0.0    0.00    0.00    2243         check_key_evt [18]
+-----------------------------------------------
+                0.00    0.00    2243/2243        analyze_event [22]
+[19]     0.0    0.00    0.00    2243         check_key_pressed [19]
+                0.00    0.00       4/4           toggle_flash_light [79]
+-----------------------------------------------
+                0.00    0.00    1732/1732        process_entity [3]
+[20]     0.0    0.00    0.00    1732         on_hover_entity [20]
+                0.00    0.00      32/32          on_hover_start [44]
+                0.00    0.00       1/1           on_hover_end [133]
+-----------------------------------------------
+                0.00    0.00    1648/1648        process_entity [3]
+[21]     0.0    0.00    0.00    1648         on_clickable_update [21]
+                0.00    0.00       1/1           change_scene_on_click [93]
+-----------------------------------------------
+                0.00    0.00    1396/1396        run_engine [1]
+[22]     0.0    0.00    0.00    1396         analyze_event [22]
+                0.00    0.00    2243/2243        check_key_pressed [19]
+                0.00    0.00    2243/2243        check_key_evt [18]
+-----------------------------------------------
+                0.00    0.00    1396/1396        run_engine [1]
+[23]     0.0    0.00    0.00    1396         process_commands [23]
+-----------------------------------------------
+                0.00    0.00    1396/1396        run_engine [1]
+[24]     0.0    0.00    0.00    1396         update_mouse_pos [24]
+-----------------------------------------------
+                0.00    0.00    1396/1396        process_scene [4]
+[25]     0.0    0.00    0.00    1396         update_prev_scene [25]
+-----------------------------------------------
+                0.00    0.00      17/1329        position_factory_func [51]
+                0.00    0.00    1312/1329        ammo_update [27]
+[26]     0.0    0.00    0.00    1329         set_position [26]
+-----------------------------------------------
+                0.00    0.00    1312/1312        process_entity [3]
+[27]     0.0    0.00    0.00    1312         ammo_update [27]
+                0.00    0.00    1312/6564        get_mapped_entity [17]
+                0.00    0.00    1312/1329        set_position [26]
+-----------------------------------------------
+                0.00    0.00    1312/1312        draw_map [11]
+[28]     0.0    0.00    0.00    1312         calculate_dimensions [28]
+-----------------------------------------------
+                0.00    0.00    1312/1312        draw_map [11]
+[29]     0.0    0.00    0.00    1312         calculate_player_pos [29]
+-----------------------------------------------
+                0.00    0.00    1312/1312        update_player_position [39]
+[30]     0.0    0.00    0.00    1312         compute_pos [30]
+-----------------------------------------------
+                0.00    0.00    1312/1312        update_player [6]
+[31]     0.0    0.00    0.00    1312         draw_floor_and_ceiling [31]
+-----------------------------------------------
+                0.00    0.00    1312/1312        draw_map [11]
+[32]     0.0    0.00    0.00    1312         draw_minimap_background [32]
+-----------------------------------------------
+                0.00    0.00    1312/1312        update_player_position [39]
+[33]     0.0    0.00    0.00    1312         is_wall [33]
+-----------------------------------------------
+                0.00    0.00    1312/1312        process_entity [3]
+[34]     0.0    0.00    0.00    1312         life_update [34]
+                0.00    0.00    1312/6564        get_mapped_entity [17]
+-----------------------------------------------
+                0.00    0.00    1312/1312        process_entity [3]
+[35]     0.0    0.00    0.00    1312         player_view_update [35]
+                0.00    0.00    1312/1312        update_gun_pos [37]
+-----------------------------------------------
+                0.00    0.00    1312/1312        process_entity [3]
+[36]     0.0    0.00    0.00    1312         update_animation [36]
+-----------------------------------------------
+                0.00    0.00    1312/1312        player_view_update [35]
+[37]     0.0    0.00    0.00    1312         update_gun_pos [37]
+-----------------------------------------------
+                0.00    0.00    1312/1312        update_player [6]
+[38]     0.0    0.00    0.00    1312         update_player_angle [38]
+-----------------------------------------------
+                0.00    0.00    1311/1311        update_player [6]
+[39]     0.0    0.00    0.00    1311         update_player_position [39]
+                0.00    0.00    1312/1312        compute_pos [30]
+                0.00    0.00    1312/1312        is_wall [33]
+-----------------------------------------------
+                0.00    0.00     420/420         on_bouncing_entity [41]
+[40]     0.0    0.00    0.00     420         increase_decrease_scale [40]
+-----------------------------------------------
+                0.00    0.00     420/420         process_entity [3]
+[41]     0.0    0.00    0.00     420         on_bouncing_entity [41]
+                0.00    0.00     420/420         increase_decrease_scale [40]
+-----------------------------------------------
+                0.00    0.00      50/50          new_factory [43]
+[42]     0.0    0.00    0.00      50         factory_data [42]
+-----------------------------------------------
+                0.00    0.00       1/50          factory_hover_func [107]
+                0.00    0.00       2/50          factory_scale [81]
+                0.00    0.00       5/50          factory_bouncing [72]
+                0.00    0.00      12/50          factory_click [64]
+                0.00    0.00      13/50          factory_hover [59]
+                0.00    0.00      17/50          factory_position [49]
+[43]     0.0    0.00    0.00      50         new_factory [43]
+                0.00    0.00      50/50          factory_data [42]
+-----------------------------------------------
+                0.00    0.00      32/32          on_hover_entity [20]
+[44]     0.0    0.00    0.00      32         on_hover_start [44]
+-----------------------------------------------
+                0.00    0.00       5/31          add_bouncing_func [71]
+                0.00    0.00      12/31          add_clickable [61]
+                0.00    0.00      14/31          add_hovered_func [56]
+[45]     0.0    0.00    0.00      31         create_feature [45]
+-----------------------------------------------
+                0.00    0.00       1/26          add_map_xy_entity [91]
+                0.00    0.00       2/26          factorizz [104]
+                0.00    0.00      23/26          entity_factory [48]
+[46]     0.0    0.00    0.00      26         create_entity [46]
+-----------------------------------------------
+                0.00    0.00      26/26          free_scene [78]
+[47]     0.0    0.00    0.00      26         free_entity [47]
+                0.00    0.00      14/14          free_action [57]
+                0.00    0.00       1/1           free_wolf_map [115]
+                0.00    0.00       1/1           free_minimap [113]
+                0.00    0.00       1/1           free_player [114]
+                0.00    0.00       1/1           textbox_destroy [143]
+                0.00    0.00       1/1           free_editmap [111]
+-----------------------------------------------
+                0.00    0.00       1/23          maps [131]
+                0.00    0.00       1/23          editmap [103]
+                0.00    0.00       1/23          add_map_selector [90]
+                0.00    0.00       1/23          textbox_entity [144]
+                0.00    0.00       1/23          create_player_view_entity [101]
+                0.00    0.00       1/23          player_life_entity [134]
+                0.00    0.00       1/23          create_player_ammo_entity [99]
+                0.00    0.00       1/23          create_minimap [97]
+                0.00    0.00       2/23          init_start_and_quit_button [121]
+                0.00    0.00       2/23          spawn_first_button [138]
+                0.00    0.00       2/23          spawn_zoom_ui [140]
+                0.00    0.00       2/23          create_player_entity [100]
+                0.00    0.00       3/23          spawn_ui [139]
+                0.00    0.00       4/23          menu [132]
+[48]     0.0    0.00    0.00      23         entity_factory [48]
+                0.00    0.00      23/26          create_entity [46]
+                0.00    0.00      13/15          entity_prefab_func [54]
+                0.00    0.00      11/12          add_click_data [60]
+                0.00    0.00       8/8           update_factory_func [66]
+                0.00    0.00       7/7           data_factory_func [67]
+                0.00    0.00       5/5           map_factory_func [74]
+                0.00    0.00       5/5           add_bouncing_data [70]
+                0.00    0.00       3/17          sprite_factory_func [52]
+                0.00    0.00       2/2           scale_factory_func [85]
+                0.00    0.00       2/17          position_factory_func [51]
+                0.00    0.00       1/1           add_hover_func_data [89]
+                0.00    0.00       1/1           free_data_factory_func [110]
+                0.00    0.00       1/1           func_factory_tiles_animation [116]
+-----------------------------------------------
+                0.00    0.00       1/17          sprite_prefab [141]
+                0.00    0.00       1/17          create_player_view_entity [101]
+                0.00    0.00       1/17          create_player_ammo_entity [99]
+                0.00    0.00       2/17          game [117]
+                0.00    0.00      12/17          button_prefab [63]
+[49]     0.0    0.00    0.00      17         factory_position [49]
+                0.00    0.00      17/50          new_factory [43]
+-----------------------------------------------
+                0.00    0.00       1/17          sprite_prefab [141]
+                0.00    0.00       1/17          game [117]
+                0.00    0.00       1/17          create_player_view_entity [101]
+                0.00    0.00       1/17          player_life_entity [134]
+                0.00    0.00       1/17          create_player_ammo_entity [99]
+                0.00    0.00      12/17          button_prefab [63]
+[50]     0.0    0.00    0.00      17         factory_sprite [50]
+-----------------------------------------------
+                0.00    0.00       2/17          entity_factory [48]
+                0.00    0.00      15/17          entity_prefab_func [54]
+[51]     0.0    0.00    0.00      17         position_factory_func [51]
+                0.00    0.00      17/1329        set_position [26]
+                0.00    0.00      16/16          set_origin [53]
+-----------------------------------------------
+                0.00    0.00       3/17          entity_factory [48]
+                0.00    0.00      14/17          entity_prefab_func [54]
+[52]     0.0    0.00    0.00      17         sprite_factory_func [52]
+-----------------------------------------------
+                0.00    0.00      16/16          position_factory_func [51]
+[53]     0.0    0.00    0.00      16         set_origin [53]
+-----------------------------------------------
+                0.00    0.00       2/15          factorizz [104]
+                0.00    0.00      13/15          entity_factory [48]
+[54]     0.0    0.00    0.00      15         entity_prefab_func [54]
+                0.00    0.00      15/17          position_factory_func [51]
+                0.00    0.00      14/17          sprite_factory_func [52]
+                0.00    0.00      13/13          add_hover_data [58]
+                0.00    0.00       1/1           circle_shape_factory_func [94]
+                0.00    0.00       1/12          add_click_data [60]
+-----------------------------------------------
+                0.00    0.00       1/15          sprite_prefab [141]
+                0.00    0.00       2/15          game [117]
+                0.00    0.00      12/15          button_prefab [63]
+[55]     0.0    0.00    0.00      15         factory_prefab [55]
+-----------------------------------------------
+                0.00    0.00       1/14          add_hover_func_data [89]
+                0.00    0.00      13/14          add_hover_data [58]
+[56]     0.0    0.00    0.00      14         add_hovered_func [56]
+                0.00    0.00      14/31          create_feature [45]
+-----------------------------------------------
+                0.00    0.00      14/14          free_entity [47]
+[57]     0.0    0.00    0.00      14         free_action [57]
+-----------------------------------------------
+                0.00    0.00      13/13          entity_prefab_func [54]
+[58]     0.0    0.00    0.00      13         add_hover_data [58]
+                0.00    0.00      13/14          add_hovered_func [56]
+-----------------------------------------------
+                0.00    0.00       1/13          game [117]
+                0.00    0.00      12/13          button_prefab [63]
+[59]     0.0    0.00    0.00      13         factory_hover [59]
+                0.00    0.00      13/50          new_factory [43]
+-----------------------------------------------
+                0.00    0.00       1/12          entity_prefab_func [54]
+                0.00    0.00      11/12          entity_factory [48]
+[60]     0.0    0.00    0.00      12         add_click_data [60]
+                0.00    0.00      12/12          add_clickable [61]
+-----------------------------------------------
+                0.00    0.00      12/12          add_click_data [60]
+[61]     0.0    0.00    0.00      12         add_clickable [61]
+                0.00    0.00      12/31          create_feature [45]
+-----------------------------------------------
+                0.00    0.00       1/12          maps [131]
+                0.00    0.00       1/12          game [117]
+                0.00    0.00       1/12          add_map_selector [90]
+                0.00    0.00       1/12          create_player_entity [100]
+                0.00    0.00       2/12          create_minimap [97]
+                0.00    0.00       6/12          inser_scene_event [127]
+[62]     0.0    0.00    0.00      12         add_event [62]
+-----------------------------------------------
+                0.00    0.00       2/12          init_start_and_quit_button [121]
+                0.00    0.00       2/12          spawn_first_button [138]
+                0.00    0.00       2/12          spawn_zoom_ui [140]
+                0.00    0.00       3/12          menu [132]
+                0.00    0.00       3/12          spawn_ui [139]
+[63]     0.0    0.00    0.00      12         button_prefab [63]
+                0.00    0.00      12/13          factory_hover [59]
+                0.00    0.00      12/17          factory_position [49]
+                0.00    0.00      12/17          factory_sprite [50]
+                0.00    0.00      12/15          factory_prefab [55]
+-----------------------------------------------
+                0.00    0.00       1/12          game [117]
+                0.00    0.00       2/12          init_start_and_quit_button [121]
+                0.00    0.00       2/12          menu [132]
+                0.00    0.00       2/12          spawn_first_button [138]
+                0.00    0.00       2/12          spawn_zoom_ui [140]
+                0.00    0.00       3/12          spawn_ui [139]
+[64]     0.0    0.00    0.00      12         factory_click [64]
+                0.00    0.00      12/50          new_factory [43]
+-----------------------------------------------
+                0.00    0.00       1/8           editmap [103]
+                0.00    0.00       1/8           add_map_selector [90]
+                0.00    0.00       1/8           textbox_entity [144]
+                0.00    0.00       1/8           create_player_view_entity [101]
+                0.00    0.00       1/8           player_life_entity [134]
+                0.00    0.00       1/8           create_player_ammo_entity [99]
+                0.00    0.00       1/8           create_player_entity [100]
+                0.00    0.00       1/8           create_minimap [97]
+[65]     0.0    0.00    0.00       8         factory_update [65]
+-----------------------------------------------
+                0.00    0.00       8/8           entity_factory [48]
+[66]     0.0    0.00    0.00       8         update_factory_func [66]
+-----------------------------------------------
+                0.00    0.00       7/7           entity_factory [48]
+[67]     0.0    0.00    0.00       7         data_factory_func [67]
+-----------------------------------------------
+                0.00    0.00       1/7           maps [131]
+                0.00    0.00       1/7           editmap [103]
+                0.00    0.00       1/7           textbox_entity [144]
+                0.00    0.00       1/7           player_life_entity [134]
+                0.00    0.00       1/7           create_minimap [97]
+                0.00    0.00       2/7           create_player_entity [100]
+[68]     0.0    0.00    0.00       7         factory_entity_data [68]
+-----------------------------------------------
+                0.00    0.00       1/7           add_map_xy_entity [91]
+                0.00    0.00       1/7           editmap [103]
+                0.00    0.00       5/7           map_factory_func [74]
+[69]     0.0    0.00    0.00       7         map_entity [69]
+-----------------------------------------------
+                0.00    0.00       5/5           entity_factory [48]
+[70]     0.0    0.00    0.00       5         add_bouncing_data [70]
+                0.00    0.00       5/5           add_bouncing_func [71]
+-----------------------------------------------
+                0.00    0.00       5/5           add_bouncing_data [70]
+[71]     0.0    0.00    0.00       5         add_bouncing_func [71]
+                0.00    0.00       5/31          create_feature [45]
+-----------------------------------------------
+                0.00    0.00       2/5           init_start_and_quit_button [121]
+                0.00    0.00       3/5           menu [132]
+[72]     0.0    0.00    0.00       5         factory_bouncing [72]
+                0.00    0.00       5/50          new_factory [43]
+-----------------------------------------------
+                0.00    0.00       1/5           maps [131]
+                0.00    0.00       1/5           editmap [103]
+                0.00    0.00       1/5           add_map_selector [90]
+                0.00    0.00       1/5           create_player_entity [100]
+                0.00    0.00       1/5           create_minimap [97]
+[73]     0.0    0.00    0.00       5         factory_map [73]
+-----------------------------------------------
+                0.00    0.00       5/5           entity_factory [48]
+[74]     0.0    0.00    0.00       5         map_factory_func [74]
+                0.00    0.00       5/7           map_entity [69]
+-----------------------------------------------
+                0.00    0.00       4/4           main [2]
+[75]     0.0    0.00    0.00       4         add_scene [75]
+                0.00    0.00       4/4           create_scene [77]
+                0.00    0.00       1/1           maps [131]
+                0.00    0.00       1/1           menu [132]
+                0.00    0.00       1/1           editmap [103]
+                0.00    0.00       1/1           game [117]
+-----------------------------------------------
+                0.00    0.00       4/4           create_scene [77]
+[76]     0.0    0.00    0.00       4         create_pool_event [76]
+-----------------------------------------------
+                0.00    0.00       4/4           add_scene [75]
+[77]     0.0    0.00    0.00       4         create_scene [77]
+                0.00    0.00       4/4           create_pool_event [76]
+-----------------------------------------------
+                0.00    0.00       4/4           clear_intermediary [175]
+[78]     0.0    0.00    0.00       4         free_scene [78]
+                0.00    0.00      26/26          free_entity [47]
+-----------------------------------------------
+                0.00    0.00       4/4           check_key_pressed [19]
+[79]     0.0    0.00    0.00       4         toggle_flash_light [79]
+                0.00    0.00       4/6564        get_mapped_entity [17]
+-----------------------------------------------
+                0.00    0.00       1/3           add_map_xy_entity [91]
+                0.00    0.00       2/3           list_maps [129]
+[80]     0.0    0.00    0.00       3         read_map [80]
+-----------------------------------------------
+                0.00    0.00       1/2           player_life_entity [134]
+                0.00    0.00       1/2           create_player_ammo_entity [99]
+[81]     0.0    0.00    0.00       2         factory_scale [81]
+                0.00    0.00       2/50          new_factory [43]
+-----------------------------------------------
+                0.00    0.00       2/2           clear_intermediary [175]
+[82]     0.0    0.00    0.00       2         free_entry [82]
+-----------------------------------------------
+                0.00    0.00       2/2           create_player_entity [100]
+[83]     0.0    0.00    0.00       2         get_player_objs [83]
+-----------------------------------------------
+                0.00    0.00       2/2           insert_asset [128]
+[84]     0.0    0.00    0.00       2         push_asset [84]
+-----------------------------------------------
+                0.00    0.00       2/2           entity_factory [48]
+[85]     0.0    0.00    0.00       2         scale_factory_func [85]
+                0.00    0.00       2/2           set_scale [86]
+-----------------------------------------------
+                0.00    0.00       2/2           scale_factory_func [85]
+[86]     0.0    0.00    0.00       2         set_scale [86]
+-----------------------------------------------
+                0.00    0.00       2/2           insert_asset [128]
+[87]     0.0    0.00    0.00       2         sprite_from_texture [87]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[88]     0.0    0.00    0.00       1         add_event_handler [88]
+-----------------------------------------------
+                0.00    0.00       1/1           entity_factory [48]
+[89]     0.0    0.00    0.00       1         add_hover_func_data [89]
+                0.00    0.00       1/14          add_hovered_func [56]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[90]     0.0    0.00    0.00       1         add_map_selector [90]
+                0.00    0.00       1/5           factory_map [73]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/23          entity_factory [48]
+                0.00    0.00       1/12          add_event [62]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[91]     0.0    0.00    0.00       1         add_map_xy_entity [91]
+                0.00    0.00       1/26          create_entity [46]
+                0.00    0.00       1/3           read_map [80]
+                0.00    0.00       1/7           map_entity [69]
+-----------------------------------------------
+                0.00    0.00       1/1           func_factory_tiles_animation [116]
+[92]     0.0    0.00    0.00       1         add_tiled_animation_feature [92]
+                0.00    0.00       1/1           map_feature [130]
+                0.00    0.00       1/1           set_sprite_layout [137]
+-----------------------------------------------
+                0.00    0.00       1/1           on_clickable_update [21]
+[93]     0.0    0.00    0.00       1         change_scene_on_click [93]
+-----------------------------------------------
+                0.00    0.00       1/1           entity_prefab_func [54]
+[94]     0.0    0.00    0.00       1         circle_shape_factory_func [94]
+-----------------------------------------------
+                0.00    0.00       1/1           create_engine [96]
+[95]     0.0    0.00    0.00       1         create_asset_server [95]
+-----------------------------------------------
+                0.00    0.00       1/1           main [2]
+[96]     0.0    0.00    0.00       1         create_engine [96]
+                0.00    0.00       1/1           create_asset_server [95]
+                0.00    0.00       1/1           create_textures [102]
+                0.00    0.00       1/1           set_icon [136]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[97]     0.0    0.00    0.00       1         create_minimap [97]
+                0.00    0.00       2/12          add_event [62]
+                0.00    0.00       1/5           factory_map [73]
+                0.00    0.00       1/7           factory_entity_data [68]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/23          entity_factory [48]
+-----------------------------------------------
+                0.00    0.00       1/1           create_player_entity [100]
+[98]     0.0    0.00    0.00       1         create_obj [98]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[99]     0.0    0.00    0.00       1         create_player_ammo_entity [99]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/2           factory_scale [81]
+                0.00    0.00       1/17          factory_position [49]
+                0.00    0.00       1/17          factory_sprite [50]
+                0.00    0.00       1/23          entity_factory [48]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[100]    0.0    0.00    0.00       1         create_player_entity [100]
+                0.00    0.00       2/7           factory_entity_data [68]
+                0.00    0.00       2/23          entity_factory [48]
+                0.00    0.00       2/2           get_player_objs [83]
+                0.00    0.00       1/5           factory_map [73]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/1           init_player [120]
+                0.00    0.00       1/12          add_event [62]
+                0.00    0.00       1/1           create_obj [98]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[101]    0.0    0.00    0.00       1         create_player_view_entity [101]
+                0.00    0.00       1/1           factory_tiles_animation [108]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/17          factory_position [49]
+                0.00    0.00       1/17          factory_sprite [50]
+                0.00    0.00       1/23          entity_factory [48]
+-----------------------------------------------
+                0.00    0.00       1/1           create_engine [96]
+[102]    0.0    0.00    0.00       1         create_textures [102]
+-----------------------------------------------
+                0.00    0.00       1/1           add_scene [75]
+[103]    0.0    0.00    0.00       1         editmap [103]
+                0.00    0.00       1/1           factory_entity_free [106]
+                0.00    0.00       1/5           factory_map [73]
+                0.00    0.00       1/7           factory_entity_data [68]
+                0.00    0.00       1/1           init_map_state [119]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/23          entity_factory [48]
+                0.00    0.00       1/1           inser_scene_event [127]
+                0.00    0.00       1/1           add_event_handler [88]
+                0.00    0.00       1/1           spawn_first_button [138]
+                0.00    0.00       1/1           spawn_ui [139]
+                0.00    0.00       1/1           textbox_entity [144]
+                0.00    0.00       1/7           map_entity [69]
+                0.00    0.00       1/1           add_map_selector [90]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[104]    0.0    0.00    0.00       1         factorizz [104]
+                0.00    0.00       2/26          create_entity [46]
+                0.00    0.00       2/15          entity_prefab_func [54]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[105]    0.0    0.00    0.00       1         factory_circle_shape [105]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[106]    0.0    0.00    0.00       1         factory_entity_free [106]
+-----------------------------------------------
+                0.00    0.00       1/1           textbox_entity [144]
+[107]    0.0    0.00    0.00       1         factory_hover_func [107]
+                0.00    0.00       1/50          new_factory [43]
+-----------------------------------------------
+                0.00    0.00       1/1           create_player_view_entity [101]
+[108]    0.0    0.00    0.00       1         factory_tiles_animation [108]
+-----------------------------------------------
+                0.00    0.00       1/1           free_engine [112]
+[109]    0.0    0.00    0.00       1         free_asset_server [109]
+-----------------------------------------------
+                0.00    0.00       1/1           entity_factory [48]
+[110]    0.0    0.00    0.00       1         free_data_factory_func [110]
+-----------------------------------------------
+                0.00    0.00       1/1           free_entity [47]
+[111]    0.0    0.00    0.00       1         free_editmap [111]
+-----------------------------------------------
+                0.00    0.00       1/1           run_engine [1]
+[112]    0.0    0.00    0.00       1         free_engine [112]
+                0.00    0.00       1/1           free_asset_server [109]
+-----------------------------------------------
+                0.00    0.00       1/1           free_entity [47]
+[113]    0.0    0.00    0.00       1         free_minimap [113]
+-----------------------------------------------
+                0.00    0.00       1/1           free_entity [47]
+[114]    0.0    0.00    0.00       1         free_player [114]
+-----------------------------------------------
+                0.00    0.00       1/1           free_entity [47]
+[115]    0.0    0.00    0.00       1         free_wolf_map [115]
+-----------------------------------------------
+                0.00    0.00       1/1           entity_factory [48]
+[116]    0.0    0.00    0.00       1         func_factory_tiles_animation [116]
+                0.00    0.00       1/1           add_tiled_animation_feature [92]
+-----------------------------------------------
+                0.00    0.00       1/1           add_scene [75]
+[117]    0.0    0.00    0.00       1         game [117]
+                0.00    0.00       2/17          factory_position [49]
+                0.00    0.00       2/15          factory_prefab [55]
+                0.00    0.00       1/1           create_player_entity [100]
+                0.00    0.00       1/1           create_player_view_entity [101]
+                0.00    0.00       1/1           create_minimap [97]
+                0.00    0.00       1/1           create_player_ammo_entity [99]
+                0.00    0.00       1/1           player_life_entity [134]
+                0.00    0.00       1/12          add_event [62]
+                0.00    0.00       1/1           factory_circle_shape [105]
+                0.00    0.00       1/12          factory_click [64]
+                0.00    0.00       1/13          factory_hover [59]
+                0.00    0.00       1/17          factory_sprite [50]
+                0.00    0.00       1/1           factorizz [104]
+                0.00    0.00       1/1           add_map_xy_entity [91]
+-----------------------------------------------
+                0.00    0.00       1/1           init_wall_renderer [125]
+[118]    0.0    0.00    0.00       1         get_asset [118]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[119]    0.0    0.00    0.00       1         init_map_state [119]
+                0.00    0.00       1/1           reset_tile_rect_shape [135]
+-----------------------------------------------
+                0.00    0.00       1/1           create_player_entity [100]
+[120]    0.0    0.00    0.00       1         init_player [120]
+                0.00    0.00       1/1           init_world_renderer [126]
+-----------------------------------------------
+                0.00    0.00       1/1           menu [132]
+[121]    0.0    0.00    0.00       1         init_start_and_quit_button [121]
+                0.00    0.00       2/5           factory_bouncing [72]
+                0.00    0.00       2/12          factory_click [64]
+                0.00    0.00       2/12          button_prefab [63]
+                0.00    0.00       2/23          entity_factory [48]
+-----------------------------------------------
+                0.00    0.00       1/1           textbox_entity [144]
+[122]    0.0    0.00    0.00       1         init_textbox_data [122]
+                0.00    0.00       1/1           init_textbox_shape [123]
+                0.00    0.00       1/1           init_textbox_text [124]
+-----------------------------------------------
+                0.00    0.00       1/1           init_textbox_data [122]
+[123]    0.0    0.00    0.00       1         init_textbox_shape [123]
+-----------------------------------------------
+                0.00    0.00       1/1           init_textbox_data [122]
+[124]    0.0    0.00    0.00       1         init_textbox_text [124]
+-----------------------------------------------
+                0.00    0.00       1/1           init_world_renderer [126]
+[125]    0.0    0.00    0.00       1         init_wall_renderer [125]
+                0.00    0.00       1/1           get_asset [118]
+-----------------------------------------------
+                0.00    0.00       1/1           init_player [120]
+[126]    0.0    0.00    0.00       1         init_world_renderer [126]
+                0.00    0.00       1/1           init_wall_renderer [125]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[127]    0.0    0.00    0.00       1         inser_scene_event [127]
+                0.00    0.00       6/12          add_event [62]
+-----------------------------------------------
+                0.00    0.00       1/1           main [2]
+[128]    0.0    0.00    0.00       1         insert_asset [128]
+                0.00    0.00       2/2           sprite_from_texture [87]
+                0.00    0.00       2/2           push_asset [84]
+-----------------------------------------------
+                0.00    0.00       1/1           maps [131]
+[129]    0.0    0.00    0.00       1         list_maps [129]
+                0.00    0.00       2/3           read_map [80]
+-----------------------------------------------
+                0.00    0.00       1/1           add_tiled_animation_feature [92]
+[130]    0.0    0.00    0.00       1         map_feature [130]
+-----------------------------------------------
+                0.00    0.00       1/1           add_scene [75]
+[131]    0.0    0.00    0.00       1         maps [131]
+                0.00    0.00       1/5           factory_map [73]
+                0.00    0.00       1/7           factory_entity_data [68]
+                0.00    0.00       1/23          entity_factory [48]
+                0.00    0.00       1/1           list_maps [129]
+                0.00    0.00       1/12          add_event [62]
+-----------------------------------------------
+                0.00    0.00       1/1           add_scene [75]
+[132]    0.0    0.00    0.00       1         menu [132]
+                0.00    0.00       4/23          entity_factory [48]
+                0.00    0.00       3/5           factory_bouncing [72]
+                0.00    0.00       3/12          button_prefab [63]
+                0.00    0.00       2/12          factory_click [64]
+                0.00    0.00       1/1           sprite_prefab [141]
+                0.00    0.00       1/1           init_start_and_quit_button [121]
+-----------------------------------------------
+                0.00    0.00       1/1           on_hover_entity [20]
+[133]    0.0    0.00    0.00       1         on_hover_end [133]
+-----------------------------------------------
+                0.00    0.00       1/1           game [117]
+[134]    0.0    0.00    0.00       1         player_life_entity [134]
+                0.00    0.00       1/7           factory_entity_data [68]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/2           factory_scale [81]
+                0.00    0.00       1/17          factory_sprite [50]
+                0.00    0.00       1/23          entity_factory [48]
+-----------------------------------------------
+                0.00    0.00       1/1           init_map_state [119]
+[135]    0.0    0.00    0.00       1         reset_tile_rect_shape [135]
+-----------------------------------------------
+                0.00    0.00       1/1           create_engine [96]
+[136]    0.0    0.00    0.00       1         set_icon [136]
+-----------------------------------------------
+                0.00    0.00       1/1           add_tiled_animation_feature [92]
+[137]    0.0    0.00    0.00       1         set_sprite_layout [137]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[138]    0.0    0.00    0.00       1         spawn_first_button [138]
+                0.00    0.00       2/12          factory_click [64]
+                0.00    0.00       2/12          button_prefab [63]
+                0.00    0.00       2/23          entity_factory [48]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[139]    0.0    0.00    0.00       1         spawn_ui [139]
+                0.00    0.00       3/12          factory_click [64]
+                0.00    0.00       3/12          button_prefab [63]
+                0.00    0.00       3/23          entity_factory [48]
+                0.00    0.00       1/1           spawn_zoom_ui [140]
+-----------------------------------------------
+                0.00    0.00       1/1           spawn_ui [139]
+[140]    0.0    0.00    0.00       1         spawn_zoom_ui [140]
+                0.00    0.00       2/12          factory_click [64]
+                0.00    0.00       2/12          button_prefab [63]
+                0.00    0.00       2/23          entity_factory [48]
+-----------------------------------------------
+                0.00    0.00       1/1           menu [132]
+[141]    0.0    0.00    0.00       1         sprite_prefab [141]
+                0.00    0.00       1/17          factory_position [49]
+                0.00    0.00       1/17          factory_sprite [50]
+                0.00    0.00       1/15          factory_prefab [55]
+-----------------------------------------------
+                0.00    0.00       1/1           textbox_entity [144]
+[142]    0.0    0.00    0.00       1         sprite_sized_by_rect [142]
+-----------------------------------------------
+                0.00    0.00       1/1           free_entity [47]
+[143]    0.0    0.00    0.00       1         textbox_destroy [143]
+-----------------------------------------------
+                0.00    0.00       1/1           editmap [103]
+[144]    0.0    0.00    0.00       1         textbox_entity [144]
+                0.00    0.00       1/1           init_textbox_data [122]
+                0.00    0.00       1/7           factory_entity_data [68]
+                0.00    0.00       1/1           factory_hover_func [107]
+                0.00    0.00       1/8           factory_update [65]
+                0.00    0.00       1/23          entity_factory [48]
+                0.00    0.00       1/1           sprite_sized_by_rect [142]
+-----------------------------------------------
+
+ This table describes the call tree of the program, and was sorted by
+ the total amount of time spent in each function and its children.
+
+ Each entry in this table consists of several lines.  The line with the
+ index number at the left hand margin lists the current function.
+ The lines above it list the functions that called this function,
+ and the lines below it list the functions this one called.
+ This line lists:
+     index	A unique number given to each element of the table.
+		Index numbers are sorted numerically.
+		The index number is printed next to every function name so
+		it is easier to look up where the function is in the table.
+
+     % time	This is the percentage of the `total' time that was spent
+		in this function and its children.  Note that due to
+		different viewpoints, functions excluded by options, etc,
+		these numbers will NOT add up to 100%.
+
+     self	This is the total amount of time spent in this function.
+
+     children	This is the total amount of time propagated into this
+		function by its children.
+
+     called	This is the number of times the function was called.
+		If the function called itself recursively, the number
+		only includes non-recursive calls, and is followed by
+		a `+' and the number of recursive calls.
+
+     name	The name of the current function.  The index number is
+		printed after it.  If the function is a member of a
+		cycle, the cycle number is printed between the
+		function's name and the index number.
+
+
+ For the function's parents, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the function into this parent.
+
+     children	This is the amount of time that was propagated from
+		the function's children into this parent.
+
+     called	This is the number of times this parent called the
+		function `/' the total number of times the function
+		was called.  Recursive calls to the function are not
+		included in the number after the `/'.
+
+     name	This is the name of the parent.  The parent's index
+		number is printed after it.  If the parent is a
+		member of a cycle, the cycle number is printed between
+		the name and the index number.
+
+ If the parents of the function cannot be determined, the word
+ `<spontaneous>' is printed in the `name' field, and all the other
+ fields are blank.
+
+ For the function's children, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the child into the function.
+
+     children	This is the amount of time that was propagated from the
+		child's children to the function.
+
+     called	This is the number of times the function called
+		this child `/' the total number of times the child
+		was called.  Recursive calls by the child are not
+		listed in the number after the `/'.
+
+     name	This is the name of the child.  The child's index
+		number is printed after it.  If the child is a
+		member of a cycle, the cycle number is printed
+		between the name and the index number.
+
+ If there are any cycles (circles) in the call graph, there is an
+ entry for the cycle-as-a-whole.  This entry shows who called the
+ cycle (as parents) and the members of the cycle (as children.)
+ The `+' recursive calls entry shows the number of function calls that
+ were internal to the cycle, and the calls entry for each member shows,
+ for that member, how many times it was called from other members of
+ the cycle.
+
+Copyright (C) 2012-2025 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+Index by function name
+
+  [70] add_bouncing_data (factory_bouncing.c) [48] entity_factory [69] map_entity
+  [71] add_bouncing_func      [54] entity_prefab_func (factory_prefab.c) [74] map_factory_func (factory_map.c)
+  [60] add_click_data (factory_click.c) [104] factorizz  [130] map_feature
+  [61] add_clickable          [72] factory_bouncing      [131] maps
+  [62] add_event             [105] factory_circle_shape  [132] menu
+  [88] add_event_handler      [64] factory_click          [13] minimap_update (minimap.c)
+  [58] add_hover_data (factory_hover.c) [42] factory_data [43] new_factory
+  [89] add_hover_func_data (factory_hover_func.c) [68] factory_entity_data [41] on_bouncing_entity (bouncing.c)
+  [56] add_hovered_func      [106] factory_entity_free    [21] on_clickable_update (clickable.c)
+  [90] add_map_selector       [59] factory_hover         [133] on_hover_end
+  [91] add_map_xy_entity (game.c) [107] factory_hover_func [20] on_hover_entity (hovered.c)
+  [75] add_scene              [73] factory_map            [44] on_hover_start
+  [92] add_tiled_animation_feature [49] factory_position [134] player_life_entity
+  [27] ammo_update (player_ammo.c) [55] factory_prefab    [35] player_view_update (player_view.c)
+  [22] analyze_event          [81] factory_scale          [51] position_factory_func (factory_position.c)
+  [63] button_prefab          [50] factory_sprite         [23] process_commands
+  [28] calculate_dimensions (draw_minimap.c) [108] factory_tiles_animation [3] process_entity
+  [29] calculate_player_pos (draw_minimap.c) [65] factory_update [4] process_scene
+   [5] cast_player_rays       [57] free_action (hovered.c) [84] push_asset
+   [7] cast_ray              [109] free_asset_server      [80] read_map
+  [93] change_scene_on_click [110] free_data_factory_func (factory_entity_data.c) [9] render_wall_column
+  [18] check_key_evt (event.c) [111] free_editmap (editmap.c) [135] reset_tile_rect_shape
+  [19] check_key_pressed (event.c) [112] free_engine       [1] run_engine
+  [94] circle_shape_factory_func (factory_shape.c) [47] free_entity [85] scale_factory_func (factory_scale.c)
+  [30] compute_pos (player_movement.c) [82] free_entry (assets.c) [136] set_icon
+  [95] create_asset_server   [113] free_minimap (minimap.c) [53] set_origin
+  [96] create_engine         [114] free_player (player.c) [26] set_position
+  [46] create_entity          [78] free_scene             [86] set_scale
+  [45] create_feature        [115] free_wolf_map         [137] set_sprite_layout
+  [97] create_minimap        [116] func_factory_tiles_animation (factory_tiles.c) [138] spawn_first_button (editmap.c)
+  [98] create_obj            [117] game                  [139] spawn_ui
+  [99] create_player_ammo_entity [118] get_asset         [140] spawn_zoom_ui (editmap_ui.c)
+ [100] create_player_entity   [17] get_mapped_entity      [52] sprite_factory_func (factory_sprite.c)
+ [101] create_player_view_entity [83] get_player_objs     [87] sprite_from_texture (main.c)
+  [76] create_pool_event (scene.c) [40] increase_decrease_scale [141] sprite_prefab
+  [77] create_scene          [119] init_map_state (editmap.c) [142] sprite_sized_by_rect
+ [102] create_textures       [120] init_player (player.c) [143] textbox_destroy (textbox.c)
+  [67] data_factory_func (factory_entity_data.c) [121] init_start_and_quit_button [144] textbox_entity
+  [14] dda_distance (raycast.c) [122] init_textbox_data   [79] toggle_flash_light (player.c)
+  [10] dda_init (raycast.c)  [123] init_textbox_shape (textbox.c) [36] update_animation (animated_sprite.c)
+   [8] dda_traverse (raycast.c) [124] init_textbox_text (textbox.c) [66] update_factory_func (factory_update.c)
+  [16] draw_entity (entity.c) [125] init_wall_renderer    [37] update_gun_pos (player_view.c)
+  [31] draw_floor_and_ceiling [126] init_world_renderer   [24] update_mouse_pos (root.c)
+  [11] draw_map              [127] inser_scene_event (editmap.c) [6] update_player (player.c)
+  [32] draw_minimap_background (draw_minimap.c) [128] insert_asset (main.c) [38] update_player_angle
+  [12] draw_minimap_tiles (draw_minimap.c) [33] is_wall   [39] update_player_position
+  [15] draw_rect (draw_minimap.c) [34] life_update (player_life.c) [25] update_prev_scene (scene.c)
+ [103] editmap               [129] list_maps

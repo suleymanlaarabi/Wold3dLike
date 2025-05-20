@@ -29,12 +29,12 @@ typedef struct {
 
 typedef struct {
     bool is_side_left;
-    float distance;
+    float dist;
     int wallx;
     map_el_t map_value;
 } raycast_result_t;
 
 float cast_single_ray(wolf_map_t *map, raycast_t ray);
-raycast_result_t cast_ray(wolf_map_t *map, raycast_t ray);
+void cast_ray(wolf_map_t *map, raycast_t ray, raycast_result_t *res);
 
 #endif

@@ -7,6 +7,7 @@
 
 #ifndef __GAME_MAP_H_
     #define __GAME_MAP_H_
+    #include "engine.h"
     #include <sys/types.h>
     #include <stdbool.h>
     #define TILE_SIZE 64
@@ -17,17 +18,19 @@
 
 typedef enum {
     NONE,
-    WHITE,
     BRICK_WALL,
     DOOR,
     MAP_EL_LEN
 } map_el_type_t;
+
+typedef void (*interaction_func_t)(engine_t *);
 
 typedef struct {
     map_el_type_t type;
 } map_el_t;
 
 typedef struct {
+    char *name;
     int len_x;
     int len_y;
     map_el_t **map;
@@ -37,7 +40,8 @@ wolf_map_t *read_map(const char *filename);
 bool save_map(const char *path, wolf_map_t *map);
 void free_wolf_map(wolf_map_t *map);
 void fill_map_border(wolf_map_t *map);
-
+wolf_map_t *default_map(void);
 bool is_wall(wolf_map_t *map, int x, int y);
+void clear_wolf_map(wolf_map_t *map);
 
 #endif

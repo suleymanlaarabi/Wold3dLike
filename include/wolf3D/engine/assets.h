@@ -52,7 +52,7 @@ static const resource_entry_t assets_table[] = {
     {"FullHdButton", "./assets/ui/settings/button_1920.png"},
     {"FullHdButtonHover", "./assets/ui/settings/hover/button_1920_hover.png"},
     {"ChangeScreen", "./assets/ui/settings/change_window.png"},
-    {"ChangeScreenHover", "./assets/ui/settings/hover/change_window_hover.png"},
+    {"ChangeScreenHover", "./assets/ui/settings/hover/change_windowhover.png"},
     {NULL, NULL}
 };
 

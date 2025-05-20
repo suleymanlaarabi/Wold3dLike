@@ -12,8 +12,12 @@
 #include "engine.h"
 #include "vec.h"
 
-void increase_decrease_scale(sfVector2f scale,
-    sfVector2f origin_scale, int *scale_direction, float scale_factor)
+void increase_decrease_scale(
+    sfVector2f scale,
+    sfVector2f origin_scale,
+    int *scale_direction,
+    float scale_factor
+)
 {
     if (scale.x > (origin_scale.x * scale_factor) ||
         scale.y > (origin_scale.y * scale_factor))

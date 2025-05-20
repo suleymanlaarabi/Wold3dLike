@@ -8,7 +8,6 @@
 #include "engine.h"
 #include "entity_kit.h"
 #include "factory.h"
-#include "factory_bouncing.h"
 #include "factory_position.h"
 #include "factory_scale.h"
 #include "factory_sprite.h"

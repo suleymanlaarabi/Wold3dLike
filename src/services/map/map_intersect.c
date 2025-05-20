@@ -10,5 +10,5 @@
 
 bool is_wall(wolf_map_t *map, int x, int y)
 {
-    return map->map[y][x].type == BRICK_WALL;
+    return map->map[y][x].type != NONE;
 }

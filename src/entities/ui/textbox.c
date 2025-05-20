@@ -17,6 +17,7 @@
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/Sprite.h>
 #include <SFML/Window/Mouse.h>
+#include <stdbool.h>
 #include <stdio.h>
 
 static void init_textbox_shape(
@@ -55,7 +56,7 @@ textbox_t *init_textbox_data(
 {
     textbox_t *tb = malloc(sizeof(textbox_t));
 
-    tb->enable = true;
+    tb->enable = false;
     tb->cursor = sfRectangleShape_create();
     tb->box = sfRectangleShape_create();
     init_textbox_shape(tb->cursor, tb->box, position, size);

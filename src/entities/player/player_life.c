@@ -48,6 +48,5 @@ entity_t *player_life_entity(
         factory_entity_data(inventory)
     );
 
-    entity->type = ENTITY_NONE;
     return entity;
 }
