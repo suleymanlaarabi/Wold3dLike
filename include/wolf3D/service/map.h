@@ -40,7 +40,8 @@ wolf_map_t *read_map(const char *filename);
 bool save_map(const char *path, wolf_map_t *map);
 void free_wolf_map(wolf_map_t *map);
 void fill_map_border(wolf_map_t *map);
-
+wolf_map_t *default_map(void);
 bool is_wall(wolf_map_t *map, int x, int y);
+void clear_wolf_map(wolf_map_t *map);
 
 #endif

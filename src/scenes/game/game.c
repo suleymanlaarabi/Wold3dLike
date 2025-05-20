@@ -17,6 +17,7 @@
 #include "factory_hover.h"
 #include "factory_click.h"
 #include "vec.h"
+#include <stdio.h>
 #include <string.h>
 
 static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)

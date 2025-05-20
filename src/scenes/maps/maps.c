@@ -19,6 +19,7 @@
 #include <SFML/Graphics/Text.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
+#include <stdlib.h>
 
 void draw_maps(engine_t *engine)
 {
@@ -44,14 +45,30 @@ void draw_maps(engine_t *engine)
     sfText_destroy(txt);
 }
 
+static void free_list_maps(my_vec_t *maps)
+{
+    map_file_t *array = maps->data;
+
+    for (uint i = 0; i < maps->length; i++) {
+        if (array[i].map->name)
+            free(array[i].map->name);
+        if (array[i].name)
+            free(array[i].name);
+        free_wolf_map(array[i].map);
+    }
+    my_vec_free_allocated(maps);
+}
+
 void maps(engine_t *engine, scene_t *new)
 {
-    my_vec_t *maps = FACTORY(engine, new,
-        factory_entity_data(new_vec(sizeof(wolf_map_t), 10)),
+    entity_t *entity = FACTORY(engine, new,
+        factory_entity_data(new_vec(sizeof(map_file_t), 20)),
         factory_map("list_maps")
-    )->data;
+    );
+    my_vec_t *maps = entity->data;
 
     list_maps(maps, "./assets/maps");
     add_event(new, sfKeyEscape, change_scene_event, "menu");
     new->update = (void *) draw_maps;
+    entity->free_func = (void *) free_list_maps;
 }

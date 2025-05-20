@@ -30,6 +30,7 @@ typedef struct {
 void my_vec_init(my_vec_t *vec, size_t elem_size, size_t capacity);
 void my_vec_free(my_vec_t *vec);
 void my_vec_free_allocated(my_vec_t *vec);
+void my_vec_free_allocated_in(my_vec_t *vec);
 bool my_vec_push(my_vec_t *vec, const void *element);
 bool my_vec_pop(my_vec_t *vec, void *out_element);
 const void *my_vec_get(const my_vec_t *vec, size_t i);

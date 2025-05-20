@@ -15,6 +15,17 @@ void my_vec_free_allocated(my_vec_t *vec)
     free(vec);
 }
 
+void my_vec_free_allocated_in(my_vec_t *vec)
+{
+    void **array = vec->data;
+
+    for (uint i = 0; i < vec->length; i++) {
+        free(array[i]);
+    }
+    my_vec_free(vec);
+    free(vec);
+}
+
 void my_vec_remove(my_vec_t *vec, size_t index)
 {
     char *data = vec->data;

@@ -15,7 +15,7 @@ void fill_map_border(wolf_map_t *map)
     for (uint x = 0; x < len_x; x++) {
         if (map->map[x][0].type == NONE)
             map->map[x][0].type = BRICK_WALL;
-        if (map->map[x][0].type == NONE)
+        if (map->map[x][len_y - 1].type == NONE)
             map->map[x][len_y - 1].type = BRICK_WALL;
     }
     for (uint y = 0; y < len_y; y++) {

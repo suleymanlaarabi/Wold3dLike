@@ -68,6 +68,7 @@ static player_t *init_player(engine_t *engine)
 
 static void free_player(player_t *player)
 {
+    my_vec_free(&player->objs);
     sfSprite_destroy(player->renderer.wall_renderer.spr);
     sfRectangleShape_destroy(player->renderer.wall_renderer.wall);
     free(player);
@@ -95,24 +96,14 @@ entity_t *create_player_entity(
     scene_t *scene
 )
 {
-    sfTexture *texture = GET_TEXTURE(engine, heart);
     entity_t *entity = FACTORY(engine, scene,
         factory_entity_data(init_player(engine)),
         factory_update(update_player),
         factory_map("player")
     );
-    sfSprite *sprite = sfSprite_create();
-    wolf_obj_t *obj = my_vec_emplace(get_player_objs(entity->data));
 
-    create_obj(engine, obj, "heart");
-    obj->pos = VECF(300, 150);
-    obj->entity = FACTORY(engine, scene, factory_entity_data(obj));
-    sfSprite_setTexture(sprite, texture, sfTrue);
-    sfSprite_setScale(sprite, VECF_SPLAT(7));
     add_event(scene, sfKeyF, toggle_flash_light, NULL);
     add_event(scene, sfKeyH, increase_flash_light, NULL);
-    PUSH_OBJS(entity->data,
-        OBJR(VECF(300, 150), sprite), OBJR(VECF(500, 300), sprite));
     entity->free_func = (void *) free_player;
     return entity;
 }
