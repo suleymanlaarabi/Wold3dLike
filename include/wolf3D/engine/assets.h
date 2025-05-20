@@ -53,6 +53,13 @@ static const resource_entry_t assets_table[] = {
     {"FullHdButtonHover", "./assets/ui/settings/hover/button_1920_hover.png"},
     {"ChangeScreen", "./assets/ui/settings/change_window.png"},
     {"ChangeScreenHover", "./assets/ui/settings/hover/change_windowhover.png"},
+    {"Host", "./assets/ui/host.png"},
+    {"HostHover", "./assets/ui/hover/host_hover.png"},
+    {"MapSelector", "./assets/ui/map_selector.png"},
+    {"MapSelectorHover", "./assets/ui/hover/mapselector_hover.png"},
+    {"Online", "./assets/ui/online.png"},
+    {"OnlineHover", "./assets/ui/hover/online_hover.png"},
+    {"ZombieSprite", "./assets/zombie_sprite.png"},
     {NULL, NULL}
 };
 

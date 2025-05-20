@@ -52,7 +52,7 @@ void init_start_and_quit_button(engine_t *engine, scene_t *new)
         factory_bouncing(1.04)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(1250, 875), "StartButton", "StartButtonHover"),
+        button_prefab(VECF(1175, 875), "Online", "OnlineHover"),
         factory_click(change_scene_on_click, "game"),
         factory_bouncing(100.0)
     );
@@ -67,7 +67,7 @@ static void setting_and_map_buton(engine_t *engine, scene_t *new)
         factory_bouncing(1.04)
     );
     FACTORY(engine, new,
-        button_prefab(VECF(970, 875), "MapButton", "MapButtonHover"),
+        button_prefab(VECF(970, 875), "MapSelector", "MapSelectorHover"),
         factory_click(change_scene_on_click, "maps"),
         factory_bouncing(100.0)
     );
