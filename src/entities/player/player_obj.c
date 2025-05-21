@@ -94,11 +94,11 @@ void draw_objs(
     raycast_result_t *rays
 )
 {
-    wolf_obj_t *objs = player->objs.data;
-    uint len = player->objs.length;
+    wolf_obj_t *objs = player->players.data;
+    uint len = player->players.length;
     int xi;
 
-    compute_and_sort(player, &player->objs);
+    compute_and_sort(player, &player->players);
     for (uint i = 0; i < len; i++) {
         if (objs[i].ts.y <= 0)
             continue;

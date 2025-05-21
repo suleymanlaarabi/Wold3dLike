@@ -103,6 +103,7 @@ entity_t *create_player_entity(
         factory_map("player")
     );
 
+    puts("mapped");
     add_event(scene, sfKeyF, toggle_flash_light, NULL);
     add_event(scene, sfKeyH, increase_flash_light, NULL);
     entity->free_func = (void *) free_player;
