@@ -23,11 +23,15 @@ static void draw_map_selector(
 )
 {
     ulong id = (ulong) entity->data;
-    sfSprite **array = ((my_vec_t *) get_asset(engine, "map_textures"))->data;
-    sfSprite *spr = array[id];
+    my_vec_t *vec = get_asset(engine, "map_textures");
+    sfSprite **array = vec->data;
+    sfSprite *spr = NULL;
 
-    if (!spr)
-        return;
+    if (id >= vec->length) {
+        entity->data = 0;
+        id = 0;
+    }
+    spr = array[id];
     sfSprite_setTexture(spr, sfSprite_getTexture(spr), sfTrue);
     sfSprite_setPosition(spr, VECF(1650, 300));
     sfSprite_setScale(spr, VECF(1.5, 1.5));

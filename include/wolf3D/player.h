@@ -9,9 +9,11 @@
     #define __WOLF_PLAYER_H_
     #include "raycast.h"
     #include "renderer.h"
+    #include "sprite_features.h"
     #include "vec.h"
     #include <SFML/System.h>
     #include <SFML/Graphics.h>
+#include <SFML/System/Vector2.h>
 
     #define WINDOW_WIDTH 1920.f
     #define WINDOW_HEIGHT 1080.f
@@ -43,10 +45,21 @@
     #include <stdbool.h>
 
 typedef struct {
+    int munitions;
+    float dammmage;
+    sfVector2f scale;
+    sfVector2f pos;
+    sprite_sheet_animation_t sprite_sheet;
+    char *texture;
+} gun_t;
+
+typedef struct {
     int ammo;
     float life;
     float light;
     bool light_enabled;
+    my_vec_t guns;
+    uint current_gun;
 } player_inventory_t;
 
 typedef struct {
@@ -75,6 +88,7 @@ void render_wall_column(
 void draw_objs(
     engine_t *engine,
     player_t *player,
+    my_vec_t *vec,
     raycast_result_t *rays
 );
 
@@ -97,5 +111,10 @@ entity_t *create_player_ammo_entity(
 
 my_vec_t *get_player_objs(player_t *player);
 void online_managers(engine_t *engine, scene_t *new);
-
+void toggle_flash_light(engine_t *engine);
+void increase_flash_light(engine_t *engine);
+player_t *init_player(engine_t *engine);
+void load_guns(
+    my_vec_t *guns
+);
 #endif

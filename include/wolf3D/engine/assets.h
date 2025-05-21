@@ -44,6 +44,7 @@ static const resource_entry_t assets_table[] = {
     {"door", "./assets/door/door.png"},
     {"heart", "./assets/heart.png"},
     {"bullet", "./assets/bullet.png"},
+    {"pistole", "./assets/pistole.png"},
     {NULL, NULL}
 };
 

@@ -27,5 +27,6 @@ network_thread_t launch_network_threads(
     engine_t *engine,
     wolf_app_t app
 );
+void clear_threads(network_thread_t *threads);
 
 #endif

@@ -33,8 +33,10 @@ int main(int argc, char **argv)
     build_scenes(engine);
     threads = launch_network_threads(engine, app);
     run_engine(engine);
-    sfThread_destroy(threads.client);
-    if (app.is_server)
-        sfThread_destroy(threads.server);
+    sfThread_terminate(threads.client);
+    if (app.is_server) {
+        sfThread_terminate(threads.server);
+    }
+    clear_threads(&threads);
     return 0;
 }

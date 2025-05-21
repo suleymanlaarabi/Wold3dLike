@@ -91,11 +91,12 @@ static void compute_and_sort(
 void draw_objs(
     engine_t *engine,
     player_t *player,
+    my_vec_t *vec,
     raycast_result_t *rays
 )
 {
-    wolf_obj_t *objs = player->players.data;
-    uint len = player->players.length;
+    wolf_obj_t *objs = vec->data;
+    uint len = vec->length;
     int xi;
 
     compute_and_sort(player, &player->players);

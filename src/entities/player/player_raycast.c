@@ -34,5 +34,6 @@ void cast_player_rays(
         ray_angle += ANGLE_STEP;
         rays[i] = result;
     }
-    draw_objs(engine, player, rays);
+    draw_objs(engine, player, &player->objs, rays);
+    draw_objs(engine, player, &player->players, rays);
 }
