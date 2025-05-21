@@ -44,12 +44,15 @@ void *get_asset(
 {
     asset_entry_t *entry = ht_get(engine->asset_server.assets, id);
 
+    if (!entry)
+        return NULL;
     return entry->value;
 }
 
 static void free_entry(asset_entry_t *entry)
 {
-    entry->free_func(entry->value);
+    if (entry->free_func)
+        entry->free_func(entry->value);
     free(entry);
 }
 

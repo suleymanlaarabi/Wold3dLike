@@ -9,7 +9,7 @@
 #include "pipeline.h"
 #include <SFML/System/Thread.h>
 
-static __inline__ void update_prev_scene(
+static void update_prev_scene(
     engine_t *engine
 )
 {
@@ -27,7 +27,7 @@ static __inline__ void update_prev_scene(
     }
 }
 
-static __inline__ void process_th_update(
+static void process_th_update(
     th_process_t *data
 )
 {

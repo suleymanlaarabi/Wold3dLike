@@ -53,7 +53,7 @@ void draw_floor_and_ceiling(wall_renderer_t *renderer)
     sfRenderWindow_drawRectangleShape(renderer->window, rect, NULL);
 }
 
-static __inline__ sfColor get_base_color(
+static sfColor get_base_color(
     raycast_result_t result,
     int light_on
 )
@@ -67,7 +67,7 @@ static __inline__ sfColor get_base_color(
         : (sfColor){255, 255, 255, 255};
 }
 
-static __inline__ sfColor apply_light_attenuation(
+static sfColor apply_light_attenuation(
     sfColor color,
     int column,
     float factor

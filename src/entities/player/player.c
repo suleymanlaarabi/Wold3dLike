@@ -63,6 +63,7 @@ static player_t *init_player(engine_t *engine)
     player->renderer.camera.angle = M_PI / 2;
     player->renderer.camera.angle_y = 0;
     my_vec_init(&player->objs, sizeof(wolf_obj_t), 30);
+    my_vec_init(&player->players, sizeof(wolf_obj_t), 30);
     return player;
 }
 
@@ -105,5 +106,6 @@ entity_t *create_player_entity(
     add_event(scene, sfKeyF, toggle_flash_light, NULL);
     add_event(scene, sfKeyH, increase_flash_light, NULL);
     entity->free_func = (void *) free_player;
+    online_managers(engine, scene);
     return entity;
 }

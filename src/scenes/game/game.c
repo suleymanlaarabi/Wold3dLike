@@ -10,6 +10,7 @@
 #include "map.h"
 #include "factory_circle_shape.h"
 #include "entity_kit.h"
+#include "obj.h"
 #include "player.h"
 #include "scene_utils.h"
 #include "factory_position.h"
@@ -17,7 +18,7 @@
 #include "factory_hover.h"
 #include "factory_click.h"
 #include "vec.h"
-#include <stdio.h>
+#include <SFML/Graphics/Sprite.h>
 #include <string.h>
 
 static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
@@ -55,4 +56,5 @@ void game(engine_t *engine, scene_t *new)
         )
     );
     add_map_xy_entity(engine, new);
+    obj_from_sprite_player(engine, "heart", VECF(110, 110));
 }

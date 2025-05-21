@@ -43,5 +43,9 @@ void process_entity(
     sfRenderWindow *window,
     entity_t *entity
 );
-
+wolf_obj_t *obj_from_sprite_player(
+    engine_t *engine,
+    char *texture,
+    sfVector2f pos
+);
 #endif

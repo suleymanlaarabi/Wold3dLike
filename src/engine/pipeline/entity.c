@@ -10,7 +10,7 @@
 #include <SFML/Graphics/Types.h>
 #include <SFML/System.h>
 
-static __inline__ void draw_entity(entity_t *entity, sfRenderWindow *window)
+static void draw_entity(entity_t *entity, sfRenderWindow *window)
 {
     switch (entity->type) {
         case ENTITY_SPRITE:

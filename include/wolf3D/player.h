@@ -53,6 +53,7 @@ typedef struct {
     world_renderer_t renderer;
     player_inventory_t inventory;
     my_vec_t objs;
+    my_vec_t players;
     sfVector2f dir;
 } player_t;
 
@@ -95,5 +96,6 @@ entity_t *create_player_ammo_entity(
 );
 
 my_vec_t *get_player_objs(player_t *player);
+void online_managers(engine_t *engine, scene_t *new);
 
 #endif

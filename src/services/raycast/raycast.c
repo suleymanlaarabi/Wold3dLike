@@ -9,7 +9,7 @@
 #include "map.h"
 #include <math.h>
 
-static __inline__ dda_state_t dda_init(
+static dda_state_t dda_init(
     sfVector2f pos,
     sfVector2f dir
 )
@@ -36,7 +36,7 @@ static __inline__ dda_state_t dda_init(
     return s;
 }
 
-static __inline__ int dda_traverse(
+static int dda_traverse(
     wolf_map_t *map,
     dda_state_t *s,
     map_el_t *el
@@ -61,7 +61,7 @@ static __inline__ int dda_traverse(
     }
 }
 
-static __inline__ float dda_distance(
+static float dda_distance(
     dda_state_t *s,
     sfVector2f start,
     sfVector2f dir,

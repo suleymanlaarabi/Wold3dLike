@@ -17,7 +17,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static __inline__ void draw_obj(
+static void draw_obj(
     engine_t *engine,
     wolf_obj_t *obj,
     float scale,
@@ -31,7 +31,7 @@ static __inline__ void draw_obj(
     sfRenderWindow_drawSprite(engine->window, obj->spr, NULL);
 }
 
-static __inline__ sfVector2f cpt_trans(
+static sfVector2f cpt_trans(
     sfVector2f pos,
     float inv_det,
     sfVector2f dir,
@@ -44,7 +44,7 @@ static __inline__ sfVector2f cpt_trans(
     );
 }
 
-static __inline__ float compute_distance(
+static float compute_distance(
     sfVector2f pos,
     sfVector2f cam_pos
 )
@@ -57,7 +57,7 @@ static __inline__ float compute_distance(
     return sqrt(odir.x * odir.x + odir.y * odir.y);
 }
 
-static __inline__ int cmp_obj_dist(wolf_obj_t *a, wolf_obj_t *b)
+static int cmp_obj_dist(wolf_obj_t *a, wolf_obj_t *b)
 {
     if (a->dist < b->dist)
         return 1;
@@ -66,7 +66,7 @@ static __inline__ int cmp_obj_dist(wolf_obj_t *a, wolf_obj_t *b)
     return 0;
 }
 
-static __inline__ void compute_and_sort(
+static void compute_and_sort(
     player_t *player,
     my_vec_t *vec
 )
