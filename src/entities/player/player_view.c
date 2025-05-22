@@ -48,7 +48,8 @@ static void player_view_update(
             .loop = false,
         };
         set_entity_transition(entity, &transition);
-        sfMusic_setVolume(GET_SOUND(engine, gun_shot), set->sound_effect_volume);
+        sfMusic_setVolume(GET_SOUND(engine, gun_shot),
+        set->sound_effect_volume);
         sfMusic_stop(GET_SOUND(engine, gun_shot));
         sfMusic_play(GET_SOUND(engine, gun_shot));
     }
