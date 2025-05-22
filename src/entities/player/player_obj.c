@@ -17,7 +17,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static __inline__ void draw_obj(
+static void draw_obj(
     engine_t *engine,
     wolf_obj_t *obj,
     float scale,
@@ -26,12 +26,12 @@ static __inline__ void draw_obj(
 {
     if (scale > 3.f)
         scale = 3.f;
-    sfSprite_setScale(obj->spr, VECF_SPLAT(scale));
-    sfSprite_setPosition(obj->spr, pos);
+    sfSprite_setScale(obj->spr, VECF_SPLAT(scale * obj->scale));
+    sfSprite_setPosition(obj->spr, VECF(pos.x, pos.y + obj->y));
     sfRenderWindow_drawSprite(engine->window, obj->spr, NULL);
 }
 
-static __inline__ sfVector2f cpt_trans(
+static sfVector2f cpt_trans(
     sfVector2f pos,
     float inv_det,
     sfVector2f dir,
@@ -44,7 +44,7 @@ static __inline__ sfVector2f cpt_trans(
     );
 }
 
-static __inline__ float compute_distance(
+static float compute_distance(
     sfVector2f pos,
     sfVector2f cam_pos
 )
@@ -57,7 +57,7 @@ static __inline__ float compute_distance(
     return sqrt(odir.x * odir.x + odir.y * odir.y);
 }
 
-static __inline__ int cmp_obj_dist(wolf_obj_t *a, wolf_obj_t *b)
+static int cmp_obj_dist(wolf_obj_t *a, wolf_obj_t *b)
 {
     if (a->dist < b->dist)
         return 1;
@@ -66,7 +66,7 @@ static __inline__ int cmp_obj_dist(wolf_obj_t *a, wolf_obj_t *b)
     return 0;
 }
 
-static __inline__ void compute_and_sort(
+static void compute_and_sort(
     player_t *player,
     my_vec_t *vec
 )
@@ -74,7 +74,7 @@ static __inline__ void compute_and_sort(
     wolf_obj_t *objs = vec->data;
     uint len = vec->length;
     sfVector2f dir = player->dir;
-    sfVector2f plane = VECF(-dir.y * 0.66f, dir.x * 0.66f);
+    sfVector2f plane = VECF(-dir.y * 0.5555f, dir.x * 0.5555f);
     float inv_det = 1.0f / (plane.x * dir.y - dir.x * plane.y);
     sfVector2f cpos = player->renderer.camera.pos;
 
@@ -91,21 +91,24 @@ static __inline__ void compute_and_sort(
 void draw_objs(
     engine_t *engine,
     player_t *player,
+    my_vec_t *vec,
     raycast_result_t *rays
 )
 {
-    wolf_obj_t *objs = player->objs.data;
-    uint len = player->objs.length;
+    wolf_obj_t *objs = vec->data;
+    uint len = vec->length;
     int xi;
 
-    compute_and_sort(player, &player->objs);
+    compute_and_sort(player, vec);
     for (uint i = 0; i < len; i++) {
         if (objs[i].ts.y <= 0)
             continue;
         xi = (WINDOW_WIDTH_DIV_2 * (1 + objs[i].ts.x / objs[i].ts.y));
         if (xi < 0 || xi >= WINDOW_WIDTH || rays[xi].dist <= objs[i].dist)
             continue;
-        draw_obj(engine, &objs[i], WINDOWD2TAN / objs[i].dist / TILE_SIZE,
-            VECF((float)xi, WINDOW_HEIGHT_DIV_2));
+        draw_obj(engine, &objs[i],
+            WINDOWD2TAN / objs[i].dist / TILE_SIZE,
+            VECF((float)xi, WINDOW_HEIGHT_DIV_2)
+        );
     }
 }

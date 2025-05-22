@@ -12,7 +12,7 @@
     #include <SFML/System.h>
 
 typedef struct {
-    unsigned int id;
+    uint id;
     sfVector2f pos;
     float angle;
 } client_player_t;

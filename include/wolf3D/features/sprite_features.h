@@ -29,7 +29,7 @@ typedef struct {
 void update_sprite_sheet_animation(void);
 void add_tiled_animation_feature(
     entity_t *entity,
-    sprite_sheet_animation_t *sheet
+    const sprite_sheet_animation_t *sheet
 );
 void set_sprite_sheet_animation(
     entity_t *entity,
@@ -41,6 +41,6 @@ void set_sprite_sheet_animation_layout(
 );
 void set_entity_transition(
     entity_t *entity,
-    transition_t *transition
+    const transition_t *transition
 );
 #endif

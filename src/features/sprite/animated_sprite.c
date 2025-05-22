@@ -37,8 +37,11 @@ static void update_animation(
     sheet->transition.elapsed_time -= engine->delta_time;
     if (sheet->transition.elapsed_time < 0) {
         sheet->index += 1;
-        if (handle_end_animation(sheet))
+        if (handle_end_animation(sheet)) {
+            set_sprite_layout(
+                entity->element.sprite, &sheet->layout, sheet->index);
             return;
+        }
         set_sprite_layout(
             entity->element.sprite, &sheet->layout, sheet->index);
         sheet->transition.elapsed_time = sheet->transition.duration;
@@ -47,7 +50,7 @@ static void update_animation(
 
 void add_tiled_animation_feature(
     entity_t *entity,
-    sprite_sheet_animation_t *sheet
+    const sprite_sheet_animation_t *sheet
 )
 {
     feature_t *feature = my_vec_emplace(&entity->features);

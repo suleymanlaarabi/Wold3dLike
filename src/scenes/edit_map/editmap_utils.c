@@ -39,10 +39,14 @@ void save_editmap(
 {
     textbox_t *tb = get_mapped_entity(engine, "map_name")->data;
     wolf_map_t *cur_map = get_mapped_entity(engine, "map")->data;
+    my_vec_t *maps = get_mapped_entity(engine, "list_maps")->data;
     char path[PATH_MAX];
 
+    free_all_maps(maps->data, maps->length);
+    maps->length = 0;
     sprintf(path, "./assets/maps/%s.wtf", tb->input);
     save_map(path, cur_map);
+    list_maps(maps, "./assets/maps");
 }
 
 void toggle_erase_mode(

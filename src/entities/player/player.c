@@ -13,12 +13,8 @@
 #include "factory_map.h"
 #include "factory_entity_data.h"
 #include "map.h"
-#include "obj.h"
 #include "renderer.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/Window/Joystick.h>
 #include <math.h>
 #include "vec.h"
 #include <stdio.h>
@@ -38,57 +34,17 @@ static void update_player(
     player->dir.x = cosf(player->renderer.camera.angle);
     player->dir.y = sinf(player->renderer.camera.angle);
     player->renderer.wall_renderer.top = player->renderer.camera.angle_y + top;
-    draw_floor_and_ceiling(&player->renderer.wall_renderer);
     cast_player_rays(engine, map, player);
-}
-
-void init_world_renderer(
-    world_renderer_t *renderer,
-    engine_t *engine
-)
-{
-    init_wall_renderer(engine, &renderer->wall_renderer);
-}
-
-static player_t *init_player(engine_t *engine)
-{
-    player_t *player = malloc(sizeof(player_t));
-
-    init_world_renderer(&player->renderer, engine);
-    player->inventory = (player_inventory_t) {
-        .ammo = 0, .life = 3, .light = 13.f, .light_enabled = 0
-    };
-    player->renderer.camera.pos.x = 1.3 * TILE_SIZE;
-    player->renderer.camera.pos.y = 1.3 * TILE_SIZE;
-    player->renderer.camera.angle = M_PI / 2;
-    player->renderer.camera.angle_y = 0;
-    my_vec_init(&player->objs, sizeof(wolf_obj_t), 30);
-    return player;
 }
 
 static void free_player(player_t *player)
 {
     my_vec_free(&player->objs);
+    my_vec_free(&player->players);
+    my_vec_free(&player->inventory.guns);
     sfSprite_destroy(player->renderer.wall_renderer.spr);
     sfRectangleShape_destroy(player->renderer.wall_renderer.wall);
     free(player);
-}
-
-static void toggle_flash_light(engine_t *engine)
-{
-    player_t *player = get_mapped_entity(engine, "player")->data;
-
-    player->inventory.light_enabled = !player->inventory.light_enabled;
-}
-
-static void increase_flash_light(engine_t *engine)
-{
-    player_t *player = get_mapped_entity(engine, "player")->data;
-
-    player->inventory.light -= 1.f;
-    if (player->inventory.light <= 0.f) {
-        player->inventory.light = 13.f;
-    }
 }
 
 entity_t *create_player_entity(
@@ -105,5 +61,6 @@ entity_t *create_player_entity(
     add_event(scene, sfKeyF, toggle_flash_light, NULL);
     add_event(scene, sfKeyH, increase_flash_light, NULL);
     entity->free_func = (void *) free_player;
+    online_managers(engine, scene);
     return entity;
 }

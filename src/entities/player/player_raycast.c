@@ -6,33 +6,31 @@
 */
 
 #include <SFML/Graphics.h>
-#include <math.h>
-#include <math.h>
 #include "engine.h"
 #include "map.h"
 #include "player.h"
 #include "raycast.h"
+#include <SFML/System/Vector2.h>
+#include <math.h>
 
-void cast_player_rays(
-    engine_t *engine,
-    wolf_map_t *map,
-    player_t *player
-)
+void cast_player_rays(engine_t *engine, wolf_map_t *map, player_t *player)
 {
     static raycast_result_t rays[(uint)WINDOW_WIDTH] = {0};
+    float sa = player->dir.y;
+    float ca = player->dir.x;
     float angle = player->renderer.camera.angle;
     float ray_angle = angle - FOV_DIV_2;
-    raycast_result_t result;
-    raycast_t ray = { .start = player->renderer.camera.pos };
+    raycast_t r = { .start = player->renderer.camera.pos };
+    float correction;
 
     for (int i = 0; i < NUM_RAYS; i++) {
-        ray.direction = VECF(cosf(ray_angle), sinf(ray_angle));
-        cast_ray(map, ray, &result);
-        render_wall_column(player, result,
-            (TILE_SIZE / (result.dist * cos(ray_angle - angle)))
-            * WINDOW_WIDTH_DIV_2, i);
+        r.direction.x = cosf(ray_angle);
+        r.direction.y = sinf(ray_angle);
+        cast_ray(map, r, rays + i);
+        correction = rays[i].dist * (r.direction.x * ca + r.direction.y * sa);
+        render_wall_column(player, rays[i], TS / correction * WWD2, i);
         ray_angle += ANGLE_STEP;
-        rays[i] = result;
     }
-    draw_objs(engine, player, rays);
+    draw_objs(engine, player, &player->objs, rays);
+    draw_objs(engine, player, &player->players, rays);
 }
