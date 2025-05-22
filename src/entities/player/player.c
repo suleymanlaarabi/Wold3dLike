@@ -29,8 +29,10 @@ static void update_player(
     wolf_map_t *map = get_mapped_entity(engine, "map")->data;
     float top = sfKeyboard_isKeyPressed(sfKeyLControl) ? 100. : 0;
 
-    update_player_position(map, player, engine);
-    update_player_angle(engine, player);
+    if (player->move_enabled) {
+        update_player_position(map, player, engine);
+        update_player_angle(engine, player);
+    }
     player->dir.x = cosf(player->renderer.camera.angle);
     player->dir.y = sinf(player->renderer.camera.angle);
     player->renderer.wall_renderer.top = player->renderer.camera.angle_y + top;

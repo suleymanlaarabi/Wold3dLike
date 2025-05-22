@@ -15,7 +15,7 @@
     #define UNUSED(f) ((void) f)
     #define UNUSED2(f, f1) (((void) f), ((void) f1))
     #define UNUSED3(f, f1, f2) (((void) f), ((void) f1), ((void) f2))
-    #define SIZED_PTR(el) ((sized_ptr_t) { sizeof(el), &el })
+    #define SIZED_PTR(el) ((sized_ptr_t) { sizeof(el), (void *) &el })
 
 typedef struct {
     size_t size;
@@ -110,6 +110,6 @@ char *aloc_fill_str(uint len);
 char *my_trim_str(const char *str);
 int my_isspace(int c);
 void free_array(void **array);
-void *alloc_struct(sized_ptr_t *ptr);
+void *alloc_struct(const sized_ptr_t *ptr);
 
 #endif

@@ -42,3 +42,10 @@ void my_vec_remove(my_vec_t *vec, size_t index)
     }
     vec->length--;
 }
+
+void my_vec_remove_fastp(my_vec_t *vec, void *p)
+{
+    uint index = (p - vec->data) / vec->elem_size;
+
+    my_vec_remove_fast(vec, index);
+}

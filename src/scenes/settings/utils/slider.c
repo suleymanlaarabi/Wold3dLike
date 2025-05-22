@@ -8,21 +8,10 @@
 #include "engine.h"
 #include "factory.h"
 #include "factory_entity_data.h"
-#include "factory_position.h"
 #include "factory_update.h"
 #include "settings.h"
 #include <SFML/Config.h>
-#include <SFML/Graphics/CircleShape.h>
-#include <SFML/Graphics/Color.h>
-#include <SFML/Graphics/Rect.h>
-#include <SFML/Graphics/RectangleShape.h>
-#include <SFML/Graphics/RenderTexture.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/Event.h>
-#include <SFML/Window/Mouse.h>
-#include <math.h>
+#include <SFML/Graphics.h>
 #include <stdbool.h>
 
 static slider_t *set_slider(settings_t *set, sfVector2f *rect_size,
@@ -34,7 +23,6 @@ static slider_t *set_slider(settings_t *set, sfVector2f *rect_size,
     rect_size->x = set->window_width - (0.65 * set->window_width);
     rect_size->y = RECT_THICKNESS;
     data->level = level;
-    *data->level = 50;
     data->rect_shape = sfRectangleShape_create();
     data->circle_shape = sfCircleShape_create();
     sfCircleShape_setRadius(data->circle_shape, SLIDER_CIRCLE_RADIUS);
@@ -49,6 +37,13 @@ uint compute_level(sfFloatRect *float_rect, float x_circle_pos)
     uint level = ((x_circle_pos - float_rect->left) / float_rect->width) * 100;
 
     return level;
+}
+
+static uint compute_pos(sfFloatRect *float_rect, uint level, float posx)
+{
+    float x = ((((float) level) / 100) * float_rect->width) + posx;
+
+    return x;
 }
 
 void handle_click_slider(slider_t *slider, sfVector2f *mouse_pos,
@@ -88,15 +83,20 @@ void free_slider(slider_t *slider)
     free(slider);
 }
 
-entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos,
-    uint *level)
+entity_t *build_slider(
+    engine_t *engine,
+    scene_t *scene,
+    sfVector2f pos,
+    uint *level
+)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
     sfVector2f rect_size = {0, 0};
     slider_t *data = set_slider(set, &rect_size, level);
     entity_t *entity = NULL;
+    sfFloatRect rect = sfRectangleShape_getGlobalBounds(data->rect_shape);
     sfVector2f circle_pos = {
-        set->window_width_div_2 - SLIDER_CIRCLE_RADIUS,
+        compute_pos(&rect, *level, pos.x),
         pos.y + 7.0
     };
 

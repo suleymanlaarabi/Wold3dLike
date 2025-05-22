@@ -45,6 +45,8 @@ void run_engine(engine_t *engine)
         analyze_event(engine);
         sfRenderWindow_clear(window, sfBlack);
         process_scene(engine, engine->current_scene);
+        if (engine->sub_scene)
+            process_scene(engine, engine->sub_scene);
         process_commands(engine);
         sfRenderWindow_display(window);
     }

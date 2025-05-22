@@ -21,8 +21,8 @@ void init_world_renderer(
 
 static void init_player_camera(camera_t *camera)
 {
-    camera->pos.x = 1.3 * TILE_SIZE;
-    camera->pos.y = 1.3 * TILE_SIZE;
+    camera->pos.x = 10.3 * TILE_SIZE;
+    camera->pos.y = 10.3 * TILE_SIZE;
     camera->angle = M_PI / 2;
     camera->angle_y = 0;
 }
@@ -31,7 +31,7 @@ static void init_player_inventory(player_inventory_t *inventory)
 {
     *inventory = (player_inventory_t) {
         .ammo = 0,
-        .life = 3,
+        .life = 5,
         .light = 1.f,
         .light_enabled = 1,
         .current_gun = 0
@@ -44,6 +44,7 @@ player_t *init_player(engine_t *engine)
 {
     player_t *player = malloc(sizeof(player_t));
 
+    player->move_enabled = true;
     init_world_renderer(&player->renderer, engine);
     init_player_inventory(&player->inventory);
     init_player_camera(&player->renderer.camera);

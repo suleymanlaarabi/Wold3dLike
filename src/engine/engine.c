@@ -51,6 +51,7 @@ engine_t *create_engine(char *title, char *icon_path)
     static sfContextSettings settings = {0};
     engine_t *engine = malloc(sizeof(engine_t));
 
+    engine->sub_scene = NULL;
     load_engine_cursors(engine);
     engine->current_scene = NULL;
     engine->scenes = init_table(400, NULL);

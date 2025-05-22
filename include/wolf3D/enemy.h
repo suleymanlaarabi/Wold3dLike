@@ -8,13 +8,21 @@
 #ifndef __WOLF_ENEMY_H_
     #define __WOLF_ENEMY_H_
     #include "engine.h"
-    #include "player.h"
+    #include "obj.h"
+    #include "service/map.h"
     #include "sprite_features.h"
 
 typedef struct {
     float life;
-    float attack_range;
+    float zone;
+    float zone_move;
     float dammage;
+    wolf_obj_t *obj;
+    float speed;
+    float fire_rate;
+    float elapsed_fire_rate;
+    transition_t fire;
+    transition_t walk;
 } enemy_t;
 
 typedef struct {
@@ -25,30 +33,52 @@ typedef struct {
 } enemy_create_t;
 
 void add_enemy(
-    player_t *player,
+    my_vec_t *list,
     scene_t *scene,
     const enemy_create_t *creator,
     engine_t *engine
 );
 
+typedef struct {
+    enemy_create_t enemy;
+    float duration;
+    float elapsed_time;
+} enemy_spawner_t;
+
 static const enemy_create_t enemy1 = {
     .enemy = {
-        .attack_range = 10,
-        .dammage = 10,
-        .life = 100
+        .zone = TILE_SIZE * 4,
+        .zone_move = TILE_SIZE * 9,
+        .dammage = 1,
+        .life = 10,
+        .speed = 75,
+        .fire_rate = 1,
+        .elapsed_fire_rate = 1,
+        .walk = {
+            .duration = 0.2,
+            .start = 0,
+            .end = 1,
+            .loop = true,
+        },
+        .fire = {
+            .duration = 0,
+            .start = 2,
+            .end = 2,
+            .loop = false,
+        }
     },
-    .texture = "pistole",
+    .texture = "ZombieSprite",
     .pos = VECF_SPLAT(140),
     .animation = {
         .transition = {
-            .duration = 0.05,
+            .duration = 0.2,
             .start = 0,
-            .end = 4,
+            .end = 1,
             .loop = true,
         },
         .layout = {
-            .size = {.x = 192, .y = 192},
-            .cols = 6,
+            .size = {.x = 160, .y = 160},
+            .cols = 7,
             .rows = 1,
             .padding = {0}
         },
@@ -56,4 +86,14 @@ static const enemy_create_t enemy1 = {
     }
 };
 
+entity_t *add_enemy_manager(
+    engine_t *engine,
+    scene_t *new
+);
+my_vec_t *fetch_enemies(engine_t *engine);
+entity_t *add_enemy_spawner(
+    engine_t *engine,
+    scene_t *scene,
+    enemy_spawner_t *spawner
+);
 #endif

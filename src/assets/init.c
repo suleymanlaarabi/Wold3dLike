@@ -7,7 +7,9 @@
 
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
+#include <stdio.h>
 #include "map.h"
+#include "player.h"
 #include "vec.h"
 #include "engine.h"
 
@@ -29,6 +31,20 @@ static void free_spr(my_vec_t *vec)
     my_vec_free_allocated(vec);
 }
 
+static void insert_states(
+    engine_t *engine
+)
+{
+    FILE *f = fopen("state.conf", "rb");
+    player_state_t state = {0};
+
+    if (f) {
+        fread(&state, sizeof(player_state_t), 1, f);
+        fclose(f);
+    }
+    push_asset(&engine->asset_server, "state", ALLOC_STRUCT(state), free);
+}
+
 void insert_asset(engine_t *engine)
 {
     my_vec_t *map_textures = new_vec(sizeof(sfSprite *), MAP_EL_LEN);
@@ -37,6 +53,7 @@ void insert_asset(engine_t *engine)
 
     ADD_FONT(engine, arial, "./assets/fonts/arial.ttf");
     ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
+    insert_states(engine);
     my_vec_push(map_textures, &brick);
     my_vec_push(map_textures, &door);
     push_asset(&engine->asset_server,

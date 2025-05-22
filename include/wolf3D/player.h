@@ -16,6 +16,8 @@
     #define WINDOW_WIDTH 1920.f
     #define WINDOW_HEIGHT 1080.f
     #define WINDOW_WIDTH_DIV_2 960.f
+    #define MOUSE_WIDTH 720
+    #define MOUSE_HEIGHT 450
     #define WWD2 960.f
     #define WINDOW_WIDTH_DIV_4 480.f
     #define WINDOW_WIDTH_DIV_2_ADD_2 1440.f
@@ -48,6 +50,11 @@
     #include <stdbool.h>
 
 typedef struct {
+    uint score;
+    uint best_score;
+} player_state_t;
+
+typedef struct {
     int munitions;
     float dammmage;
     sfVector2f scale;
@@ -71,6 +78,7 @@ typedef struct {
     my_vec_t objs;
     my_vec_t players;
     sfVector2f dir;
+    bool move_enabled;
 } player_t;
 
 void cast_player_rays(
@@ -116,7 +124,10 @@ void load_guns(
 const gun_t *get_current_gun(player_t *player);
 const gun_t *get_current_gun_from_engine(engine_t *engine);
 player_t *fetch_player(engine_t *engine);
-
+entity_t *add_state_display(
+    engine_t *engine,
+    scene_t *scene
+);
 
 static inline sfColor get_base_color(
     raycast_result_t result,

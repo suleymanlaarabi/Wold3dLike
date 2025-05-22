@@ -51,13 +51,12 @@ wolf_map_t *read_map(const char *filename)
     if (!file)
         return handle_error(file, map);
     map->name = NULL;
-    if (fread(&map->len_x, sizeof(int), 1, file) < sizeof(int) ||
-        fread(&map->len_y, sizeof(int), 1, file) < sizeof(int))
-        return handle_error(file, map);
-    map->map = malloc(sizeof(int *) * map->len_y);
+    fread(&map->len_x, sizeof(int), 1, file);
+    fread(&map->len_y, sizeof(int), 1, file);
+    map->map = malloc(sizeof(map_el_t *) * map->len_y);
     for (int i = 0; i < map->len_y; i++) {
-        map->map[i] = malloc(sizeof(int) * map->len_x);
-        fread(map->map[i], sizeof(int), map->len_x, file);
+        map->map[i] = malloc(sizeof(map_el_t) * map->len_x);
+        fread(map->map[i], sizeof(map_el_t), map->len_x, file);
     }
     fclose(file);
     return map;
