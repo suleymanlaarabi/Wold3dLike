@@ -27,7 +27,7 @@ static void handle_enemy_fire(
         player->inventory.life -= data->dammage;
         data->elapsed_fire_rate = data->fire_rate;
         if (player->inventory.life <= 0)
-            SET_SCENE(engine, menu);
+            SET_SCENE(engine, game_over);
     }
     atlas->transition = data->fire;
 }
@@ -67,7 +67,7 @@ static void update_enemy(
     atlas->transition.duration = data->walk.duration;
     atlas->transition.loop = true;
     if (enemy->dist <= 10.)
-        SET_SCENE(engine, menu);
+        SET_SCENE(engine, game_over);
     if (handle_enemy_zone(enemy, data, dir, engine->delta_time))
         return;
     handle_enemy_fire(data, engine, player, atlas);
