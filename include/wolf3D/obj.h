@@ -20,6 +20,7 @@ struct wolf_obj_s;
 typedef void (*obj_update_t) (engine_t *, struct wolf_obj_s *);
 
 typedef struct wolf_obj_s {
+    uint id;
     sfVector2f pos;
     float y;
     sfVector2f ts;
@@ -27,6 +28,7 @@ typedef struct wolf_obj_s {
     float dist;
     entity_t *entity;
     float scale;
+    bool enabled;
 } wolf_obj_t;
 
 typedef struct {

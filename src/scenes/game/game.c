@@ -24,6 +24,7 @@
 #include "music.h"
 #include <SFML/Audio/Music.h>
 #include <SFML/Graphics/Sprite.h>
+#include <stdio.h>
 #include <string.h>
 
 static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
@@ -52,6 +53,13 @@ static void game_start(engine_t *engine, NOUSED scene_t *new)
 
 static void game_exit(engine_t *engine, NOUSED scene_t *new)
 {
+    FILE *f = fopen("./state.conf", "wb");
+    player_state_t *state = get_asset(engine, "state");
+
+    if (f) {
+        fwrite(state, sizeof(player_state_t), 1, f);
+        fclose(f);
+    }
     sfMusic_stop(GET_SOUND(engine, game_music));
     sfRenderWindow_setMouseCursorVisible(engine->window, sfTrue);
     sfRenderWindow_setMouseCursorGrabbed(engine->window, sfTrue);
@@ -69,6 +77,7 @@ void spaw_prebuild_entities(
     create_player_ammo_entity(new, engine);
     player_life_entity(new, engine, inventory);
     add_map_xy_entity(engine, new);
+    add_state_display(engine, new);
     obj_from_sprite_player(engine, "heart", VECF(110, 110));
 }
 
@@ -96,7 +105,7 @@ static void toggle_sub_settings(engine_t *engine)
         engine->sub_scene = NULL;
         fetch_player(engine)->move_enabled = true;
         sfMouse_setPositionRenderWindow(
-            VECI(WINDOW_WIDTH_DIV_2, WINDOW_HEIGHT_DIV_2),
+            VECI(MOUSE_WIDTH, MOUSE_HEIGHT),
             engine->window
         );
     } else {
@@ -105,6 +114,17 @@ static void toggle_sub_settings(engine_t *engine)
         sfRenderWindow_setMouseCursorGrabbed(engine->window, sfTrue);
         fetch_player(engine)->move_enabled = false;
     }
+}
+
+static void spawn_enemy_spawner(engine_t *engine, scene_t *new)
+{
+    enemy_spawner_t spawner1 = {
+        .duration = 5,
+        .elapsed_time = 5,
+        .enemy = enemy1
+    };
+
+    add_enemy_spawner(engine, new, &spawner1);
 }
 
 void game(engine_t *engine, scene_t *new)
@@ -121,5 +141,6 @@ void game(engine_t *engine, scene_t *new)
     add_enemy_manager(engine, new);
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     add_enemy(fetch_enemies(engine), new, &enemy1, engine);
+    spawn_enemy_spawner(engine, new);
     add_event(new, sfKeyP, toggle_sub_settings, NULL);
 }

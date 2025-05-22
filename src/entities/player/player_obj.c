@@ -27,7 +27,7 @@ static void draw_obj(
     if (scale > 3.f)
         scale = 3.f;
     sfSprite_setScale(obj->spr, VECF_SPLAT(scale * obj->scale));
-    sfSprite_setPosition(obj->spr, VECF(pos.x, pos.y - obj->scale));
+    sfSprite_setPosition(obj->spr, VECF(pos.x, pos.y + (obj->y * scale)));
     sfRenderWindow_drawSprite(engine->window, obj->spr, NULL);
 }
 
@@ -101,11 +101,13 @@ void draw_objs(
 
     compute_and_sort(player, vec);
     for (uint i = 0; i < len; i++) {
+        objs[i].enabled = false;
         if (objs[i].ts.y <= 0)
             continue;
         xi = (WINDOW_WIDTH_DIV_2 * (1 + objs[i].ts.x / objs[i].ts.y));
         if (xi < 0 || xi >= WINDOW_WIDTH || rays[xi].dist <= objs[i].dist)
             continue;
+        objs[i].enabled = true;
         draw_obj(engine, &objs[i],
             WINDOWD2TAN / objs[i].dist / TILE_SIZE,
             VECF((float)xi, WINDOW_HEIGHT_DIV_2)

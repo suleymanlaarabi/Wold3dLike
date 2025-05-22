@@ -15,9 +15,14 @@
 typedef struct {
     float life;
     float zone;
+    float zone_move;
     float dammage;
     wolf_obj_t *obj;
     float speed;
+    float fire_rate;
+    float elapsed_fire_rate;
+    transition_t fire;
+    transition_t walk;
 } enemy_t;
 
 typedef struct {
@@ -34,12 +39,33 @@ void add_enemy(
     engine_t *engine
 );
 
+typedef struct {
+    enemy_create_t enemy;
+    float duration;
+    float elapsed_time;
+} enemy_spawner_t;
+
 static const enemy_create_t enemy1 = {
     .enemy = {
-        .zone = TILE_SIZE * 7,
-        .dammage = 10,
-        .life = 100,
-        .speed = 75
+        .zone = TILE_SIZE * 4,
+        .zone_move = TILE_SIZE * 9,
+        .dammage = 1,
+        .life = 10,
+        .speed = 75,
+        .fire_rate = 1,
+        .elapsed_fire_rate = 1,
+        .walk = {
+            .duration = 0.2,
+            .start = 0,
+            .end = 1,
+            .loop = true,
+        },
+        .fire = {
+            .duration = 0,
+            .start = 2,
+            .end = 2,
+            .loop = false,
+        }
     },
     .texture = "ZombieSprite",
     .pos = VECF_SPLAT(140),
@@ -65,5 +91,9 @@ entity_t *add_enemy_manager(
     scene_t *new
 );
 my_vec_t *fetch_enemies(engine_t *engine);
-
+entity_t *add_enemy_spawner(
+    engine_t *engine,
+    scene_t *scene,
+    enemy_spawner_t *spawner
+);
 #endif

@@ -14,7 +14,41 @@
 #include "factory_map.h"
 #include "vectors.h"
 #include <SFML/System/Vector2.h>
-#include <stdio.h>
+
+static void handle_enemy_fire(
+    enemy_t *data,
+    engine_t *engine,
+    player_t *player,
+    sprite_sheet_animation_t *atlas
+)
+{
+    data->elapsed_fire_rate -= engine->delta_time;
+    if (data->elapsed_fire_rate <= 0) {
+        player->inventory.life -= data->dammage;
+        data->elapsed_fire_rate = data->fire_rate;
+        if (player->inventory.life <= 0)
+            SET_SCENE(engine, menu);
+    }
+    atlas->transition = data->fire;
+}
+
+static bool handle_enemy_zone(
+    wolf_obj_t *enemy,
+    enemy_t *data,
+    sfVector2f dir,
+    float delta_time
+)
+{
+    if (enemy->dist <= data->zone_move) {
+        if (enemy->dist >= data->zone) {
+            enemy->pos.x -= (dir.x * data->speed) * delta_time;
+            enemy->pos.y -= (dir.y * data->speed) * delta_time;
+            return true;
+        }
+        return false;
+    }
+    return true;
+}
 
 static void update_enemy(
     engine_t *engine,
@@ -24,13 +58,21 @@ static void update_enemy(
 {
     enemy_t *data = enemy->entity->data;
     sfVector2f dir = normalize_vector(
-        subtraction_by_vector(enemy->pos, player->renderer.camera.pos)
-    );
+        subtraction_by_vector(enemy->pos, player->renderer.camera.pos));
+    sprite_sheet_animation_t *atlas = get_mapped_feature(
+        enemy->entity, TILED_SPRITE)->data;
 
-    if (enemy->dist <= data->zone) {
-        enemy->pos.x -= (dir.x * data->speed) * engine->delta_time;
-        enemy->pos.y -= (dir.y * data->speed) * engine->delta_time;
-    }
+    atlas->transition.start = data->walk.start;
+    atlas->transition.end = data->walk.end;
+    atlas->transition.duration = data->walk.duration;
+    atlas->transition.loop = true;
+    if (enemy->dist <= 10.)
+        SET_SCENE(engine, menu);
+    if (handle_enemy_zone(enemy, data, dir, engine->delta_time))
+        return;
+    handle_enemy_fire(data, engine, player, atlas);
+    set_sprite_layout(enemy->entity->element.sprite,
+        &atlas->layout, data->fire.start);
 }
 
 static void update_enemy_managers(
@@ -43,6 +85,8 @@ static void update_enemy_managers(
     wolf_obj_t *array = enemies->data;
 
     for (uint i = 0; i < enemies->length; i++) {
+        if (!array[i].enabled)
+            continue;
         update_enemy(engine, &array[i], player);
     }
 }
