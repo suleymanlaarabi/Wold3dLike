@@ -27,7 +27,7 @@ static void draw_obj(
     if (scale > 3.f)
         scale = 3.f;
     sfSprite_setScale(obj->spr, VECF_SPLAT(scale * obj->scale));
-    sfSprite_setPosition(obj->spr, VECF(pos.x, pos.y + obj->y));
+    sfSprite_setPosition(obj->spr, VECF(pos.x, pos.y - obj->scale));
     sfRenderWindow_drawSprite(engine->window, obj->spr, NULL);
 }
 

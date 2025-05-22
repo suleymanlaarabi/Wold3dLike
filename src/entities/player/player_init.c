@@ -44,6 +44,7 @@ player_t *init_player(engine_t *engine)
 {
     player_t *player = malloc(sizeof(player_t));
 
+    player->move_enabled = true;
     init_world_renderer(&player->renderer, engine);
     init_player_inventory(&player->inventory);
     init_player_camera(&player->renderer.camera);

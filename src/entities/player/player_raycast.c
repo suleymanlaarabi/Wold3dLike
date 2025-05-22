@@ -10,6 +10,7 @@
 #include "map.h"
 #include "player.h"
 #include "raycast.h"
+#include "enemy.h"
 #include <SFML/System/Vector2.h>
 #include <math.h>
 
@@ -22,6 +23,7 @@ void cast_player_rays(engine_t *engine, wolf_map_t *map, player_t *player)
     float ray_angle = angle - FOV_DIV_2;
     raycast_t r = { .start = player->renderer.camera.pos };
     float correction;
+    my_vec_t *enemies = fetch_enemies(engine);
 
     for (int i = 0; i < NUM_RAYS; i++) {
         r.direction.x = cosf(ray_angle);
@@ -33,4 +35,5 @@ void cast_player_rays(engine_t *engine, wolf_map_t *map, player_t *player)
     }
     draw_objs(engine, player, &player->objs, rays);
     draw_objs(engine, player, &player->players, rays);
+    draw_objs(engine, player, enemies, rays);
 }

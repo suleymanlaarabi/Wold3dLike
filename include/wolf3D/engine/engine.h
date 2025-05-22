@@ -17,7 +17,7 @@
     #define TO_RAD(x) (0.017453292f * (x))
     #define TO_DEG(x) ((x) * 57.295779513f)
     #define VOID(e) (void *) e
-    #define ALLOC_STRUCT(st) alloc_struct( &SIZED_PTR(st))
+    #define ALLOC_STRUCT(st) alloc_struct((void *) &SIZED_PTR(st))
 
     #define CREATE_TEXTURE(p) sfTexture_createFromFile(p, NULL)
     #define CREATE_SOUND(p) sfMusic_createFromFile(p)
@@ -182,6 +182,7 @@ typedef struct engine_s {
     hashtable_t *entity_map;
     cursor_t available_cursor;
     scene_t *current_scene;
+    scene_t *sub_scene;
     hashtable_t *scenes;
     asset_server_t asset_server;
     sfRenderWindow *window;

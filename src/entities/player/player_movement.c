@@ -74,8 +74,6 @@ void update_player_angle(
         player->renderer.camera.angle += 2 * M_PI;
     if (player->renderer.camera.angle >= 2 * M_PI)
         player->renderer.camera.angle -= 2 * M_PI;
-    sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
-    sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
     sfMouse_setPositionRenderWindow(
         VECI(WINDOW_WIDTH_DIV_2, WINDOW_HEIGHT_DIV_2),
         engine->window

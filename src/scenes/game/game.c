@@ -23,7 +23,6 @@
 #include "vec.h"
 #include "music.h"
 #include <SFML/Audio/Music.h>
-#include <stdio.h>
 #include <SFML/Graphics/Sprite.h>
 #include <string.h>
 
@@ -40,18 +39,23 @@ static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
     return entity;
 }
 
-static void start_music_game(engine_t *engine, NOUSED scene_t *new)
+static void game_start(engine_t *engine, NOUSED scene_t *new)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
 
+    sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
+    sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
     sfMusic_stop(GET_SOUND(engine, menu_music));
     play_music_without_interup(GET_SOUND(engine, game_music),
     set->music_volume);
 }
 
-static void stop_game_music(engine_t *engine, NOUSED scene_t *new)
+static void game_exit(engine_t *engine, NOUSED scene_t *new)
 {
     sfMusic_stop(GET_SOUND(engine, game_music));
+    sfRenderWindow_setMouseCursorVisible(engine->window, sfTrue);
+    sfRenderWindow_setMouseCursorGrabbed(engine->window, sfTrue);
+    engine->sub_scene = NULL;
 }
 
 void spaw_prebuild_entities(
@@ -84,17 +88,38 @@ static void spawn_ui(engine_t *engine, scene_t *new)
     );
 }
 
+static void toggle_sub_settings(engine_t *engine)
+{
+    if (engine->sub_scene) {
+        sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
+        sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
+        engine->sub_scene = NULL;
+        fetch_player(engine)->move_enabled = true;
+        sfMouse_setPositionRenderWindow(
+            VECI(WINDOW_WIDTH_DIV_2, WINDOW_HEIGHT_DIV_2),
+            engine->window
+        );
+    } else {
+        engine->sub_scene = GET(engine->scenes, "settings");
+        sfRenderWindow_setMouseCursorVisible(engine->window, sfTrue);
+        sfRenderWindow_setMouseCursorGrabbed(engine->window, sfTrue);
+        fetch_player(engine)->move_enabled = false;
+    }
+}
+
 void game(engine_t *engine, scene_t *new)
 {
     entity_t *pentity = create_player_entity(engine, new);
 
-    new->start = start_music_game;
-    new->exit = stop_game_music;
+    new->start = game_start;
+    new->exit = game_exit;
     spaw_prebuild_entities(
         engine, new,
         &((player_t *) pentity->data)->inventory
     );
-    add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     spawn_ui(engine, new);
-    add_enemy(fetch_player(engine), new, &enemy1, engine);
+    add_enemy_manager(engine, new);
+    add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
+    add_enemy(fetch_enemies(engine), new, &enemy1, engine);
+    add_event(new, sfKeyP, toggle_sub_settings, NULL);
 }

@@ -8,13 +8,16 @@
 #ifndef __WOLF_ENEMY_H_
     #define __WOLF_ENEMY_H_
     #include "engine.h"
-    #include "player.h"
+    #include "obj.h"
+    #include "service/map.h"
     #include "sprite_features.h"
 
 typedef struct {
     float life;
-    float attack_range;
+    float zone;
     float dammage;
+    wolf_obj_t *obj;
+    float speed;
 } enemy_t;
 
 typedef struct {
@@ -25,7 +28,7 @@ typedef struct {
 } enemy_create_t;
 
 void add_enemy(
-    player_t *player,
+    my_vec_t *list,
     scene_t *scene,
     const enemy_create_t *creator,
     engine_t *engine
@@ -33,27 +36,34 @@ void add_enemy(
 
 static const enemy_create_t enemy1 = {
     .enemy = {
-        .attack_range = 10,
+        .zone = TILE_SIZE * 7,
         .dammage = 10,
-        .life = 100
+        .life = 100,
+        .speed = 75
     },
-    .texture = "pistole",
+    .texture = "ZombieSprite",
     .pos = VECF_SPLAT(140),
     .animation = {
         .transition = {
-            .duration = 0.05,
+            .duration = 0.2,
             .start = 0,
-            .end = 4,
+            .end = 1,
             .loop = true,
         },
         .layout = {
-            .size = {.x = 192, .y = 192},
-            .cols = 6,
+            .size = {.x = 160, .y = 160},
+            .cols = 7,
             .rows = 1,
             .padding = {0}
         },
         .index = 0
     }
 };
+
+entity_t *add_enemy_manager(
+    engine_t *engine,
+    scene_t *new
+);
+my_vec_t *fetch_enemies(engine_t *engine);
 
 #endif

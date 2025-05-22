@@ -71,6 +71,7 @@ typedef struct {
     my_vec_t objs;
     my_vec_t players;
     sfVector2f dir;
+    bool move_enabled;
 } player_t;
 
 void cast_player_rays(

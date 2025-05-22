@@ -37,11 +37,7 @@ static void update_animation(
     sheet->transition.elapsed_time -= engine->delta_time;
     if (sheet->transition.elapsed_time < 0) {
         sheet->index += 1;
-        if (handle_end_animation(sheet)) {
-            set_sprite_layout(
-                entity->element.sprite, &sheet->layout, sheet->index);
-            return;
-        }
+        handle_end_animation(sheet);
         set_sprite_layout(
             entity->element.sprite, &sheet->layout, sheet->index);
         sheet->transition.elapsed_time = sheet->transition.duration;
