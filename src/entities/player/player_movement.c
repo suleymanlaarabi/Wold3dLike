@@ -10,6 +10,7 @@
 #include "map.h"
 #include "player.h"
 #include "my_math.h"
+#include "settings.h"
 #include "vectors.h"
 #include <SFML/Window/Joystick.h>
 #include <math.h>
@@ -73,8 +74,9 @@ void update_player_angle(
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(engine->window);
     float x = mouse_pos.x - WINDOW_WIDTH_DIV_2;
+    settings_t *set = get_mapped_entity(engine, "settings")->data;
 
-    player->renderer.camera.angle += (ROTATION_SPEED * x) * engine->delta_time;
+    player->renderer.camera.angle += (((float)set->rotation_speed * 0.01) * x) * engine->delta_time;
     if (player->renderer.camera.angle < 0)
         player->renderer.camera.angle += 2 * M_PI;
     if (player->renderer.camera.angle >= 2 * M_PI)
