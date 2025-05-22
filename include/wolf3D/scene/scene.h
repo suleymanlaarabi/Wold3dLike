@@ -31,5 +31,6 @@ void maps(engine_t *engine, scene_t *new);
 void list_maps(my_vec_t *maps, const char *path);
 void editmap(engine_t *engine, scene_t *new);
 void game_over(engine_t *engine, scene_t *new);
+void win_screen(engine_t *engine, scene_t *new);
 
 #endif
