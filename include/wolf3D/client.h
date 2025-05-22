@@ -29,6 +29,7 @@ typedef struct {
     sfMutex *mtx;
     my_vec_t list;
     bool connection_state;
+    sfTcpSocket *socket;
 } protected_list_t;
 
 void receive_and_print_players(sfTcpSocket *socket, protected_list_t *list);

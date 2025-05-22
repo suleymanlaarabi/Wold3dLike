@@ -15,7 +15,6 @@ void send_player_packet(
 {
     sfPacket *sp = sfPacket_create();
 
-    //printf("My ID = %d\n", cp.id);
     sfPacket_writeUint32(sp, cp.id);
     sfPacket_writeFloat(sp, cp.pos.x);
     sfPacket_writeFloat(sp, cp.pos.y);
