@@ -59,7 +59,7 @@ static const resource_entry_t assets_table[] = {
     {"MapSelectorHover", "./assets/ui/hover/mapselector_hover.png"},
     {"Online", "./assets/ui/online.png"},
     {"OnlineHover", "./assets/ui/hover/online_hover.png"},
-    {"ZombieSprite", "./assets/zombie_sprite.png"},
+    {"ZombieSprite", "./assets/zombie_spritesheet.png"},
     {"pistole", "./assets/pistole.png"},
     {NULL, NULL}
 };
