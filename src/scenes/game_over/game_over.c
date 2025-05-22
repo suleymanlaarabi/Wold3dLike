@@ -15,12 +15,17 @@
 #include <SFML/Audio/Music.h>
 #include <SFML/Audio/Types.h>
 
-void game_over(engine_t *engine, scene_t *new)
+static void game_over_start(engine_t *engine)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
 
     sfMusic_setVolume(GET_SOUND(engine, game_over_music), set->music_volume);
     sfMusic_play(GET_SOUND(engine, game_over_music));
+}
+
+void game_over(engine_t *engine, scene_t *new)
+{
+    new->start = (void *) game_over_start;
     FACTORY(engine, new,
         sprite_prefab(960, 540, "game_over_bg")
     );
@@ -31,7 +36,7 @@ void game_over(engine_t *engine, scene_t *new)
     );
     FACTORY(engine, new,
         button_prefab(VECF(550, 875), "QuitButton", "QuitButtonHover"),
-        CLICK(close_window_on_click),
+        factory_click(change_scene_on_click, "menu"),
         factory_bouncing(1.04)
     );
 }
