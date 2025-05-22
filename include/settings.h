@@ -24,7 +24,7 @@
 
 typedef struct {
     bool full_screen;
-    float rotation_speed;
+    uint rotation_speed;
     float window_width;
     float window_width_div_2;
     float window_height;
@@ -43,7 +43,7 @@ typedef struct {
     sfRectangleShape *rect_shape;
     sfCircleShape *circle_shape;
     sfVector2f pos;
-    uint level;
+    uint *level;
 } slider_t;
 
 void window_size_buttons(engine_t *engine, scene_t *new);
@@ -54,7 +54,8 @@ void change_window_size
     window_size_t *window_size
 );
 
-entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos);
+entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos,
+    uint *level);
 void init_set(engine_t *engine, scene_t *scene);
 void music_manager(engine_t *engine, scene_t *new);
 void sound_effect_manager(engine_t *engine, scene_t *new);

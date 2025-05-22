@@ -15,6 +15,7 @@
 #include "factory_tiles_animation.h"
 #include "factory_update.h"
 #include "factory_position.h"
+#include "settings.h"
 #include "sprite_features.h"
 #include "factory_sprite.h"
 #include "engine.h"
@@ -36,6 +37,7 @@ static void player_view_update(
 )
 {
     transition_t transition;
+    settings_t *set = get_mapped_entity(engine, "settings")->data;
 
     update_gun_pos(engine, entity->element.sprite);
     if (engine->mouse_left) {
@@ -46,6 +48,7 @@ static void player_view_update(
             .loop = false,
         };
         set_entity_transition(entity, &transition);
+        sfMusic_setVolume(GET_SOUND(engine, gun_shot), set->sound_effect_volume);
         sfMusic_stop(GET_SOUND(engine, gun_shot));
         sfMusic_play(GET_SOUND(engine, gun_shot));
     }

@@ -25,14 +25,16 @@
 #include <math.h>
 #include <stdbool.h>
 
-static slider_t *set_slider(settings_t *set, sfVector2f *rect_size)
+static slider_t *set_slider(settings_t *set, sfVector2f *rect_size,
+    uint *level)
 {
     slider_t *data = malloc(sizeof(slider_t));
     sfColor outline_color = {210.0, 66.0, 35.0, 255.0};
 
     rect_size->x = set->window_width - (0.65 * set->window_width);
     rect_size->y = RECT_THICKNESS;
-    data->level = 50;
+    data->level = level;
+    *data->level = 50;
     data->rect_shape = sfRectangleShape_create();
     data->circle_shape = sfCircleShape_create();
     sfCircleShape_setRadius(data->circle_shape, SLIDER_CIRCLE_RADIUS);
@@ -57,7 +59,7 @@ void handle_click_slider(slider_t *slider, sfVector2f *mouse_pos,
 
     sfCircleShape_setPosition(slider->circle_shape,
     new_circle_pos);
-    slider->level = compute_level(float_rect,
+    *slider->level = compute_level(float_rect,
         mouse_pos->x);
 }
 
@@ -86,11 +88,12 @@ void free_slider(slider_t *slider)
     free(slider);
 }
 
-entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos)
+entity_t *build_slider(engine_t *engine, scene_t *scene, sfVector2f pos,
+    uint *level)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
     sfVector2f rect_size = {0, 0};
-    slider_t *data = set_slider(set, &rect_size);
+    slider_t *data = set_slider(set, &rect_size, level);
     entity_t *entity = NULL;
     sfVector2f circle_pos = {
         set->window_width_div_2 - SLIDER_CIRCLE_RADIUS,
