@@ -18,7 +18,6 @@
 static void free_client(protected_list_t *clients)
 {
     sfTcpSocket_destroy(clients->socket);
-    sfMutex_destroy(clients->mtx);
 }
 
 static int handle_error(
@@ -29,16 +28,12 @@ static int handle_error(
 )
 {
     if (!init_client(client)) {
-        sfMutex_destroy(clients->mtx);
         puts("unable to connect with th server");
         return 1;
     }
-    push_asset(&engine->asset_server, "clients", &clients, free_client);
-    if (receive_id(client->socket, &cp->id) != 0) {
-        sfMutex_destroy(clients->mtx);
-        sfTcpSocket_destroy(client->socket);
+    push_asset(&engine->asset_server, "clients", clients, free_client);
+    if (receive_id(client->socket, &cp->id) != 0)
         return 1;
-    }
     return 0;
 }
 
@@ -57,7 +52,8 @@ static void setup_clients(
 int launch_client(engine_t *engine)
 {
     player_t *player = get_mapped_entity(engine, "player")->data;
-    protected_list_t clients = { .mtx = sfMutex_create(),
+    protected_list_t clients = {
+        .mtx = sfMutex_create(),
         .connection_state = false,
         .socket = NULL
     };

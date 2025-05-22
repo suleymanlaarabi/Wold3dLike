@@ -15,8 +15,6 @@
 #include "scene_utils.h"
 #include "vec.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
 #include <stdio.h>
 
 static void place_map_box(
@@ -39,7 +37,7 @@ static void place_confirm_box(
 )
 {
     sfRectangleShape_setSize(shape, VECF(50, 50));
-    sfRectangleShape_setPosition(shape, VECF(370, y));
+    sfRectangleShape_setPosition(shape, VECF(370, y + 15));
     sfRectangleShape_setFillColor(shape, sfBlack);
 }
 

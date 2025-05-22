@@ -24,5 +24,6 @@ network_thread_t launch_network_threads(engine_t *engine, wolf_app_t app)
     }
     sfSleep((sfTime) {.microseconds = 1000});
     sfThread_launch(threads.client);
+    sfSleep((sfTime) {.microseconds = 1000});
     return threads;
 }
