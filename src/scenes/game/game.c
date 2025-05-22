@@ -10,13 +10,17 @@
 #include "map.h"
 #include "factory_circle_shape.h"
 #include "entity_kit.h"
+#include "my.h"
 #include "player.h"
 #include "scene_utils.h"
 #include "factory_position.h"
 #include "factory_sprite.h"
 #include "factory_hover.h"
 #include "factory_click.h"
+#include "settings.h"
 #include "vec.h"
+#include "music.h"
+#include <SFML/Audio/Music.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -33,13 +37,34 @@ static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
     return entity;
 }
 
+static void create_game_features(engine_t *engine, scene_t *new)
+{
+    create_player_view_entity(engine, new);
+    create_minimap(engine, new);
+    create_player_ammo_entity(new, engine);
+}
+
+static void start_music_game(engine_t *engine, NOUSED scene_t *new)
+{
+    settings_t *set = get_mapped_entity(engine, "settings")->data;
+
+    sfMusic_stop(GET_SOUND(engine, menu_music));
+    play_music_without_interup(GET_SOUND(engine, game_music),
+    set->music_volume);
+}
+
+static void stop_game_music(engine_t *engine, NOUSED scene_t *new)
+{
+    sfMusic_stop(GET_SOUND(engine, game_music));
+}
+
 void game(engine_t *engine, scene_t *new)
 {
     entity_t *pentity = create_player_entity(engine, new);
 
-    create_player_view_entity(engine, new);
-    create_minimap(engine, new);
-    create_player_ammo_entity(new, engine);
+    new->start = start_music_game;
+    new->exit = stop_game_music;
+    create_game_features(engine, new);
     player_life_entity(new, engine, &((player_t *) pentity->data)->inventory);
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     SPAWN(engine, new,

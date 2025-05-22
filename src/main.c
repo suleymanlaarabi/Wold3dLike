@@ -20,6 +20,7 @@
 #include "scene.h"
 #include "vec.h"
 #include "settings.h"
+#include "music.h"
 #include <sys/mman.h>
 
 static sfSprite *sprite_from_texture(sfTexture *texture)
@@ -67,7 +68,7 @@ int main(void)
     engine_t *engine = create_engine("The Wolf3D", "./assets/ui/icon.png");
 
     ADD_FONT(engine, arial, "./assets/fonts/arial.ttf");
-    ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
+    create_sounds(engine);
     insert_asset(engine);
     BUILD_SCENE(engine, game);
     BUILD_SCENE(engine, maps);

@@ -20,10 +20,10 @@ static __inline__ void update_prev_scene(
             engine->window, engine->available_cursor.normal);
         if (engine->current_scene->start)
             engine->current_scene->start(engine, engine->current_scene);
-        old_scene = engine->current_scene;
-        if (old_scene->exit) {
+        if (old_scene && old_scene->exit) {
             old_scene->exit(engine, old_scene);
         }
+        old_scene = engine->current_scene;
     }
 }
 

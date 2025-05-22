@@ -10,6 +10,7 @@
 #include "factory_hover.h"
 #include "factory_position.h"
 #include "factory_sprite.h"
+#include "my.h"
 #include "prefab.h"
 #include "factory_bouncing.h"
 #include "factory_click.h"
@@ -18,6 +19,9 @@
 #include "vec.h"
 #include "entity_utils.h"
 #include "scene_utils.h"
+#include "music.h"
+#include <SFML/Audio/Music.h>
+#include <SFML/Audio/Types.h>
 #include <SFML/Graphics.h>
 #include <string.h>
 
@@ -73,6 +77,19 @@ static void setting_and_map_buton(engine_t *engine, scene_t *new)
     );
 }
 
+static void start_music_menu(engine_t *engine, NOUSED scene_t *new)
+{
+    settings_t *set = get_mapped_entity(engine, "settings")->data;
+
+    play_music_without_interup(GET_SOUND(engine, menu_music),
+    set->music_volume);
+}
+
+static void stop_music_menu(engine_t *engine, NOUSED scene_t *new)
+{
+    sfMusic_pause(GET_SOUND(engine, menu_music));
+}
+
 void menu(engine_t *engine, scene_t *new)
 {
     FACTORY(engine, new,
@@ -86,4 +103,6 @@ void menu(engine_t *engine, scene_t *new)
     init_set(engine, new);
     init_start_and_quit_button(engine, new);
     setting_and_map_buton(engine, new);
+    new->start = start_music_menu;
+    new->exit = stop_music_menu;
 }

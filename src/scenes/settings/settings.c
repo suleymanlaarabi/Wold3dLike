@@ -7,6 +7,7 @@
 
 #include "settings.h"
 #include "engine.h"
+#include "my.h"
 #include "prefab.h"
 #include "factory.h"
 #include "factory_bouncing.h"
