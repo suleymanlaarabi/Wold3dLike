@@ -13,11 +13,8 @@
 #include "factory_map.h"
 #include "factory_entity_data.h"
 #include "map.h"
-#include "obj.h"
 #include "renderer.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
 #include <math.h>
 #include "vec.h"
 #include <stdio.h>
@@ -42,11 +39,6 @@ static void update_player(
 
 static void free_player(player_t *player)
 {
-    wolf_obj_t *array = player->objs.data;
-
-    for (uint i = 0; i < player->objs.length; i++) {
-        sfSprite_destroy(array[i].spr);
-    }
     my_vec_free(&player->objs);
     my_vec_free(&player->players);
     my_vec_free(&player->inventory.guns);

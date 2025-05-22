@@ -115,6 +115,7 @@ void load_guns(
 );
 const gun_t *get_current_gun(player_t *player);
 const gun_t *get_current_gun_from_engine(engine_t *engine);
+player_t *fetch_player(engine_t *engine);
 
 
 static inline sfColor get_base_color(

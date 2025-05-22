@@ -44,7 +44,7 @@ static void update_online_player(engine_t *engine, entity_t *entity)
     sfMutex_lock(clients->mtx);
     if (!clients->connection_state)
         return sfMutex_unlock(clients->mtx);
-    my_vec_reserve(&player->objs, clients->list.length);
+    my_vec_reserve(&player->players, clients->list.length);
     player->players.length = clients->list.length;
     array = clients->list.data;
     for (uint i = 0; i < clients->list.length; i++) {

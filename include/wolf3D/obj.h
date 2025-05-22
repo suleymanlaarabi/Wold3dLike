@@ -21,10 +21,12 @@ typedef void (*obj_update_t) (engine_t *, struct wolf_obj_s *);
 
 typedef struct wolf_obj_s {
     sfVector2f pos;
+    float y;
     sfVector2f ts;
     sfSprite *spr;
     float dist;
     entity_t *entity;
+    float scale;
 } wolf_obj_t;
 
 typedef struct {

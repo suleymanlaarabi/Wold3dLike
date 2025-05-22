@@ -5,6 +5,7 @@
 ** source file
 */
 
+#include "enemy.h"
 #include "engine.h"
 #include "factory.h"
 #include "map.h"
@@ -74,4 +75,5 @@ void game(engine_t *engine, scene_t *new)
     );
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     spawn_ui(engine, new);
+    add_enemy(fetch_player(engine), new, &enemy1, engine);
 }

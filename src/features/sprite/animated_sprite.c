@@ -50,7 +50,7 @@ static void update_animation(
 
 void add_tiled_animation_feature(
     entity_t *entity,
-    sprite_sheet_animation_t *sheet
+    const sprite_sheet_animation_t *sheet
 )
 {
     feature_t *feature = my_vec_emplace(&entity->features);

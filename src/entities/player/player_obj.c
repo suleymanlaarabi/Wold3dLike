@@ -26,8 +26,8 @@ static void draw_obj(
 {
     if (scale > 3.f)
         scale = 3.f;
-    sfSprite_setScale(obj->spr, VECF_SPLAT(scale));
-    sfSprite_setPosition(obj->spr, pos);
+    sfSprite_setScale(obj->spr, VECF_SPLAT(scale * obj->scale));
+    sfSprite_setPosition(obj->spr, VECF(pos.x, pos.y + obj->y));
     sfRenderWindow_drawSprite(engine->window, obj->spr, NULL);
 }
 
@@ -74,7 +74,7 @@ static void compute_and_sort(
     wolf_obj_t *objs = vec->data;
     uint len = vec->length;
     sfVector2f dir = player->dir;
-    sfVector2f plane = VECF(-dir.y * 0.66f, dir.x * 0.66f);
+    sfVector2f plane = VECF(-dir.y * 0.5555f, dir.x * 0.5555f);
     float inv_det = 1.0f / (plane.x * dir.y - dir.x * plane.y);
     sfVector2f cpos = player->renderer.camera.pos;
 
@@ -99,14 +99,16 @@ void draw_objs(
     uint len = vec->length;
     int xi;
 
-    compute_and_sort(player, &player->players);
+    compute_and_sort(player, vec);
     for (uint i = 0; i < len; i++) {
         if (objs[i].ts.y <= 0)
             continue;
         xi = (WINDOW_WIDTH_DIV_2 * (1 + objs[i].ts.x / objs[i].ts.y));
         if (xi < 0 || xi >= WINDOW_WIDTH || rays[xi].dist <= objs[i].dist)
             continue;
-        draw_obj(engine, &objs[i], WINDOWD2TAN / objs[i].dist / TILE_SIZE,
-            VECF((float)xi, WINDOW_HEIGHT_DIV_2));
+        draw_obj(engine, &objs[i],
+            WINDOWD2TAN / objs[i].dist / TILE_SIZE,
+            VECF((float)xi, WINDOW_HEIGHT_DIV_2)
+        );
     }
 }
