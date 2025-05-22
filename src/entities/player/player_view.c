@@ -41,14 +41,11 @@ static void player_view_update(
     entity_t *entity
 )
 {
-    player_t *player = get_mapped_entity(engine, "player")->data;
-    const gun_t *current_gun = my_vec_get(&player->inventory.guns, player->inventory.current_gun);
-    transition_t transition;
+    const gun_t *current_gun = get_current_gun_from_engine(engine);
 
     update_gun_pos(engine, entity->element.sprite, current_gun->pos);
     if (engine->mouse_left) {
-        transition = current_gun->sprite_sheet.transition;
-        set_entity_transition(entity, &transition);
+        set_entity_transition(entity, &current_gun->sprite_sheet.transition);
         sfMusic_stop(GET_SOUND(engine, gun_shot));
         sfMusic_play(GET_SOUND(engine, gun_shot));
     }
@@ -61,20 +58,19 @@ static void update_player_gun(
     entity_t *gun_entity = get_mapped_entity(engine, "player_gun");
     player_t *player = get_mapped_entity(engine, "player")->data;
     const gun_t *current_gun = NULL;
-    sprite_sheet_animation_t *atlas = get_mapped_feature(gun_entity, TILED_SPRITE)->data;
+    sprite_sheet_animation_t *atlas = get_mapped_feature(
+        gun_entity, TILED_SPRITE
+    )->data;
 
     player->inventory.current_gun += 1;
-    if (player->inventory.current_gun >= player->inventory.guns.length) {
+    if (player->inventory.current_gun >= player->inventory.guns.length)
         player->inventory.current_gun = 0;
-    }
-    current_gun = my_vec_get(&player->inventory.guns, player->inventory.current_gun);
+    current_gun = get_current_gun(player);
     *atlas = current_gun->sprite_sheet;
     atlas->transition = (transition_t) {0};
-    sfSprite_setTexture(
-        gun_entity->element.sprite,
+    sfSprite_setTexture(gun_entity->element.sprite,
         GET(engine->asset_server.textures, current_gun->texture),
-        sfTrue
-    );
+        sfTrue);
     sfSprite_setPosition(gun_entity->element.sprite, current_gun->pos);
     sfSprite_setScale(gun_entity->element.sprite, current_gun->scale);
     set_sprite_layout(gun_entity->element.sprite, &atlas->layout, 0);
@@ -85,15 +81,13 @@ entity_t *create_player_view_entity(
     scene_t *scene
 )
 {
-    sprite_sheet_animation_t sheet = {
-        .transition = {0},
+    sprite_sheet_animation_t sheet = { .transition = {0},
         .layout = {
-            .size = {.x = 1550, .y = 1550},
+            .size = VECF(1550, 1550),
             .cols = 5,
             .rows = 1,
             .padding = {0}
-        },
-        .index = 0
+        }, .index = 0
     };
     entity_t *entity = FACTORY(engine, scene,
         factory_sprite("gun"),

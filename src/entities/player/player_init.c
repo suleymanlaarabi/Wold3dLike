@@ -32,8 +32,8 @@ static void init_player_inventory(player_inventory_t *inventory)
     *inventory = (player_inventory_t) {
         .ammo = 0,
         .life = 3,
-        .light = 13.f,
-        .light_enabled = 0,
+        .light = 1.f,
+        .light_enabled = 1,
         .current_gun = 0
     };
     my_vec_init(&inventory->guns, sizeof(gun_t), 10);

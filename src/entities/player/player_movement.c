@@ -17,27 +17,24 @@
 static sfVector2f compute_pos(
     sfVector2f next,
     sfVector2f direction,
-    float speed,
     float angle
 )
 {
     if (sfKeyboard_isKeyPressed(sfKeyZ)) {
         next.x += direction.x;
         next.y += direction.y;
-    }
-    if (sfKeyboard_isKeyPressed(sfKeyS)) {
+    } else if (sfKeyboard_isKeyPressed(sfKeyS)) {
         next.x -= direction.x;
         next.y -= direction.y;
     }
     if (sfKeyboard_isKeyPressed(sfKeyQ)) {
         direction = direction_from_rad_angle(RAD(angle + 90));
-        next.x -= direction.x * speed;
-        next.y -= direction.y * speed;
-    }
-    if (sfKeyboard_isKeyPressed(sfKeyD)) {
+        next.x -= direction.x;
+        next.y -= direction.y;
+    } else if (sfKeyboard_isKeyPressed(sfKeyD)) {
         direction = direction_from_rad_angle(RAD(angle - 90));
-        next.x -= direction.x * speed;
-        next.y -= direction.y * speed;
+        next.x -= direction.x;
+        next.y -= direction.y;
     }
     return next;
 }
@@ -49,18 +46,13 @@ void update_player_position(
 )
 {
     float speed = MOVE_SPEED * engine->delta_time;
-    sfVector2f direction = {
-        cos(player->renderer.camera.angle) * speed,
-        sin(player->renderer.camera.angle) * speed
-    };
     sfVector2f next = compute_pos(
         player->renderer.camera.pos,
-        direction,
-        speed,
+        VECF(player->dir.x * speed, player->dir.y * speed),
         player->renderer.camera.angle
     );
 
-    if (!is_wall(map, next.x / TILE_SIZE, next.y / TILE_SIZE)) {
+    if (map->map[(uint) next.y / TS][(uint) next.x / TS].type == NONE) {
         player->renderer.camera.pos.x = next.x;
         player->renderer.camera.pos.y = next.y;
     }

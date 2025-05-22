@@ -18,7 +18,20 @@
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Mutex.h>
 #include <SFML/System/Types.h>
+#include <SFML/System/Vector2.h>
 #include <stdio.h>
+
+static void setup_new_obj(
+    my_vec_t *players,
+    sfVector2f pos,
+    sfSprite *spr
+)
+{
+    wolf_obj_t *obj = my_vec_emplace(players);
+
+    obj->pos = pos;
+    obj->spr = spr;
+}
 
 static void update_online_player(engine_t *engine, entity_t *entity)
 {
@@ -37,9 +50,7 @@ static void update_online_player(engine_t *engine, entity_t *entity)
     for (uint i = 0; i < clients->list.length; i++) {
         if (i == clients->id || array[i].id == clients->id)
             continue;
-        wolf_obj_t *obj = my_vec_emplace(&player->players);
-        obj->pos = array[i].pos;
-        obj->spr = entity->data;
+        setup_new_obj(&player->players, array[i].pos, entity->data);
     }
     sfMutex_unlock(clients->mtx);
 }

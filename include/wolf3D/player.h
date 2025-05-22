@@ -13,15 +13,17 @@
     #include "vec.h"
     #include <SFML/System.h>
     #include <SFML/Graphics.h>
-#include <SFML/System/Vector2.h>
-
     #define WINDOW_WIDTH 1920.f
     #define WINDOW_HEIGHT 1080.f
     #define WINDOW_WIDTH_DIV_2 960.f
+    #define WWD2 960.f
     #define WINDOW_WIDTH_DIV_4 480.f
     #define WINDOW_WIDTH_DIV_2_ADD_2 1440.f
+    #define WWD2_64 61440
     #define FOV 1.0471975511965976
     #define FOV_DIV_2 0.5235987755982988
+    #define NEG_FOV_DIV_2_COS 0.999958244
+    #define NEG_FOV_DIV_2_SIN -0.009138395397
     #define TAN_FOV_D2 0.5773502691896257
     #define WINDOWD2TAN 3325.537551628214
     #define MOVE_SPEED 270.0f
@@ -33,8 +35,9 @@
     #define WINDOW_WIDTH_DIV_2_ADD_2 1440.f
 
     #define WINDOW_HEIGHT_DIV_2 540.f
+    #define WINDOW_HEIGHT_DIV_2_WALL 640.f
 
-    #define NUM_RAYS WINDOW_WIDTH
+    #define NUM_RAYS 1910
     #define SPEED 7.
     #define AMPL 10.
     #define TILE_SIZE_MUL_WIDTH_DIV_2 57600
@@ -78,13 +81,6 @@ void cast_player_rays(
 
 void init_precalculated_rays(void);
 
-void render_wall_column(
-    player_t *player,
-    raycast_result_t result,
-    float wall_height,
-    int column
-);
-
 void draw_objs(
     engine_t *engine,
     player_t *player,
@@ -117,4 +113,84 @@ player_t *init_player(engine_t *engine);
 void load_guns(
     my_vec_t *guns
 );
+const gun_t *get_current_gun(player_t *player);
+const gun_t *get_current_gun_from_engine(engine_t *engine);
+
+
+static inline sfColor get_base_color(
+    raycast_result_t result,
+    int light_on
+)
+{
+    if (!light_on)
+        return result.is_side_left
+            ? (sfColor){0, 0, 0, 255}
+            : (sfColor){5, 5, 5, 255};
+    return result.is_side_left
+        ? (sfColor){220, 220, 220, 255}
+        : (sfColor){255, 255, 255, 255};
+}
+
+static inline sfColor apply_light_attenuation(
+    sfColor color,
+    int column,
+    float factor
+)
+{
+    float dist = fabsf((float) column - (WINDOW_WIDTH_DIV_2));
+    float norm = dist / (WINDOW_WIDTH_DIV_2);
+    float attenuation = 1.0f - factor * (norm * norm);
+
+    if (attenuation < 0.0f)
+        attenuation = 0.0f;
+    color.r = (sfUint8)(color.r * attenuation);
+    color.g = (sfUint8)(color.g * attenuation);
+    color.b = (sfUint8)(color.b * attenuation);
+    return color;
+}
+
+static inline void draw_col(
+    sfSprite *spr,
+    float wall_height,
+    wall_renderer_t *rdr,
+    int column
+)
+{
+    sfSprite_setScale(spr, VECF(1, wall_height / 64.0f));
+    sfSprite_setTextureRect(spr, rdr->rect);
+    sfSprite_setPosition(spr,
+        VECF(
+            column,
+            WINDOW_HEIGHT_DIV_2 - (wall_height * 0.5f) - rdr->top
+        )
+    );
+    sfRenderWindow_drawSprite(rdr->window, spr, NULL);
+}
+
+static inline void render_wall_column(
+    player_t *player,
+    raycast_result_t result,
+    float wall_height,
+    int column
+)
+{
+    wall_renderer_t *rdr = &player->renderer.wall_renderer;
+    sfSprite *spr = NULL;
+    sfColor baseColor;
+
+    if (!player->inventory.light_enabled)
+        return;
+    baseColor = apply_light_attenuation(
+        get_base_color(result, player->inventory.light_enabled),
+        column, player->inventory.light
+    );
+    if (baseColor.r < 3)
+        return;
+    spr = ((sfSprite **) rdr->assets->data)[result.map_value.type - 1];
+    sfSprite_setColor(spr, baseColor);
+    rdr->rect.left = result.wallx;
+    draw_col(spr, wall_height, rdr, column);
+}
+
+
 #endif

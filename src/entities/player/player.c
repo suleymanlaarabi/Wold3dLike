@@ -13,8 +13,11 @@
 #include "factory_map.h"
 #include "factory_entity_data.h"
 #include "map.h"
+#include "obj.h"
 #include "renderer.h"
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/Sprite.h>
+#include <SFML/Graphics/Types.h>
 #include <math.h>
 #include "vec.h"
 #include <stdio.h>
@@ -34,14 +37,19 @@ static void update_player(
     player->dir.x = cosf(player->renderer.camera.angle);
     player->dir.y = sinf(player->renderer.camera.angle);
     player->renderer.wall_renderer.top = player->renderer.camera.angle_y + top;
-    draw_floor_and_ceiling(&player->renderer.wall_renderer);
     cast_player_rays(engine, map, player);
 }
 
 static void free_player(player_t *player)
 {
+    wolf_obj_t *array = player->objs.data;
+
+    for (uint i = 0; i < player->objs.length; i++) {
+        sfSprite_destroy(array[i].spr);
+    }
     my_vec_free(&player->objs);
     my_vec_free(&player->players);
+    my_vec_free(&player->inventory.guns);
     sfSprite_destroy(player->renderer.wall_renderer.spr);
     sfRectangleShape_destroy(player->renderer.wall_renderer.wall);
     free(player);
