@@ -34,15 +34,22 @@ static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
     return entity;
 }
 
-void game(engine_t *engine, scene_t *new)
+void spaw_prebuild_entities(
+    engine_t *engine,
+    scene_t *new,
+    player_inventory_t *inventory
+)
 {
-    entity_t *pentity = create_player_entity(engine, new);
-
     create_player_view_entity(engine, new);
     create_minimap(engine, new);
     create_player_ammo_entity(new, engine);
-    player_life_entity(new, engine, &((player_t *) pentity->data)->inventory);
-    add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
+    player_life_entity(new, engine, inventory);
+    add_map_xy_entity(engine, new);
+    obj_from_sprite_player(engine, "heart", VECF(110, 110));
+}
+
+static void spawn_ui(engine_t *engine, scene_t *new)
+{
     SPAWN(engine, new,
         (
             factory_sprite("QuitButton"),
@@ -55,6 +62,16 @@ void game(engine_t *engine, scene_t *new)
             factory_position(WINDOW_WIDTH_DIV_2, WINDOW_HEIGHT_DIV_2, 1)
         )
     );
-    add_map_xy_entity(engine, new);
-    obj_from_sprite_player(engine, "heart", VECF(110, 110));
+}
+
+void game(engine_t *engine, scene_t *new)
+{
+    entity_t *pentity = create_player_entity(engine, new);
+
+    spaw_prebuild_entities(
+        engine, new,
+        &((player_t *) pentity->data)->inventory
+    );
+    add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
+    spawn_ui(engine, new);
 }

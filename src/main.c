@@ -7,7 +7,7 @@
 
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
-#include <SFML/System/Thread.h>
+#include <SFML/System.h>
 #include <stddef.h>
 #include "engine.h"
 #include "scene.h"
@@ -34,9 +34,8 @@ int main(int argc, char **argv)
     threads = launch_network_threads(engine, app);
     run_engine(engine);
     sfThread_terminate(threads.client);
-    if (app.is_server) {
+    if (app.is_server)
         sfThread_terminate(threads.server);
-    }
     clear_threads(&threads);
     return 0;
 }

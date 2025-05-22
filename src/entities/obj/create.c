@@ -39,7 +39,8 @@ wolf_obj_t *obj_from_sprite_player(
     player_t *player = get_mapped_entity(engine, "player")->data;
     wolf_obj_t *obj = my_vec_emplace(&player->objs);
 
-    sfSprite_setTexture(spr, GET(engine->asset_server.textures, texture), sfTrue);
+    sfSprite_setTexture(spr,
+        GET(engine->asset_server.textures, texture), sfTrue);
     *obj = (wolf_obj_t) {
         .pos = pos,
         .entity = NULL,
