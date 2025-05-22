@@ -10,16 +10,38 @@
 #include "factory.h"
 #include "factory_map.h"
 #include "factory_entity_data.h"
-#include "map.h"
+#include "edit_map.h"
 #include "scene.h"
 #include "scene_utils.h"
 #include "vec.h"
-#include <SFML/Graphics/RectangleShape.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Text.h>
+#include <SFML/Graphics.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
-#include <stdlib.h>
+#include <stdio.h>
+
+static void place_map_box(
+    sfText *txt,
+    const char *name,
+    sfRectangleShape *shape,
+    sfVector2f pos
+)
+{
+    sfText_setString(txt, name);
+    sfRectangleShape_setSize(shape, VECF(350, 70));
+    sfRectangleShape_setFillColor(shape, sfWhite);
+    sfRectangleShape_setPosition(shape, pos);
+    sfText_setPosition(txt, VECF(110, pos.y + 10));
+}
+
+static void place_confirm_box(
+    sfRectangleShape *shape,
+    float y
+)
+{
+    sfRectangleShape_setSize(shape, VECF(50, 50));
+    sfRectangleShape_setPosition(shape, VECF(370, y));
+    sfRectangleShape_setFillColor(shape, sfBlack);
+}
 
 void draw_maps(engine_t *engine)
 {
@@ -29,34 +51,18 @@ void draw_maps(engine_t *engine)
     map_file_t *array = maps->data;
     sfVector2f pos = VECF_SPLAT(100);
 
-    sfRectangleShape_setSize(shape, VECF(350, 70));
-    sfRectangleShape_setFillColor(shape, sfWhite);
     sfText_setColor(txt, sfBlack);
     sfText_setFont(txt, GET_FONT(engine, arial));
     for (uint i = 0; i < maps->length; i++) {
-        sfText_setString(txt, array[i].name);
-        sfRectangleShape_setPosition(shape, pos);
-        sfText_setPosition(txt, VECF(110, pos.y + 10));
+        place_map_box(txt, array[i].name, shape, pos);
         sfRenderWindow_drawRectangleShape(engine->window, shape, NULL);
         sfRenderWindow_drawText(engine->window, txt, NULL);
+        place_confirm_box(shape, pos.y);
+        sfRenderWindow_drawRectangleShape(engine->window, shape, NULL);
         pos.y += 95;
     }
     sfRectangleShape_destroy(shape);
     sfText_destroy(txt);
-}
-
-static void free_list_maps(my_vec_t *maps)
-{
-    map_file_t *array = maps->data;
-
-    for (uint i = 0; i < maps->length; i++) {
-        if (array[i].map->name)
-            free(array[i].map->name);
-        if (array[i].name)
-            free(array[i].name);
-        free_wolf_map(array[i].map);
-    }
-    my_vec_free_allocated(maps);
 }
 
 void maps(engine_t *engine, scene_t *new)

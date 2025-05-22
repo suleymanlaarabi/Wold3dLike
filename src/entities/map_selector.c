@@ -11,6 +11,7 @@
 #include "factory_map.h"
 #include "map.h"
 #include "my.h"
+#include "player.h"
 #include "vec.h"
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
