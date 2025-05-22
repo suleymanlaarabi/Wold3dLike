@@ -13,4 +13,5 @@ void create_sounds(engine_t *engine)
     ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
     ADD_SOUND(engine, menu_music, "./assets/sounds/music_menu");
     ADD_SOUND(engine, game_music, "./assets/sounds/game_music.mp3");
+    ADD_SOUND(engine, game_over_music, "./assets/sounds/game_over.mp3");
 }
