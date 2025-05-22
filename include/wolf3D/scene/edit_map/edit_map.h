@@ -82,4 +82,7 @@ entity_t *add_map_selector(
     engine_t *engine
 );
 
+void free_all_maps(map_file_t *array, uint len);
+void free_list_maps(my_vec_t *maps);
+
 #endif

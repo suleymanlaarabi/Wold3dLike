@@ -11,6 +11,10 @@
     #include <sys/types.h>
     #include <stdbool.h>
     #define TILE_SIZE 64
+    #define TS 64
+    #define INV_TILE_SIZE 0.015625
+    #define ITS 0.015625
+
     #define MINIMAP_SIZE 256
     #define MINIMAP_POS_X 1665
     #define MINIMAP_POS_Y 0

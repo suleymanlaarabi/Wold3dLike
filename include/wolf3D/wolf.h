@@ -8,7 +8,6 @@
 #ifndef __WOLF_APP_H_
     #define __WOLF_APP_H_
     #include "engine.h"
-#include <SFML/System/Types.h>
     #include <stdbool.h>
 
 typedef struct {

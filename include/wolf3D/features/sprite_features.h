@@ -41,6 +41,6 @@ void set_sprite_sheet_animation_layout(
 );
 void set_entity_transition(
     entity_t *entity,
-    transition_t *transition
+    const transition_t *transition
 );
 #endif
