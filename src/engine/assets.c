@@ -6,6 +6,8 @@
 */
 
 #include "assets.h"
+#include <SFML/Audio/Music.h>
+#include <SFML/Audio/Types.h>
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
 #include <stdio.h>
@@ -56,11 +58,16 @@ static void free_entry(asset_entry_t *entry)
     free(entry);
 }
 
+static void destroy_sound(sfMusic *music)
+{
+    sfMusic_stop(music);
+    sfMusic_destroy(music);
+}
+
 void free_asset_server(asset_server_t *server)
 {
     clear_hashtable_custom(server->assets, (void (*)(void *)) free_entry);
-    clear_hashtable_custom(server->textures,
-        (void (*)(void *)) sfTexture_destroy);
+    clear_hashtable_custom(server->textures, (void (*)(void *)) sfTexture_destroy);
     clear_hashtable_custom(server->fonts, (void (*)(void *)) sfFont_destroy);
-    clear_hashtable_custom(server->sounds, (void (*)(void *)) sfMusic_destroy);
+    clear_hashtable_custom(server->sounds, (void (*)(void *)) destroy_sound);
 }

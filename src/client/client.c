@@ -13,10 +13,12 @@
 #include <SFML/Network.h>
 #include <SFML/Network/Types.h>
 #include <SFML/System.h>
+#include <SFML/System/Mutex.h>
 #include <stdio.h>
 
 static void free_client(protected_list_t *clients)
 {
+    sfMutex_destroy(clients->mtx);
     sfTcpSocket_destroy(clients->socket);
 }
 
@@ -28,12 +30,15 @@ static int handle_error(
 )
 {
     if (!init_client(client)) {
+        sfMutex_destroy(clients->mtx);
         puts("unable to connect with th server");
         return 1;
     }
     push_asset(&engine->asset_server, "clients", clients, free_client);
-    if (receive_id(client->socket, &cp->id) != 0)
+    if (receive_id(client->socket, &cp->id) != 0) {
+        free_client(clients);
         return 1;
+    }
     return 0;
 }
 

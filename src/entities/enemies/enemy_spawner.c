@@ -84,5 +84,6 @@ entity_t *add_enemy_spawner(
     );
 
     spawner = entity->data;
+    entity->free_func = free;
     return entity;
 }
