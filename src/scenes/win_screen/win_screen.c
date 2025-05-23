@@ -5,10 +5,12 @@
 ** win_screen
 */
 
+#include "enemy.h"
 #include "engine.h"
 #include "factory.h"
 #include "factory_bouncing.h"
 #include "factory_click.h"
+#include "player.h"
 #include "prefab.h"
 #include "scene_utils.h"
 #include "settings.h"
@@ -23,15 +25,25 @@ static void win_screen_start(engine_t *engine)
     sfMusic_play(GET_SOUND(engine, win_music));
 }
 
-static void stop_music_exit(engine_t *engine)
+static void exit_win_screen(engine_t *engine)
 {
+    player_t *player = fetch_player(engine);
+    player_state_t *state = get_asset(engine, "state");
+    my_vec_t *enemies = fetch_enemies(engine);
+
     sfMusic_stop(GET_SOUND(engine, win_music));
+    player->inventory.life = 5;
+    enemies->length = 0;
+    state->score = 0;
+    if (state->score > state->best_score) {
+        state->best_score = state->score;
+    }
 }
 
 void win_screen(engine_t *engine, scene_t *new)
 {
     new->start = (void *)win_screen_start;
-    new->exit = (void *)stop_music_exit;
+    new->exit = (void *)exit_win_screen;
     FACTORY(engine, new,
         sprite_prefab(960, 540, "win_game")
     );

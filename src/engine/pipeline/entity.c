@@ -7,7 +7,7 @@
 
 #include "engine.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
 #include <SFML/System.h>
 
 static void draw_entity(entity_t *entity, sfRenderWindow *window)

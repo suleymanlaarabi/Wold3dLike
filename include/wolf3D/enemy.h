@@ -40,15 +40,17 @@ void add_enemy(
 );
 
 typedef struct {
+    int *spawner_num;
     enemy_create_t enemy;
     float duration;
     float elapsed_time;
+    uint count;
 } enemy_spawner_t;
 
 static const enemy_create_t enemy1 = {
     .enemy = {
-        .zone = TILE_SIZE * 4,
-        .zone_move = TILE_SIZE * 9,
+        .zone = TILE_SIZE * 6,
+        .zone_move = TILE_SIZE * 15,
         .dammage = 1,
         .life = 10,
         .speed = 75,
@@ -96,4 +98,6 @@ entity_t *add_enemy_spawner(
     scene_t *scene,
     enemy_spawner_t *spawner
 );
+void spawn_enemy_spawner(engine_t *engine, scene_t *new);
+
 #endif

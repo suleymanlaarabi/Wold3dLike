@@ -11,6 +11,7 @@
 #include <string.h>
 #include <SFML/Graphics.h>
 #include <SFML/Window.h>
+#include <time.h>
 #include "assets.h"
 #include "hashtable.h"
 #include "engine.h"
@@ -51,6 +52,7 @@ engine_t *create_engine(char *title, char *icon_path)
     static sfContextSettings settings = {0};
     engine_t *engine = malloc(sizeof(engine_t));
 
+    srand(time(NULL));
     engine->sub_scene = NULL;
     load_engine_cursors(engine);
     engine->current_scene = NULL;

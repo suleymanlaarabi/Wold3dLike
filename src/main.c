@@ -25,7 +25,7 @@ static void build_scenes(engine_t *engine)
     BUILD_SCENE(engine, settings);
     BUILD_SCENE(engine, game_over);
     BUILD_SCENE(engine, win_screen);
-    SET_SCENE(engine, win_screen);
+    SET_SCENE(engine, menu);
 }
 
 int main(int argc, char **argv)
