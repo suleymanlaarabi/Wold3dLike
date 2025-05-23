@@ -129,9 +129,6 @@ void spawn_enemy_spawner(engine_t *engine, scene_t *new)
     spawner1.enemy.pos = VECF_SPLAT(400);
     spawner1.duration = 7;
     add_enemy_spawner(engine, new, &spawner1);
-    spawner1.enemy.pos = VECF_SPLAT(600);
-    spawner1.duration = 4;
-    add_enemy_spawner(engine, new, &spawner1);
 }
 
 void game(engine_t *engine, scene_t *new)
