@@ -11,6 +11,8 @@
 #include "vec.h"
 #include "obj.h"
 #include "features/ui_features.h"
+#include <SFML/Graphics/Sprite.h>
+#include <SFML/Graphics/Types.h>
 #include <sys/types.h>
 #include <time.h>
 #include "commands.h"
@@ -29,25 +31,38 @@ int retreive_obj_from_id(my_vec_t *objs, uint id)
     return false;
 }
 
+void destroy_enemy(
+    engine_t *engine,
+    my_vec_t *enemies,
+    void *id,
+    entity_t *entity
+)
+{
+    command_t cmd;
+    int idx = retreive_obj_from_id(enemies, (uint) ((ulong) id));
+
+    if (idx == -1)
+        return;
+    cmd = destroy_entity_command(
+        my_vec_index(&engine->current_scene->entities, entity)
+    );
+    sfSprite_destroy(((wolf_obj_t *) my_vec_get(enemies, idx))->spr);
+    my_vec_remove_fast(enemies, idx);
+    my_vec_push(&engine->commands_pool, &cmd);
+}
+
 static void enemy_hit(engine_t *engine, entity_t *entity, void *id)
 {
     player_state_t *state = get_asset(engine, "state");
     enemy_t *data = entity->data;
     my_vec_t *enemies = fetch_enemies(engine);
-    int obj = -1;
     const gun_t *gun = get_current_gun(fetch_player(engine));
-    command_t cmd = destroy_entity_command(
-        my_vec_index(&engine->current_scene->entities, entity));
 
     data->life -= gun->dammmage;
     if (data->life > 0)
         return;
     state->score += 1;
-    obj = retreive_obj_from_id(enemies, (uint) ((ulong) id));
-    if (obj != -1) {
-        my_vec_remove_fast(enemies, obj);
-        my_vec_push(&engine->commands_pool, &cmd);
-    }
+    destroy_enemy(engine, enemies, id, entity);
 }
 
 void add_enemy(
@@ -61,7 +76,8 @@ void add_enemy(
     entity_t *entity = create_entity(my_vec_emplace(&scene->entities), NULL);
     wolf_obj_t *obj = my_vec_emplace(list);
 
-    obj->id = ++id;
+    id += 1;
+    obj->id = id;
     obj->entity = entity;
     entity->element.sprite = sfSprite_create();
     entity->type = ENTITY_NONE;
@@ -69,8 +85,7 @@ void add_enemy(
     entity->free_func = free;
     ((enemy_t *) entity->data)->obj = obj;
     sfSprite_setTexture(entity->element.sprite,
-        GET(engine->asset_server.textures, creator->texture),
-        sfTrue);
+        GET(engine->asset_server.textures, creator->texture), sfTrue);
     add_clickable(entity, (void *) enemy_hit, (void *) (ulong) obj->id);
     obj->spr = entity->element.sprite;
     obj->pos = creator->pos;
