@@ -116,14 +116,21 @@ static void toggle_sub_settings(engine_t *engine)
     }
 }
 
-static void spawn_enemy_spawner(engine_t *engine, scene_t *new)
+void spawn_enemy_spawner(engine_t *engine, scene_t *new)
 {
     enemy_spawner_t spawner1 = {
         .duration = 5,
         .elapsed_time = 5,
-        .enemy = enemy1
+        .enemy = enemy1,
+        .count = 80
     };
 
+    add_enemy_spawner(engine, new, &spawner1);
+    spawner1.enemy.pos = VECF_SPLAT(400);
+    spawner1.duration = 7;
+    add_enemy_spawner(engine, new, &spawner1);
+    spawner1.enemy.pos = VECF_SPLAT(600);
+    spawner1.duration = 4;
     add_enemy_spawner(engine, new, &spawner1);
 }
 

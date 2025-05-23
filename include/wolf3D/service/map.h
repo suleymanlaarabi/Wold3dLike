@@ -27,8 +27,6 @@ typedef enum {
     MAP_EL_LEN
 } map_el_type_t;
 
-typedef void (*interaction_func_t)(engine_t *);
-
 typedef struct {
     map_el_type_t type;
 } map_el_t;
@@ -40,6 +38,8 @@ typedef struct {
     map_el_t **map;
 } wolf_map_t;
 
+typedef void (*interaction_func_t)(engine_t *);
+
 wolf_map_t *read_map(const char *filename);
 bool save_map(const char *path, wolf_map_t *map);
 void free_wolf_map(wolf_map_t *map);
@@ -47,5 +47,23 @@ void fill_map_border(wolf_map_t *map);
 wolf_map_t *default_map(void);
 bool is_wall(wolf_map_t *map, int x, int y);
 void clear_wolf_map(wolf_map_t *map);
+wolf_map_t *alloc_map(uint size, const char *name);
+wolf_map_t *generate_map_random(uint size);
+void place_house(
+    wolf_map_t *map,
+    sfVector2i pos,
+    sfVector2i size
+);
+int can_place_house(
+    wolf_map_t *map,
+    sfVector2i pos,
+    sfVector2i size
+);
+void generate_houses(wolf_map_t *map);
+void create_paths(wolf_map_t *map);
+void add_wall_extensions(wolf_map_t *map, uint size, uint i, uint j);
+void generate_walls_and_doors(wolf_map_t *map, uint size);
+void place_door(wolf_map_t *map, uint size);
+void place_door_rand(wolf_map_t *map, uint size);
 
 #endif

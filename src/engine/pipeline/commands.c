@@ -17,4 +17,5 @@ void process_commands(
     for (uint i = 0; i < len; i++) {
         commands[i].func(engine, commands[i].data);
     }
+    engine->commands_pool.length = 0;
 }

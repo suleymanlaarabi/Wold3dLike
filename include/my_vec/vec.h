@@ -49,6 +49,7 @@ typedef my_vec_t string_t;
 void my_vec_push_all(my_vec_t *vec, ...);
 void my_vec_remove(my_vec_t *vec, size_t index);
 void my_vec_remove_fastp(my_vec_t *vec, void *p);
+uint my_vec_index(my_vec_t *vec, void *p);
 
 // STRING
 char *string_as_str(string_t *str);

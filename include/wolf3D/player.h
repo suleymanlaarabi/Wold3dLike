@@ -128,6 +128,7 @@ entity_t *add_state_display(
     engine_t *engine,
     scene_t *scene
 );
+void reset_game(engine_t *engine);
 
 static inline sfColor get_base_color(
     raycast_result_t result,
