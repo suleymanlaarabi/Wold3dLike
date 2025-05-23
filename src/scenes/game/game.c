@@ -45,7 +45,9 @@ static void game_start(engine_t *engine, NOUSED scene_t *new)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
     player_state_t *state = get_asset(engine, "state");
+    player_t *player = fetch_player(engine);
 
+    player->renderer.camera.pos = VECF_SPLAT(70);
     state->score = 0;
     sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
     sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
@@ -83,9 +85,13 @@ void spaw_prebuild_entities(
     add_map_xy_entity(engine, new);
     add_state_display(engine, new);
     obj_from_sprite_player(engine,
-        "heart", VECF(110, 110),
+        "heart", VECF(200, 200),
         health_interaction
     );
+    obj_from_sprite_player(engine,
+        "key", VECF(500, 250),
+        key_interaction
+    )->scale = 13.;
 }
 
 static void spawn_ui(engine_t *engine, scene_t *new)

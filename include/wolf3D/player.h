@@ -72,6 +72,7 @@ typedef struct {
     bool light_enabled;
     my_vec_t guns;
     uint current_gun;
+    bool has_key;
 } player_inventory_t;
 
 typedef struct {

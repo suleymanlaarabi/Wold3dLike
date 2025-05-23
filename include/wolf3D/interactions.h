@@ -12,5 +12,6 @@
 
 void door_interaction(engine_t *engine, sfVector2i pos);
 void health_interaction(engine_t *engine, wolf_obj_t *obj);
+void key_interaction(engine_t *engine, wolf_obj_t *obj);
 
 #endif
