@@ -49,9 +49,10 @@ static void update_online_player(engine_t *engine, entity_t *entity)
     my_vec_reserve(&player->players, clients->list.length);
     player->players.length = 0;
     array = clients->list.data;
-    printf("len: %ld\n", clients->list.length);
     for (uint i = 0; i < clients->list.length; i++) {
-        printf("pos: x: %f, y: %f\n", array[i].pos.x, array[i].pos.y);
+        if (array[i].id == clients->id)
+            continue;
+        printf("id: %d, pos: x: %f, y: %f\n", array[i].id, array[i].pos.x, array[i].pos.y);
         setup_new_obj(&player->players, array[i].pos, entity->data);
     }
     sfMutex_unlock(clients->mtx);

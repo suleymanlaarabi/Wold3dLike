@@ -31,6 +31,7 @@ void receive_and_print_players(sfTcpSocket *socket, protected_list_t *list)
 
     while (sfTcpSocket_receivePacket(socket, rp) == sfSocketDone) {
         len = sfPacket_readUint32(rp);
+        printf("len: %u\n", len);
         sfMutex_lock(list->mtx);
         my_vec_reserve(&list->list, list->list.length);
         list->list.length = len;
