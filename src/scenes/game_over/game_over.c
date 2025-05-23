@@ -21,6 +21,7 @@ static void game_over_start(engine_t *engine)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
 
+    sfMusic_stop(GET_SOUND(engine, game_music));
     sfMusic_setVolume(GET_SOUND(engine, game_over_music), set->music_volume);
     sfMusic_play(GET_SOUND(engine, game_over_music));
 }

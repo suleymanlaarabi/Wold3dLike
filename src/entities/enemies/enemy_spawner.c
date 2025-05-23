@@ -14,7 +14,7 @@
 
 void handle_no_enemies_and_spawners(engine_t *engine)
 {
-    SET_SCENE(engine, menu);
+    SET_SCENE(engine, win_screen);
     reset_game(engine);
 }
 
