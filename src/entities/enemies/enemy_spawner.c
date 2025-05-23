@@ -47,7 +47,6 @@ static void handle_spawner_decrement(
 {
     spawner->count -= 1;
     if (spawner->count <= 0) {
-        (*spawner->spawner_num) -= 1;
         my_vec_remove_fastp(&engine->current_scene->entities, entity);
     }
 }
@@ -57,10 +56,11 @@ static void process_enemy_spawner(
     entity_t *entity
 )
 {
+    player_state_t *state = get_asset(engine, "state");
     enemy_spawner_t *spawner = entity->data;
     my_vec_t *enemies = fetch_enemies(engine);
 
-    if (enemies->length <= 0 && (*spawner->spawner_num) <= 0) {
+    if (state->score >= 10) {
         handle_no_enemies_and_spawners(engine);
     }
     if (handle_spawner_count_zero(engine, entity, spawner))
@@ -78,14 +78,11 @@ entity_t *add_enemy_spawner(
     enemy_spawner_t *spawner
 )
 {
-    static int count = 0;
     entity_t *entity = FACTORY(engine, scene,
         factory_update(process_enemy_spawner),
         factory_entity_data(ALLOC_STRUCT(*spawner))
     );
 
     spawner = entity->data;
-    spawner->spawner_num = &count;
-    count += 1;
     return entity;
 }

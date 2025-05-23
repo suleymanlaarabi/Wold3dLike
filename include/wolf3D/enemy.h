@@ -40,7 +40,6 @@ void add_enemy(
 );
 
 typedef struct {
-    int *spawner_num;
     enemy_create_t enemy;
     float duration;
     float elapsed_time;
