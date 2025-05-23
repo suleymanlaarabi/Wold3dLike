@@ -24,8 +24,8 @@ bool init_server(server_t *server)
     if (!selector || !listener)
         return false;
     sfSocketSelector_addTcpListener(selector, listener);
-    my_vec_init(&server->clients, sizeof(sfTcpSocket *), 10);
-    my_vec_init(&server->players, sizeof(client_player_t), 10);
+    my_vec_init(&server->clients, sizeof(sfTcpSocket *), 20);
+    my_vec_init(&server->players, sizeof(client_player_t), 20);
     server->listener = listener;
     server->selector = selector;
     return true;

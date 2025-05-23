@@ -52,7 +52,6 @@ static void update_online_player(engine_t *engine, entity_t *entity)
     for (uint i = 0; i < clients->list.length; i++) {
         if (array[i].id == clients->id)
             continue;
-        printf("id: %d, pos: x: %f, y: %f\n", array[i].id, array[i].pos.x, array[i].pos.y);
         setup_new_obj(&player->players, array[i].pos, entity->data);
     }
     sfMutex_unlock(clients->mtx);

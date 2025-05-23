@@ -38,6 +38,7 @@ typedef struct {
     float dist;
     int wallx;
     map_el_t map_value;
+    sfVector2i pos;
 } raycast_result_t;
 
 float cast_single_ray(wolf_map_t *map, raycast_t ray);
@@ -126,7 +127,8 @@ static inline void cast_ray(
         .is_side_left = side,
         .dist = dist,
         .wallx = hit_x * TS,
-        .map_value = el
+        .map_value = el,
+        .pos = s.map
     };
 }
 

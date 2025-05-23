@@ -26,9 +26,10 @@ typedef struct wolf_obj_s {
     sfVector2f ts;
     sfSprite *spr;
     float dist;
-    entity_t *entity;
+    int entity;
     float scale;
     bool enabled;
+    obj_update_t interaction_func;
 } wolf_obj_t;
 
 typedef struct {
@@ -50,10 +51,11 @@ void process_entity(
 wolf_obj_t *obj_from_sprite_player(
     engine_t *engine,
     char *texture,
-    sfVector2f pos
+    sfVector2f pos,
+    obj_update_t interaction
 );
-
 void free_enemies(my_vec_t *obj);
 void free_enemies_alloc(my_vec_t *obj);
+int retreive_obj_from_id(my_vec_t *objs, uint id);
 
 #endif

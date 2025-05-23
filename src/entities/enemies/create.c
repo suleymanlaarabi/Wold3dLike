@@ -18,19 +18,6 @@
 #include "commands.h"
 #include "player.h"
 
-int retreive_obj_from_id(my_vec_t *objs, uint id)
-{
-    int len = (int) objs->length;
-    wolf_obj_t *array = objs->data;
-
-    for (int i = 0; i < len; i++) {
-        if (array[i].id == (uint)((ulong) id)) {
-            return i;
-        }
-    }
-    return false;
-}
-
 void destroy_enemy(
     engine_t *engine,
     my_vec_t *enemies,
@@ -41,7 +28,7 @@ void destroy_enemy(
     command_t cmd;
     int idx = retreive_obj_from_id(enemies, (uint) ((ulong) id));
 
-    if (idx == -1)
+    if (idx == -1 || ((uint) idx) >= enemies->length)
         return;
     cmd = destroy_entity_command(
         my_vec_index(&engine->current_scene->entities, entity)
@@ -77,8 +64,6 @@ void add_enemy(
     wolf_obj_t *obj = my_vec_emplace(list);
 
     id += 1;
-    obj->id = id;
-    obj->entity = entity;
     entity->element.sprite = sfSprite_create();
     entity->type = ENTITY_NONE;
     entity->data = ALLOC_STRUCT(creator->enemy);
@@ -86,10 +71,12 @@ void add_enemy(
     ((enemy_t *) entity->data)->obj = obj;
     sfSprite_setTexture(entity->element.sprite,
         GET(engine->asset_server.textures, creator->texture), sfTrue);
-    add_clickable(entity, (void *) enemy_hit, (void *) (ulong) obj->id);
-    obj->spr = entity->element.sprite;
-    obj->pos = creator->pos;
-    obj->scale = 8;
-    obj->y = -400;
+    add_clickable(entity, (void *) enemy_hit, (void *) (ulong) id);
+    *obj = (wolf_obj_t) { .spr = entity->element.sprite,
+        .pos = creator->pos,
+        .scale = 8, .y = -400, .id = id,
+        .entity = my_vec_index(&scene->entities, entity),
+        .interaction_func = NULL,
+    };
     add_tiled_animation_feature(entity, &creator->animation);
 }

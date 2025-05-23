@@ -38,7 +38,7 @@ typedef struct {
     map_el_t **map;
 } wolf_map_t;
 
-typedef void (*interaction_func_t)(engine_t *);
+typedef void (*interaction_func_t)(engine_t *, sfVector2i pos);
 
 wolf_map_t *read_map(const char *filename);
 bool save_map(const char *path, wolf_map_t *map);

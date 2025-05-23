@@ -98,5 +98,10 @@ entity_t *add_enemy_spawner(
     enemy_spawner_t *spawner
 );
 void spawn_enemy_spawner(engine_t *engine, scene_t *new);
-
+void destroy_enemy(
+    engine_t *engine,
+    my_vec_t *enemies,
+    void *id,
+    entity_t *entity
+);
 #endif

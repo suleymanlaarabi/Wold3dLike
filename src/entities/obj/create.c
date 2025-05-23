@@ -34,7 +34,8 @@ wolf_obj_t *create_obj(
 wolf_obj_t *obj_from_sprite_player(
     engine_t *engine,
     char *texture,
-    sfVector2f pos
+    sfVector2f pos,
+    obj_update_t interaction
 )
 {
     sfSprite *spr = sfSprite_create();
@@ -45,10 +46,11 @@ wolf_obj_t *obj_from_sprite_player(
         GET(engine->asset_server.textures, texture), sfTrue);
     *obj = (wolf_obj_t) {
         .pos = pos,
-        .entity = NULL,
+        .entity = -1,
         .spr = spr,
         .scale = 3,
-        .y = 0
+        .y = 0,
+        .interaction_func = interaction
     };
     return obj;
 }

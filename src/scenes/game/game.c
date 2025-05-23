@@ -19,6 +19,7 @@
 #include "factory_sprite.h"
 #include "factory_hover.h"
 #include "factory_click.h"
+#include "interactions.h"
 #include "settings.h"
 #include "vec.h"
 #include "music.h"
@@ -78,7 +79,8 @@ void spaw_prebuild_entities(
     player_life_entity(new, engine, inventory);
     add_map_xy_entity(engine, new);
     add_state_display(engine, new);
-    //obj_from_sprite_player(engine, "heart", VECF(110, 110));
+    obj_from_sprite_player(engine,
+        "heart", VECF(110, 110), health_interaction);
 }
 
 static void spawn_ui(engine_t *engine, scene_t *new)
@@ -109,7 +111,7 @@ static void toggle_sub_settings(engine_t *engine)
             engine->window
         );
     } else {
-        engine->sub_scene = GET(engine->scenes, "settings");
+        engine->sub_scene = GET(engine->scenes, "inventory");
         sfRenderWindow_setMouseCursorVisible(engine->window, sfTrue);
         sfRenderWindow_setMouseCursorGrabbed(engine->window, sfTrue);
         fetch_player(engine)->move_enabled = false;
@@ -145,6 +147,6 @@ void game(engine_t *engine, scene_t *new)
     add_enemy_manager(engine, new);
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     add_enemy(fetch_enemies(engine), new, &enemy1, engine);
-    //spawn_enemy_spawner(engine, new);
+    spawn_enemy_spawner(engine, new);
     add_event(new, sfKeyP, toggle_sub_settings, NULL);
 }
