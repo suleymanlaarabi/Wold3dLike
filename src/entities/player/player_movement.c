@@ -12,7 +12,7 @@
 #include "my_math.h"
 #include "settings.h"
 #include "vectors.h"
-#include <SFML/Window/Joystick.h>
+#include <SFML/Window.h>
 #include <math.h>
 
 static sfVector2f compute_pos(

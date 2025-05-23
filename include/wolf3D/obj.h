@@ -54,7 +54,7 @@ wolf_obj_t *obj_from_sprite_player(
     sfVector2f pos,
     obj_update_t interaction
 );
-void free_enemies(my_vec_t *obj);
+void free_objs(my_vec_t *obj);
 void free_enemies_alloc(my_vec_t *obj);
 int retreive_obj_from_id(my_vec_t *objs, uint id);
 

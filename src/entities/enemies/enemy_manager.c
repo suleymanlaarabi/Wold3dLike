@@ -13,9 +13,7 @@
 #include "factory_update.h"
 #include "factory_map.h"
 #include "vectors.h"
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
+#include <SFML/Graphics.h>
 
 static void handle_enemy_fire(
     enemy_t *data,

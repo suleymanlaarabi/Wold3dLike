@@ -9,8 +9,6 @@
 #include "player.h"
 #include "obj.h"
 #include "vec.h"
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
 #include <math.h>
 
 void init_world_renderer(

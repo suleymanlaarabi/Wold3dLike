@@ -9,8 +9,8 @@
     #define INCLUDED_SETTINGS_H
     #include "engine.h"
     #include "my.h"
-    #include <SFML/Graphics/Types.h>
-    #include <SFML/System/Vector2.h>
+    #include <SFML/Graphics.h>
+    #include <SFML/System.h>
     #include <stdbool.h>
     #define MAX_SIZE_WIDTH 3840.0
     #define MAX_SIZE_HEIGHT 2160.0

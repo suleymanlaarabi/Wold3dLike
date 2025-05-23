@@ -7,7 +7,7 @@
 
 #include "engine.h"
 #include "pipeline.h"
-#include <SFML/System/Thread.h>
+#include <SFML/System.h>
 
 static void update_prev_scene(
     engine_t *engine

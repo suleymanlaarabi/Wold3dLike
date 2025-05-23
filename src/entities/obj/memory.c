@@ -7,7 +7,7 @@
 
 #include "obj.h"
 
-void free_enemies(my_vec_t *obj)
+void free_objs(my_vec_t *obj)
 {
     wolf_obj_t *array = obj->data;
 

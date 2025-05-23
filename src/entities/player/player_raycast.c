@@ -11,10 +11,6 @@
 #include "player.h"
 #include "raycast.h"
 #include "enemy.h"
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/Keyboard.h>
 #include <math.h>
 #include "interactions.h"
 #include <stdio.h>

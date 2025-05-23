@@ -23,8 +23,8 @@
 #include "settings.h"
 #include "vec.h"
 #include "music.h"
-#include <SFML/Audio/Music.h>
-#include <SFML/Graphics/Sprite.h>
+#include <SFML/Audio.h>
+#include <SFML/Graphics.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -44,7 +44,9 @@ static entity_t *add_map_xy_entity(engine_t *engine, scene_t *scene)
 static void game_start(engine_t *engine, NOUSED scene_t *new)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
+    player_state_t *state = get_asset(engine, "state");
 
+    state->score = 0;
     sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
     sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
     sfMusic_stop(GET_SOUND(engine, menu_music));
@@ -57,6 +59,7 @@ static void game_exit(engine_t *engine, NOUSED scene_t *new)
     FILE *f = fopen("./state.conf", "wb");
     player_state_t *state = get_asset(engine, "state");
 
+    state->score = 0;
     if (f) {
         fwrite(state, sizeof(player_state_t), 1, f);
         fclose(f);
@@ -80,7 +83,9 @@ void spaw_prebuild_entities(
     add_map_xy_entity(engine, new);
     add_state_display(engine, new);
     obj_from_sprite_player(engine,
-        "heart", VECF(110, 110), health_interaction);
+        "heart", VECF(110, 110),
+        health_interaction
+    );
 }
 
 static void spawn_ui(engine_t *engine, scene_t *new)

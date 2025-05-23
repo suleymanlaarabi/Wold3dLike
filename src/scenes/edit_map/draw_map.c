@@ -10,7 +10,7 @@
 #include "map.h"
 #include "scene_utils.h"
 #include "scene.h"
-#include <SFML/System/Vector2.h>
+#include <SFML/System.h>
 #include <math.h>
 #include <stdio.h>
 #include <sys/types.h>

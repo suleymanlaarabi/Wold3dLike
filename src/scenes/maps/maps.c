@@ -15,7 +15,7 @@
 #include "scene_utils.h"
 #include "vec.h"
 #include <SFML/Graphics.h>
-#include <SFML/System/Vector2.h>
+#include <SFML/System.h>
 #include <linux/limits.h>
 #include <stdio.h>
 #include <string.h>

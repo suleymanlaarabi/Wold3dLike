@@ -20,8 +20,7 @@
 #include "entity_utils.h"
 #include "scene_utils.h"
 #include "music.h"
-#include <SFML/Audio/Music.h>
-#include <SFML/Audio/Types.h>
+#include <SFML/Audio.h>
 #include <SFML/Graphics.h>
 #include <string.h>
 

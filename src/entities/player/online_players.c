@@ -14,11 +14,6 @@
 #include "server.h"
 #include "vec.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Mutex.h>
-#include <SFML/System/Types.h>
-#include <SFML/System/Vector2.h>
 #include <stdio.h>
 
 static void setup_new_obj(

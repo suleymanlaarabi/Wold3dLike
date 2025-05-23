@@ -60,9 +60,8 @@ static void process_enemy_spawner(
     enemy_spawner_t *spawner = entity->data;
     my_vec_t *enemies = fetch_enemies(engine);
 
-    if (state->score >= 10) {
+    if (state->score >= 10)
         handle_no_enemies_and_spawners(engine);
-    }
     if (handle_spawner_count_zero(engine, entity, spawner))
         return;
     if (handle_elapsed_time(spawner, engine->delta_time))

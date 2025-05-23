@@ -5,7 +5,7 @@
 ** myworld program entry
 */
 
-#include <SFML/System/Vector2.h>
+#include <SFML/System.h>
 #include <stdlib.h>
 #include <SFML/Graphics.h>
 #include "features/ui_features.h"

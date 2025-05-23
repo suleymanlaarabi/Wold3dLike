@@ -11,11 +11,8 @@
 #include "factory_map.h"
 #include "map.h"
 #include "my.h"
-#include "player.h"
 #include "vec.h"
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
 #include <stdio.h>
 
 static void draw_map_selector(

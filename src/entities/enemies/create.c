@@ -11,8 +11,7 @@
 #include "vec.h"
 #include "obj.h"
 #include "features/ui_features.h"
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
 #include <sys/types.h>
 #include <time.h>
 #include "commands.h"
@@ -45,6 +44,8 @@ static void enemy_hit(engine_t *engine, entity_t *entity, void *id)
     my_vec_t *enemies = fetch_enemies(engine);
     const gun_t *gun = get_current_gun(fetch_player(engine));
 
+    if (gun->munitions <= 0)
+        return;
     data->life -= gun->dammmage;
     if (data->life > 0)
         return;

@@ -5,12 +5,8 @@
 ** source file
 */
 
-#include <SFML/Audio/Music.h>
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/Keyboard.h>
+#include <SFML/Audio.h>
 #include <math.h>
 #include "factory.h"
 #include "factory_map.h"

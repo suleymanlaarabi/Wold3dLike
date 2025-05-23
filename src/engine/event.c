@@ -6,7 +6,6 @@
 */
 
 #include "engine.h"
-#include <SFML/Window/Event.h>
 
 void add_event(
     scene_t *scene,

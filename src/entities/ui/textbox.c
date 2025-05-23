@@ -15,8 +15,6 @@
 #include "my.h"
 #include "vec.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Window/Mouse.h>
 #include <stdbool.h>
 #include <stdio.h>
 

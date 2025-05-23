@@ -42,7 +42,7 @@ static void update_player(
 
 static void free_player(player_t *player)
 {
-    free_enemies(&player->objs);
+    free_objs(&player->objs);
     my_vec_free(&player->objs);
     my_vec_free(&player->players);
     my_vec_free(&player->inventory.guns);

@@ -13,9 +13,6 @@
 #include "factory_hover.h"
 #include "factory_position.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/VideoMode.h>
 
 static const window_size_t window_size[] = {
     {HD_WIDTH, HD_HEIGHT},

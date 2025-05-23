@@ -6,7 +6,7 @@
 */
 
 #include "map.h"
-#include <SFML/System/Vector2.h>
+#include <SFML/System.h>
 
 static void set_wall_if_on_border(
     wolf_map_t *map,

@@ -10,7 +10,6 @@
 #include "player.h"
 #include <SFML/Graphics.h>
 
-
 void init_wall_renderer(
     engine_t *engine,
     wall_renderer_t *renderer

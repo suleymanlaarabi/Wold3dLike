@@ -14,8 +14,7 @@
 #include "prefab.h"
 #include "scene_utils.h"
 #include "settings.h"
-#include <SFML/Audio/Music.h>
-#include <SFML/Audio/Types.h>
+#include <SFML/Audio.h>
 
 static void win_screen_start(engine_t *engine)
 {

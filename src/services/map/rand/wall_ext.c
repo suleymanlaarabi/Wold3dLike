@@ -6,7 +6,7 @@
 */
 
 #include "map.h"
-#include <SFML/System/Vector2.h>
+#include <SFML/System.h>
 
 void set_wall_or_door(wolf_map_t *map, int ni, int nj)
 {

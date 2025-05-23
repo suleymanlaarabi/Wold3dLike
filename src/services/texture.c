@@ -7,10 +7,6 @@
 
 #include <SFML/Config.h>
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Image.h>
-#include <SFML/Graphics/Texture.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
 #include <sys/types.h>
 
 const sfUint8 *pixels_from_texture_col(sfTexture *texture, uint col)

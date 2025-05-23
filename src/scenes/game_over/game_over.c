@@ -14,9 +14,7 @@
 #include "player.h"
 #include "settings.h"
 #include "enemy.h"
-#include "commands.h"
-#include <SFML/Audio/Music.h>
-#include <SFML/Audio/Types.h>
+#include <SFML/Audio.h>
 
 static void game_over_start(engine_t *engine)
 {

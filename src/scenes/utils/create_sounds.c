@@ -6,7 +6,7 @@
 */
 
 #include "engine.h"
-#include <SFML/Audio/Music.h>
+#include <SFML/Audio.h>
 
 void create_sounds(engine_t *engine)
 {

@@ -6,7 +6,6 @@
 */
 
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/CircleShape.h>
 #include <stdlib.h>
 #include "engine.h"
 #include "hashtable.h"

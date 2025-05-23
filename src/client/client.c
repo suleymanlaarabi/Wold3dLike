@@ -11,9 +11,8 @@
 #include "server.h"
 #include "vec.h"
 #include <SFML/Network.h>
-#include <SFML/Network/Types.h>
+#include <SFML/Network.h>
 #include <SFML/System.h>
-#include <SFML/System/Mutex.h>
 #include <stdio.h>
 
 static void free_client(protected_list_t *clients)

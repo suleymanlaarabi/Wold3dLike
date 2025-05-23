@@ -9,8 +9,6 @@
 #include "factory.h"
 #include "factory_entity_data.h"
 
-
-
 void create_subscene_while(
     engine_t *engine,
     scene_t *scene,

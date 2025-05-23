@@ -7,8 +7,7 @@
 
 #include "engine.h"
 #include "pipeline.h"
-#include <SFML/System/Clock.h>
-#include <SFML/System/Types.h>
+#include <SFML/System.h>
 
 static void update_mouse_pos(engine_t *engine)
 {

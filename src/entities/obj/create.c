@@ -10,10 +10,7 @@
 #include "obj.h"
 #include "player.h"
 #include "vec.h"
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Vector2.h>
-#include <stdio.h>
+#include <SFML/Graphics.h>
 
 wolf_obj_t *create_obj(
     engine_t *engine,

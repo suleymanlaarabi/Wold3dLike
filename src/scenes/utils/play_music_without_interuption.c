@@ -5,8 +5,7 @@
 ** play_music_without_interuption
 */
 
-#include <SFML/Audio/Music.h>
-#include <SFML/Audio/Types.h>
+#include <SFML/Audio.h>
 #include <SFML/Config.h>
 #include <sys/types.h>
 

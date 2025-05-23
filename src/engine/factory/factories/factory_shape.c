@@ -9,7 +9,6 @@
 #include "factory.h"
 #include "my.h"
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/CircleShape.h>
 
 static void circle_shape_factory_func(
     NOUSED engine_t *engine,

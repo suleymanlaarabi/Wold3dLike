@@ -15,9 +15,7 @@
 #include "factory_update.h"
 #include "entity_utils.h"
 #include "player.h"
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Text.h>
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
 #include <stdio.h>
 
 static void ammo_update(

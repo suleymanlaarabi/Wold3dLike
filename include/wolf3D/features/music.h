@@ -8,7 +8,7 @@
 #ifndef INCLUDED_MUSIC_H
     #define INCLUDED_MUSIC_H
     #include "engine.h"
-    #include <SFML/Audio/Types.h>
+    #include <SFML/Audio.h>
 
 void create_sounds(engine_t *engine);
 void play_music_without_interup(sfMusic *music, uint volume);

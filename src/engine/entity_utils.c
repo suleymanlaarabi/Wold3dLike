@@ -5,11 +5,7 @@
 ** source file
 */
 
-#include <SFML/Graphics/CircleShape.h>
-#include <SFML/Graphics/Rect.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/System.h>
-#include <SFML/System/Vector2.h>
+#include <SFML/Graphics.h>
 #include "engine.h"
 
 entity_t *set_position(entity_t *entity, sfVector2f pos)

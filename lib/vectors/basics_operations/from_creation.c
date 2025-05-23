@@ -6,7 +6,6 @@
 */
 
 #include "vectors.h"
-#include <SFML/System/Vector2.h>
 #include <math.h>
 
 // RAD ANGLE

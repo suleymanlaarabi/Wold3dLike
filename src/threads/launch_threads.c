@@ -9,7 +9,7 @@
 #include "client.h"
 #include "wolf.h"
 #include "server.h"
-#include <SFML/System/Thread.h>
+#include <SFML/System.h>
 
 network_thread_t launch_network_threads(engine_t *engine, wolf_app_t app)
 {

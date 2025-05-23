@@ -6,10 +6,9 @@
 */
 
 #include "assets.h"
-#include <SFML/Audio/Music.h>
-#include <SFML/Audio/Types.h>
-#include <SFML/Graphics.h>
 #include <SFML/Audio.h>
+#include <SFML/Graphics.h>
+
 #include <stdlib.h>
 #include "engine.h"
 #include "hashtable.h"

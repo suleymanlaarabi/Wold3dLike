@@ -9,9 +9,7 @@
 #include "factory.h"
 #include "factory_update.h"
 #include "factory_entity_data.h"
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Text.h>
-#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics.h>
 #include <stdio.h>
 #include "player.h"
 

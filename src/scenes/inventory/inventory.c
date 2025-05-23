@@ -14,9 +14,6 @@
 #include "scene.h"
 #include "factory_entity_data.h"
 #include "factory_update.h"
-#include <SFML/Graphics/RectangleShape.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Types.h>
 
 void draw_inventory(engine_t *engine, entity_t *entity)
 {

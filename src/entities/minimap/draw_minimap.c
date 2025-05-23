@@ -8,7 +8,6 @@
 #include "engine.h"
 #include "entity_kit.h"
 #include "my_math.h"
-#include <SFML/Graphics/Color.h>
 
 static void draw_rect(
     minimap_t *st,
