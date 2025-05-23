@@ -13,6 +13,8 @@
 #include "factory_update.h"
 #include "factory_map.h"
 #include "vectors.h"
+#include <SFML/Graphics/Sprite.h>
+#include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
 
 static void handle_enemy_fire(
@@ -102,5 +104,6 @@ entity_t *add_enemy_manager(
         factory_entity_data(new_vec(sizeof(wolf_obj_t), 20))
     );
 
+    entity->free_func = (void *) free_enemies_alloc;
     return entity;
 }

@@ -32,6 +32,7 @@ void init_set(engine_t *engine, scene_t *scene)
     );
     FILE *f = fopen("./settings.conf", "rb");
 
+    entity->free_func = free;
     map_entity(engine, entity, "settings");
     fill_set(set);
     if (!f)

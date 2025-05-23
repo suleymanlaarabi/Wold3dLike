@@ -52,4 +52,8 @@ wolf_obj_t *obj_from_sprite_player(
     char *texture,
     sfVector2f pos
 );
+
+void free_enemies(my_vec_t *obj);
+void free_enemies_alloc(my_vec_t *obj);
+
 #endif

@@ -15,6 +15,7 @@
 #include "map.h"
 #include "renderer.h"
 #include <SFML/Graphics.h>
+#include "obj.h"
 #include <math.h>
 #include "vec.h"
 #include <stdio.h>
@@ -41,6 +42,8 @@ static void update_player(
 
 static void free_player(player_t *player)
 {
+    free_enemies(&player->objs);
+    free_enemies(&player->players);
     my_vec_free(&player->objs);
     my_vec_free(&player->players);
     my_vec_free(&player->inventory.guns);

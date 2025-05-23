@@ -52,7 +52,6 @@ void insert_asset(engine_t *engine)
     sfSprite *door = sprite_from_texture(GET_TEXTURE(engine, door));
 
     ADD_FONT(engine, arial, "./assets/fonts/arial.ttf");
-    ADD_SOUND(engine, gun_shot, "./assets/sounds/gun_shot.ogg");
     insert_states(engine);
     my_vec_push(map_textures, &brick);
     my_vec_push(map_textures, &door);

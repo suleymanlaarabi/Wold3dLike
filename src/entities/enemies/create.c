@@ -11,8 +11,8 @@
 #include "vec.h"
 #include "obj.h"
 #include "features/ui_features.h"
-#include <stdio.h>
 #include <sys/types.h>
+#include <time.h>
 #include "commands.h"
 #include "player.h"
 
@@ -61,12 +61,12 @@ void add_enemy(
     entity_t *entity = create_entity(my_vec_emplace(&scene->entities), NULL);
     wolf_obj_t *obj = my_vec_emplace(list);
 
-    id += 1;
-    obj->id = id;
+    obj->id = ++id;
     obj->entity = entity;
     entity->element.sprite = sfSprite_create();
     entity->type = ENTITY_NONE;
     entity->data = ALLOC_STRUCT(creator->enemy);
+    entity->free_func = free;
     ((enemy_t *) entity->data)->obj = obj;
     sfSprite_setTexture(entity->element.sprite,
         GET(engine->asset_server.textures, creator->texture),

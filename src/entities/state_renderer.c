@@ -43,5 +43,6 @@ entity_t *add_state_display(
     sfText_setFont(txt, GET_FONT(engine, arial));
     sfText_setPosition(txt, VECF(50, 250));
     sfText_setColor(txt, sfWhite);
+    entity->free_func = (void *) sfText_destroy;
     return entity;
 }
