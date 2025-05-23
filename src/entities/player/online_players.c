@@ -29,6 +29,8 @@ static void setup_new_obj(
 {
     wolf_obj_t *obj = my_vec_emplace(players);
 
+    obj->scale = 8.;
+    obj->enabled = true;
     obj->pos = pos;
     obj->spr = spr;
 }
@@ -45,11 +47,11 @@ static void update_online_player(engine_t *engine, entity_t *entity)
     if (!clients->connection_state)
         return sfMutex_unlock(clients->mtx);
     my_vec_reserve(&player->players, clients->list.length);
-    player->players.length = clients->list.length;
+    player->players.length = 0;
     array = clients->list.data;
+    printf("len: %ld\n", clients->list.length);
     for (uint i = 0; i < clients->list.length; i++) {
-        if (i == clients->id || array[i].id == clients->id)
-            continue;
+        printf("pos: x: %f, y: %f\n", array[i].pos.x, array[i].pos.y);
         setup_new_obj(&player->players, array[i].pos, entity->data);
     }
     sfMutex_unlock(clients->mtx);

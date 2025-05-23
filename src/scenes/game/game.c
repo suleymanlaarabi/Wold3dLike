@@ -78,7 +78,7 @@ void spaw_prebuild_entities(
     player_life_entity(new, engine, inventory);
     add_map_xy_entity(engine, new);
     add_state_display(engine, new);
-    obj_from_sprite_player(engine, "heart", VECF(110, 110));
+    //obj_from_sprite_player(engine, "heart", VECF(110, 110));
 }
 
 static void spawn_ui(engine_t *engine, scene_t *new)
@@ -145,6 +145,6 @@ void game(engine_t *engine, scene_t *new)
     add_enemy_manager(engine, new);
     add_event(new, sfKeyEscape, (void *) change_scene_event, "menu");
     add_enemy(fetch_enemies(engine), new, &enemy1, engine);
-    spawn_enemy_spawner(engine, new);
+    //spawn_enemy_spawner(engine, new);
     add_event(new, sfKeyP, toggle_sub_settings, NULL);
 }

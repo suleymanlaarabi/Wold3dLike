@@ -65,7 +65,6 @@ int launch_client(engine_t *engine)
     client_t client;
     client_player_t cp = {0};
 
-    push_asset(&engine->asset_server, "clients", NULL, NULL);
     if (handle_error(&client, &clients, &cp, engine))
         return -1;
     setup_clients(&clients, cp.id, client.socket);

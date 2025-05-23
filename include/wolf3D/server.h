@@ -10,6 +10,7 @@
     #include "vec.h"
     #include <SFML/Network.h>
     #include <SFML/System.h>
+    #include "engine.h"
 
 typedef struct {
     uint id;
@@ -25,7 +26,7 @@ typedef struct {
 } server_t;
 
 bool init_server(server_t *server);
-int launch_server(void);
+int launch_server(engine_t *engine);
 void handle_new_connections(server_t *server);
 void handle_client_packets(server_t *server);
 

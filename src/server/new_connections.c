@@ -15,7 +15,7 @@ static void add_new_client(
     uint id
 )
 {
-    sfPacket* pk = sfPacket_create();
+    sfPacket *pk = sfPacket_create();
     client_player_t p = { id, {0.f, 0.f}, 0.f };
 
     sfTcpSocket_setBlocking(sock, sfFalse);
@@ -33,11 +33,11 @@ void handle_new_connections(server_t *s)
 {
     sfTcpSocket *sock = NULL;
 
-    if (sfSocketSelector_isTcpListenerReady(s->selector, s->listener))
-        if (sfTcpListener_accept(s->listener, &sock) == sfSocketDone)
+    if (sfSocketSelector_isTcpListenerReady(s->selector, s->listener)) {
+        if (sfTcpListener_accept(s->listener, &sock) == sfSocketDone) {
             add_new_client(s, sock, s->players.length);
-        else
-            sfTcpSocket_destroy(sock);
-    else
+            return;
+        }
         sfTcpSocket_destroy(sock);
+    }
 }
