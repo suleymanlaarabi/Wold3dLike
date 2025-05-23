@@ -58,11 +58,13 @@ static void update_enemy(
     player_t *player
 )
 {
-    enemy_t *data = enemy->entity->data;
+    entity_t *entity = my_vec_get_mut(
+        &engine->current_scene->entities, enemy->entity);
+    enemy_t *data = entity->data;
     sfVector2f dir = normalize_vector(
         subtraction_by_vector(enemy->pos, player->renderer.camera.pos));
     sprite_sheet_animation_t *atlas = get_mapped_feature(
-        enemy->entity, TILED_SPRITE)->data;
+        entity, TILED_SPRITE)->data;
 
     atlas->transition.start = data->walk.start;
     atlas->transition.end = data->walk.end;
@@ -73,7 +75,7 @@ static void update_enemy(
     if (handle_enemy_zone(enemy, data, dir, engine->delta_time))
         return;
     handle_enemy_fire(data, engine, player, atlas);
-    set_sprite_layout(enemy->entity->element.sprite,
+    set_sprite_layout(entity->element.sprite,
         &atlas->layout, data->fire.start);
 }
 
@@ -101,7 +103,7 @@ entity_t *add_enemy_manager(
     entity_t *entity = FACTORY(engine, new,
         factory_update(update_enemy_managers),
         factory_map("enemies"),
-        factory_entity_data(new_vec(sizeof(wolf_obj_t), 20))
+        factory_entity_data(new_vec(sizeof(wolf_obj_t), 200))
     );
 
     entity->free_func = (void *) free_enemies_alloc;

@@ -27,6 +27,7 @@ typedef struct {
 typedef struct {
     wall_renderer_t wall_renderer;
     camera_t camera;
+    sfSprite *interaction_sprite;
 } world_renderer_t;
 
 void init_wall_renderer(

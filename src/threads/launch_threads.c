@@ -10,13 +10,12 @@
 #include "wolf.h"
 #include "server.h"
 #include <SFML/System/Thread.h>
-#include <stdio.h>
 
 network_thread_t launch_network_threads(engine_t *engine, wolf_app_t app)
 {
     network_thread_t threads = {
         .client = sfThread_create((void *) launch_client, engine),
-        .server = sfThread_create((void *) launch_server, NULL)
+        .server = sfThread_create((void *) launch_server, engine)
     };
 
     if (app.is_server) {

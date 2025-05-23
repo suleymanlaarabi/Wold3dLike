@@ -16,20 +16,11 @@
 #include "factory_position.h"
 #include "scene_utils.h"
 #include <SFML/Graphics.h>
-#include <SFML/System/Vector2.h>
-#include <stdio.h>
 
 static void settings_exit(
-    engine_t *engine
+    NOUSED engine_t *engine
 )
 {
-    settings_t *settings = get_mapped_entity(engine, "settings")->data;
-    FILE *f = fopen("./settings.conf", "wb");
-
-    if (!f)
-        return;
-    fwrite(settings, sizeof(settings_t), 1, f);
-    fclose(f);
 }
 
 static void settings_start(

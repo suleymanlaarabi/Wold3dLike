@@ -14,6 +14,7 @@
 #include "player.h"
 #include "settings.h"
 #include "enemy.h"
+#include "commands.h"
 #include <SFML/Audio/Music.h>
 #include <SFML/Audio/Types.h>
 
@@ -26,13 +27,27 @@ static void game_over_start(engine_t *engine)
     sfMusic_play(GET_SOUND(engine, game_over_music));
 }
 
+static void check_and_remove(uint len, wolf_obj_t *obj, my_vec_t *entities)
+{
+    for (uint entity = 0; entity < len; entity++) {
+        if (((uint) obj->entity) == entity) {
+            my_vec_remove_fast(entities, entity);
+        }
+    }
+}
+
 static void game_over_exit(engine_t *engine)
 {
+    scene_t *game_scene = GET(engine->scenes, "game");
     player_t *player = fetch_player(engine);
     player_state_t *state = get_asset(engine, "state");
     my_vec_t *enemies = fetch_enemies(engine);
+    wolf_obj_t *array = enemies->data;
 
     player->inventory.life = 5;
+    for (uint i = 0; i < enemies->length; i++) {
+        check_and_remove(game_scene->entities.length, &array[i], enemies);
+    }
     enemies->length = 0;
     state->score = 0;
     if (state->score > state->best_score) {

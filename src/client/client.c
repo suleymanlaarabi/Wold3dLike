@@ -48,7 +48,7 @@ static void setup_clients(
     sfTcpSocket *socket
 )
 {
-    my_vec_init(&clients->list, sizeof(client_player_t), 20);
+    my_vec_init(&clients->list, sizeof(client_player_t), 30);
     clients->connection_state = true;
     clients->id = id;
     clients->socket = socket;
@@ -65,15 +65,15 @@ int launch_client(engine_t *engine)
     client_t client;
     client_player_t cp = {0};
 
-    push_asset(&engine->asset_server, "clients", NULL, NULL);
     if (handle_error(&client, &clients, &cp, engine))
         return -1;
     setup_clients(&clients, cp.id, client.socket);
-    while (clients.connection_state) {
+    clients.socket = client.socket;
+    while (1) {
         cp.pos = player->renderer.camera.pos;
         send_player_packet(client.socket, cp);
         receive_and_print_players(client.socket, &clients);
-        sfSleep(sfMilliseconds(33));
+        sfSleep(sfMilliseconds(66));
     }
     return 0;
 }

@@ -11,7 +11,6 @@ void free_enemies(my_vec_t *obj)
 {
     wolf_obj_t *array = obj->data;
 
-
     for (uint i = 0; i < obj->length; i++) {
         sfSprite_destroy(array[i].spr);
     }

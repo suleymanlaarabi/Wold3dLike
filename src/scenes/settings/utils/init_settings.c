@@ -30,13 +30,8 @@ void init_set(engine_t *engine, scene_t *scene)
     entity_t *entity = FACTORY(engine, scene,
         factory_entity_data(set)
     );
-    FILE *f = fopen("./settings.conf", "rb");
 
     entity->free_func = free;
     map_entity(engine, entity, "settings");
     fill_set(set);
-    if (!f)
-        return;
-    fread(set, sizeof(settings_t), 1, f);
-    fclose(f);
 }

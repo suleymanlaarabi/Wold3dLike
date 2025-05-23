@@ -43,13 +43,20 @@ static void update_player(
 static void free_player(player_t *player)
 {
     free_enemies(&player->objs);
-    free_enemies(&player->players);
     my_vec_free(&player->objs);
     my_vec_free(&player->players);
     my_vec_free(&player->inventory.guns);
     sfSprite_destroy(player->renderer.wall_renderer.spr);
+    sfSprite_destroy(player->renderer.interaction_sprite);
     sfRectangleShape_destroy(player->renderer.wall_renderer.wall);
     free(player);
+}
+
+static void reload_gun(engine_t *engine)
+{
+    gun_t *gun = (void *) get_current_gun_from_engine(engine);
+
+    gun->munitions = gun->max_ammo;
 }
 
 entity_t *create_player_entity(
@@ -65,6 +72,7 @@ entity_t *create_player_entity(
 
     add_event(scene, sfKeyF, toggle_flash_light, NULL);
     add_event(scene, sfKeyH, increase_flash_light, NULL);
+    add_event(scene, sfKeyR, reload_gun, NULL);
     entity->free_func = (void *) free_player;
     online_managers(engine, scene);
     return entity;

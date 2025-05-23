@@ -10,7 +10,6 @@
 #include <SFML/Audio/Types.h>
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include "engine.h"
 #include "hashtable.h"
@@ -67,7 +66,8 @@ static void destroy_sound(sfMusic *music)
 void free_asset_server(asset_server_t *server)
 {
     clear_hashtable_custom(server->assets, (void (*)(void *)) free_entry);
-    clear_hashtable_custom(server->textures, (void (*)(void *)) sfTexture_destroy);
+    clear_hashtable_custom(
+        server->textures, (void (*)(void *)) sfTexture_destroy);
     clear_hashtable_custom(server->fonts, (void (*)(void *)) sfFont_destroy);
     clear_hashtable_custom(server->sounds, (void (*)(void *)) destroy_sound);
 }

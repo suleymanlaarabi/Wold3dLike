@@ -68,7 +68,8 @@ static int cmp_obj_dist(wolf_obj_t *a, wolf_obj_t *b)
 
 static void compute_and_sort(
     player_t *player,
-    my_vec_t *vec
+    my_vec_t *vec,
+    engine_t *engine
 )
 {
     wolf_obj_t *objs = vec->data;
@@ -84,6 +85,9 @@ static void compute_and_sort(
             inv_det, dir, plane
         );
         objs[i].dist = compute_distance(objs[i].pos, cpos);
+        if (objs[i].dist <= 100.f && objs[i].interaction_func) {
+            objs[i].interaction_func(engine, &objs[i]);
+        }
     }
     qsort(objs, len, sizeof(wolf_obj_t), (void *) cmp_obj_dist);
 }
@@ -99,7 +103,7 @@ void draw_objs(
     uint len = vec->length;
     int xi;
 
-    compute_and_sort(player, vec);
+    compute_and_sort(player, vec, engine);
     for (uint i = 0; i < len; i++) {
         objs[i].enabled = false;
         if (objs[i].ts.y <= 0)

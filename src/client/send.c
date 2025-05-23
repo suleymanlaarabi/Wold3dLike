@@ -9,7 +9,7 @@
 #include "server.h"
 
 void send_player_packet(
-    sfTcpSocket* socket,
+    sfTcpSocket *socket,
     client_player_t cp
 )
 {

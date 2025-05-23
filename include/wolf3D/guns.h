@@ -15,6 +15,7 @@ static const gun_t guns_config[] = {
         .scale = {1, 1},
         .texture = "gun",
         .munitions = 10,
+        .max_ammo = 10,
         .dammmage = 10,
         .sprite_sheet = {
             .transition = {
@@ -35,6 +36,7 @@ static const gun_t guns_config[] = {
     {
         .pos = {575, 310},
         .scale = {4, 4},
+        .max_ammo = 10,
         .texture = "pistole",
         .munitions = 10,
         .dammmage = 10,

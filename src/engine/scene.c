@@ -32,7 +32,7 @@ scene_t *create_scene(scene_func_t update)
     scene->exit = NULL;
     scene->start = NULL;
     scene->update = update;
-    my_vec_init(&scene->entities, sizeof(entity_t), 30);
+    my_vec_init(&scene->entities, sizeof(entity_t), 100);
     create_pool_event(scene);
     return scene;
 }

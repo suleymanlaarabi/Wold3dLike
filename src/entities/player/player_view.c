@@ -44,16 +44,17 @@ static void player_view_update(
 {
     transition_t transition;
     settings_t *set = get_mapped_entity(engine, "settings")->data;
-    const gun_t *current_gun = get_current_gun_from_engine(engine);
+    gun_t *current_gun = (void *) get_current_gun_from_engine(engine);
 
     update_gun_pos(engine, entity->element.sprite, current_gun->pos);
-    if (engine->mouse_left) {
+    if (engine->mouse_left && current_gun->munitions > 0) {
         transition = (transition_t) {
             .duration = 0.05,
             .start = 0,
             .end = 4,
             .loop = false,
         };
+        current_gun->munitions -= 1;
         set_entity_transition(entity, &transition);
         sfMusic_setVolume(GET_SOUND(engine, gun_shot),
         set->sound_effect_volume);

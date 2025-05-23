@@ -19,6 +19,7 @@
     #define MOUSE_WIDTH 720
     #define MOUSE_HEIGHT 450
     #define WWD2 960.f
+    #define WWD2U 960
     #define WINDOW_WIDTH_DIV_4 480.f
     #define WINDOW_WIDTH_DIV_2_ADD_2 1440.f
     #define WWD2_64 61440
@@ -61,6 +62,7 @@ typedef struct {
     sfVector2f pos;
     sprite_sheet_animation_t sprite_sheet;
     char *texture;
+    int max_ammo;
 } gun_t;
 
 typedef struct {

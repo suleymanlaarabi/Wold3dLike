@@ -10,6 +10,7 @@
 
 static void destroy_entity(engine_t *engine, ulong index)
 {
+    free_entity(my_vec_get_mut(&engine->current_scene->entities, index));
     my_vec_remove_fast(&engine->current_scene->entities, index);
 }
 
