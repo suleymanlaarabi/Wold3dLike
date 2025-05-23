@@ -17,29 +17,40 @@
 #include <SFML/Window/Joystick.h>
 #include <math.h>
 
-static sfVector2f compute_controller_pos(
-    sfVector2f next,
-    float *speed
-)
+static sfVector2f get_factors(sfVector2f axis, const float dead_zone,
+    const float max_axis_value)
 {
-    float x_axis = .0;
-    float y_axis = .0;
-    float x_factor = .0;
-    float y_factor = .0;
-    float dead_zone = .0;
+    return (sfVector2f){
+        (fabs(axis.x) > dead_zone * max_axis_value) ?
+            axis.x / max_axis_value : 0.f,
+        (fabs(axis.y) > dead_zone * max_axis_value) ?
+            axis.y / max_axis_value : 0.f
+    };
+}
+
+static sfVector2f get_axis_values(void)
+{
+    return (sfVector2f){sfJoystick_getAxisPosition(0, sfJoystickX),
+        sfJoystick_getAxisPosition(0, sfJoystickY)};
+}
+
+static sfVector2f compute_controller_pos(sfVector2f next,
+    float speed, sfVector2f direction)
+{
+    const float dead_zone = 0.2f;
+    const float max_axis_value = 100.f;
+    sfVector2f perp_dir = {0};
+    sfVector2f axis = {0};
+    sfVector2f factors = {0};
 
     if (sfJoystick_isConnected(0)) {
-        x_axis = sfJoystick_getAxisPosition(0, sfJoystickX);
-        y_axis = sfJoystick_getAxisPosition(0, sfJoystickY);
-        x_factor = x_axis / 100.f;
-        y_factor = y_axis / 100.f;
-        dead_zone = 0.2f;
-        if (fabs(x_factor) < dead_zone)
-            x_factor = 0.f;
-        if (fabs(y_factor) < dead_zone)
-            y_factor = 0.f;
-        next.x += *speed * x_factor;
-        next.y += *speed * y_factor;
+        axis = get_axis_values();
+        factors = get_factors(axis, dead_zone, max_axis_value);
+        perp_dir = (sfVector2f){(-direction.y), direction.x};
+        next.x += speed * (-factors.y) * direction.x;
+        next.y += speed * (-factors.y) * direction.y;
+        next.x += speed * factors.x * perp_dir.x;
+        next.y += speed * factors.x * perp_dir.y;
     }
     return next;
 }
@@ -51,7 +62,7 @@ static sfVector2f compute_pos(
     float angle
 )
 {
-    next = compute_controller_pos(next, &speed);
+    next = compute_controller_pos(next, speed, direction);
     if (sfKeyboard_isKeyPressed(sfKeyZ)) {
         next.x += direction.x;
         next.y += direction.y;
