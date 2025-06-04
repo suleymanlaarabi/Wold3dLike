@@ -21,6 +21,7 @@
     #define RECT_THICKNESS 12.5
     #define SLIDER_CIRCLE_RADIUS 20.0
     #define SLIDER_HEIGHT 15.0
+    #define DEAD_ZONE 20.0
 
 typedef struct {
     bool full_screen;
