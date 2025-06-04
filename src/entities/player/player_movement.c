@@ -50,7 +50,7 @@ static sfVector2f compute_controller_pos(sfVector2f next, float speed,
 }
 
 static sfVector2f compute_pos(sfVector2f next, sfVector2f direction,
-                              float angle) {
+                              float speed, float angle) {
   next = compute_controller_pos(next, speed, direction);
   if (sfKeyboard_isKeyPressed(sfKeyZ)) {
     next.x += direction.x;
@@ -76,7 +76,7 @@ void update_player_position(wolf_map_t *map, player_t *player,
   float speed = MOVE_SPEED * engine->delta_time;
   sfVector2f next =
       compute_pos(player->renderer.camera.pos,
-                  VECF(player->dir.x * speed, player->dir.y * speed),
+                  VECF(player->dir.x * speed, player->dir.y * speed), speed,
                   player->renderer.camera.angle);
 
   if (map->map[(uint)next.y / TS][(uint)next.x / TS].type == NONE) {
