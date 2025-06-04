@@ -7,8 +7,7 @@
 
 #include "engine.h"
 #include "pipeline.h"
-#include <SFML/System/Clock.h>
-#include <SFML/System/Types.h>
+#include <SFML/System.h>
 
 static void update_mouse_pos(engine_t *engine)
 {
@@ -45,6 +44,8 @@ void run_engine(engine_t *engine)
         analyze_event(engine);
         sfRenderWindow_clear(window, sfBlack);
         process_scene(engine, engine->current_scene);
+        if (engine->sub_scene)
+            process_scene(engine, engine->sub_scene);
         process_commands(engine);
         sfRenderWindow_display(window);
     }

@@ -13,7 +13,7 @@
 #include <unistd.h>
 #include <my.h>
 
-static void *get(hashelement_t *list, uint32_t hash_value)
+static __inline__ void *get(hashelement_t *list, uint32_t hash_value)
 {
     while (list != NULL) {
         if (hash_value == list->key)

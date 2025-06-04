@@ -28,8 +28,13 @@ INCLUDE      	= 	$(INCLUDE_SRC:%=-I%)
 CFLAGS       	= 	-Wall -Wextra -lm $(INCLUDE) -lcsfml-audio \
 					-lcsfml-graphics -lcsfml-window -lcsfml-network \
 					-lcsfml-system
-DEBUG_FLAGS  	= 	-fsanitize=address -g3 $(CFLAGS)
+DEBUG_FLAGS  	= 	-fsanitize=address -g3 -pg $(CFLAGS)
 TEST_FLAGS   	= 	$(CFLAGS) --coverage -lgcov -lcriterion
+
+BUILD_PERF     =	build-perf
+OBJ_PERF       = 	$(SRC:$(SRC_DIR)/%.c=$(BUILD_PERF)/%.o)
+PERF_NAME      =	perf_wolf3d
+PERF_FLAGS     =	-g3 -pg -O0 $(CFLAGS)
 
 NAME         	= 	wolf3d
 DEBUG_NAME   	= 	debug
@@ -55,6 +60,18 @@ $(BUILD_DEBUG)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	@echo "$(COLOR_RED)Building $< for debugging$(COLOR_RESET)"
 	@$(CC) $(DEBUG_FLAGS) -c $< -o $@
+
+$(BUILD_PERF)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@echo "$(COLOR_RED)Building $< for performance analysis$(COLOR_RESET)"
+	@$(CC) $(PERF_FLAGS) -c $< -o $@
+
+$(PERF_NAME): $(OBJ_PERF) $(LIB_OBJ)
+	@echo "$(COLOR_RED)Linking $(PERF_NAME)$(COLOR_RESET)"
+	@$(CC) -o $(PERF_NAME) $(OBJ_PERF) $(LIB_OBJ) $(PERF_FLAGS)
+	@echo "$(COLOR_GREEN)Perf build completed!$(COLOR_RESET)"
+
+perf_debug: $(PERF_NAME)
 
 $(BUILD_TESTS)/%.o: tests/%.c
 	@mkdir -p $(dir $@)
@@ -91,11 +108,11 @@ clean:
 
 fclean: clean
 	@$(RM) $(NAME) $(DEBUG_NAME) $(TESTS_NAME)
-	@$(RM) -r $(BUILD_DIR) $(BUILD_DEBUG) $(BUILD_TESTS)
+	@$(RM) -r $(BUILD_DIR) $(BUILD_DEBUG) $(BUILD_TESTS) $(BUILD_PERF)
 	@$(RM) *.gcda
 	@$(RM) *.gcno
 	@echo "$(COLOR_GREEN)Project cleaned!$(COLOR_RESET)"
 
 re: fclean all
 
-.PHONY: all clean fclean re tests_run show_test
+.PHONY: all clean fclean re tests_run show_test perf_debug

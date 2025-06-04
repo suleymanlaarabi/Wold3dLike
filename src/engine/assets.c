@@ -6,8 +6,9 @@
 */
 
 #include "assets.h"
-#include <SFML/Graphics.h>
 #include <SFML/Audio.h>
+#include <SFML/Graphics.h>
+
 #include <stdlib.h>
 #include "engine.h"
 #include "hashtable.h"
@@ -43,20 +44,29 @@ void *get_asset(
 {
     asset_entry_t *entry = ht_get(engine->asset_server.assets, id);
 
+    if (!entry)
+        return NULL;
     return entry->value;
 }
 
 static void free_entry(asset_entry_t *entry)
 {
-    entry->free_func(entry->value);
+    if (entry->free_func)
+        entry->free_func(entry->value);
     free(entry);
+}
+
+static void destroy_sound(sfMusic *music)
+{
+    sfMusic_stop(music);
+    sfMusic_destroy(music);
 }
 
 void free_asset_server(asset_server_t *server)
 {
     clear_hashtable_custom(server->assets, (void (*)(void *)) free_entry);
-    clear_hashtable_custom(server->textures,
-        (void (*)(void *)) sfTexture_destroy);
+    clear_hashtable_custom(
+        server->textures, (void (*)(void *)) sfTexture_destroy);
     clear_hashtable_custom(server->fonts, (void (*)(void *)) sfFont_destroy);
-    clear_hashtable_custom(server->sounds, (void (*)(void *)) sfMusic_destroy);
+    clear_hashtable_custom(server->sounds, (void (*)(void *)) destroy_sound);
 }

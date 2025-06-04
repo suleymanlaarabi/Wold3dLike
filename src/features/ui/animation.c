@@ -8,7 +8,6 @@
 #include "engine.h"
 #include "features/ui_features.h"
 #include "my.h"
-#include <SFML/Graphics/Sprite.h>
 
 static void update_animation(
     NOUSED engine_t *engine,

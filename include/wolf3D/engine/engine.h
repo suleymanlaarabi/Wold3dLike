@@ -17,7 +17,7 @@
     #define TO_RAD(x) (0.017453292f * (x))
     #define TO_DEG(x) ((x) * 57.295779513f)
     #define VOID(e) (void *) e
-    #define ALLOC_STRUCT(st) alloc_struct( &SIZED_PTR(st))
+    #define ALLOC_STRUCT(st) alloc_struct((void *) &SIZED_PTR(st))
 
     #define CREATE_TEXTURE(p) sfTexture_createFromFile(p, NULL)
     #define CREATE_SOUND(p) sfMusic_createFromFile(p)
@@ -36,6 +36,7 @@
     #define VECF(x, y) ((sfVector2f) {(float) x, (float) y})
     #define VECI(x, y) ((sfVector2i) {(int) x, (int) y})
     #define VECF_SPLAT(x) VECF(x, x)
+    #define VECF_ZERO VECF_SPLAT(0)
     #define ENTITY(s) NEXT_ENTITY(s)
     #define VECPUSH(t, e, ...) my_vec_push(&e, &(t) __VA_ARGS__ )
     #define VP VECPUSH
@@ -50,7 +51,8 @@
     #define AC add_clickable
     #define CLICKABLE_DATA(p, t, f, d) DB(AC(AUTO_SPRITE(t), f, d), p)
     #define CLICKABLE(p, t, f) DB(add_clickable(AUTO_SPRITE(t), f, NULL), p)
-
+    #define BETWEEN(v, x, y) (v > x || v < y)
+    #define BTWAND(v, x, y) (v > x && v < y)
     #define BUILD_SCENE(e, b) add_scene((void *) b, #b, e)
 
 struct scene_s;
@@ -79,6 +81,7 @@ typedef void (*entity_update_t)(
     struct entity_s *
 );
 
+
 typedef struct {
     feature_update_t update;
     void *data;
@@ -106,9 +109,16 @@ typedef struct entity_s {
     entity_element_t element;
     my_vec_t features;
     entity_update_t update;
+    entity_update_t th_update;
     void *data;
     free_t free_func;
 } entity_t;
+
+typedef struct {
+    struct engine_s *engine;
+    entity_t *entity;
+    uint len;
+} th_process_t;
 
 typedef my_vec_t entity_collection_t;
 
@@ -172,6 +182,7 @@ typedef struct engine_s {
     hashtable_t *entity_map;
     cursor_t available_cursor;
     scene_t *current_scene;
+    scene_t *sub_scene;
     hashtable_t *scenes;
     asset_server_t asset_server;
     sfRenderWindow *window;

@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-void *alloc_struct(sized_ptr_t *ptr)
+void *alloc_struct(const sized_ptr_t *ptr)
 {
     void *st = malloc(ptr->size);
 

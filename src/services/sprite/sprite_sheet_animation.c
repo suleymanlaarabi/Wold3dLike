@@ -11,7 +11,7 @@
 
 void set_entity_transition(
     entity_t *entity,
-    transition_t *transition
+    const transition_t *transition
 )
 {
     sprite_sheet_animation_t *sheet = get_mapped_feature(

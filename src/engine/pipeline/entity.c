@@ -6,7 +6,23 @@
 */
 
 #include "engine.h"
-#include <SFML/Graphics/RenderWindow.h>
+#include <SFML/Graphics.h>
+#include <SFML/Graphics.h>
+#include <SFML/System.h>
+
+static void draw_entity(entity_t *entity, sfRenderWindow *window)
+{
+    switch (entity->type) {
+        case ENTITY_SPRITE:
+            return sfRenderWindow_drawSprite(window,
+                entity->element.sprite, NULL);
+        case ENTITY_CIRCLE_SHAPE:
+            return sfRenderWindow_drawCircleShape(window,
+                entity->element.circle, NULL);
+        default:
+            return;
+    }
+}
 
 void process_entity(
     engine_t *engine,
@@ -21,14 +37,5 @@ void process_entity(
         features[i].update(engine, entity, features[i].data);
     if (entity->update)
         entity->update(engine, entity);
-    if (entity->type == ENTITY_SPRITE)
-        return sfRenderWindow_drawSprite(
-            window,
-            entity->element.sprite, NULL
-        );
-    if (entity->type == ENTITY_CIRCLE_SHAPE)
-        return sfRenderWindow_drawCircleShape(
-            window,
-            entity->element.circle, NULL
-        );
+    draw_entity(entity, window);
 }

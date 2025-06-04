@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include "my.h"
 
-static void s_final(unsigned long n, char *buf)
+static __inline__ void s_final(unsigned long n, char *buf)
 {
     unsigned long multiplicator = 1;
     int i = 0;

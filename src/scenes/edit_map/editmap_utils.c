@@ -39,10 +39,14 @@ void save_editmap(
 {
     textbox_t *tb = get_mapped_entity(engine, "map_name")->data;
     wolf_map_t *cur_map = get_mapped_entity(engine, "map")->data;
+    my_vec_t *maps = get_mapped_entity(engine, "list_maps")->data;
     char path[PATH_MAX];
 
+    free_all_maps(maps->data, maps->length);
+    maps->length = 0;
     sprintf(path, "./assets/maps/%s.wtf", tb->input);
     save_map(path, cur_map);
+    list_maps(maps, "./assets/maps");
 }
 
 void toggle_erase_mode(
@@ -58,28 +62,34 @@ void toggle_erase_mode(
 void increase_size(engine_t *engine, NOUSED entity_t *entity)
 {
     wolf_map_t *map = get_mapped_entity(engine, "map")->data;
+    int new_len_x = map->len_x + MAP_SIZE_INCREMENT;
+    int new_len_y = map->len_y + MAP_SIZE_INCREMENT;
 
     for (int i = 0; i < map->len_y; i++) {
-        map->map[i] = realloc(map->map[i], sizeof(int) * (map->len_x + 1));
-        map->map[i][map->len_x].type = 0;
+        map->map[i] = realloc(map->map[i], sizeof(map_el_t) * new_len_x);
+        for (int j = map->len_x; j < new_len_x; j++)
+            map->map[i][j].type = 0;
     }
-    map->map = realloc(map->map, sizeof(int *) * (map->len_y + 1));
-    map->map[map->len_y] = calloc(map->len_x + 1, sizeof(int));
-    map->len_x += 1;
-    map->len_y += 1;
+    map->map = realloc(map->map, sizeof(map_el_t *) * new_len_y);
+    for (int i = map->len_y; i < new_len_y; i++)
+        map->map[i] = calloc(new_len_x, sizeof(map_el_t));
+    map->len_x = new_len_x;
+    map->len_y = new_len_y;
 }
 
 void reduce_size(engine_t *engine, NOUSED entity_t *entity)
 {
     wolf_map_t *map = get_mapped_entity(engine, "map")->data;
 
-    if (map->len_x <= 1 || map->len_y <= 1)
+    if (map->len_x <= MAP_SIZE_INCREMENT || map->len_y <= MAP_SIZE_INCREMENT)
         return;
     for (int i = 0; i < map->len_y; i++) {
-        map->map[i] = realloc(map->map[i], sizeof(int) * (map->len_x - 1));
+        map->map[i] = realloc(map->map[i],
+            sizeof(map_el_t) * (map->len_x - MAP_SIZE_INCREMENT));
     }
-    free(map->map[map->len_y - 1]);
-    map->map = realloc(map->map, sizeof(int *) * (map->len_y - 1));
-    map->len_x -= 1;
-    map->len_y -= 1;
+    free(map->map[map->len_y - MAP_SIZE_INCREMENT]);
+    map->map = realloc(map->map,
+        sizeof(map_el_t *) * (map->len_y - MAP_SIZE_INCREMENT));
+    map->len_x -= MAP_SIZE_INCREMENT;
+    map->len_y -= MAP_SIZE_INCREMENT;
 }

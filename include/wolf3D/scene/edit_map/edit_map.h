@@ -13,6 +13,7 @@
     #include <SFML/Graphics.h>
     #include <linux/limits.h>
     #include <stdbool.h>
+    #define MAP_SIZE_INCREMENT 1
 
 void clear_editmap(
     NOUSED engine_t *engine,
@@ -75,5 +76,13 @@ void reset_tile_rect_shape(editmap_state_t *state);
 void draw_map_edit(engine_t *engine, entity_t *entity);
 
 void spawn_ui(engine_t *engine, scene_t *new);
+
+entity_t *add_map_selector(
+    scene_t *scene,
+    engine_t *engine
+);
+
+void free_all_maps(map_file_t *array, uint len);
+void free_list_maps(my_vec_t *maps);
 
 #endif

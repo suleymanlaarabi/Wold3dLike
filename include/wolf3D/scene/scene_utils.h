@@ -17,5 +17,6 @@ void change_scene_on_click(engine_t *engine,
 );
 void close_window_on_click(engine_t *engine);
 void change_scene_event(engine_t *engine, char *key);
+void change_sub_scene_event(engine_t *engine, char *key);
 
 #endif

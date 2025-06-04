@@ -6,7 +6,6 @@
 */
 
 #include <SFML/Graphics.h>
-#include <SFML/Graphics/Rect.h>
 
 sfSprite *sprite_sized_by_rect(sfRectangleShape *rect)
 {

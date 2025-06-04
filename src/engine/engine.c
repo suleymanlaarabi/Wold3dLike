@@ -5,11 +5,11 @@
 ** source file
 */
 
-#include <SFML/Graphics/Image.h>
-#include <stdlib.h>
-#include <string.h>
 #include <SFML/Graphics.h>
 #include <SFML/Window.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include "assets.h"
 #include "hashtable.h"
 #include "engine.h"
@@ -38,19 +38,28 @@ void set_icon(engine_t *engine, char *icon_path)
         sfRenderWindow_setIcon(engine->window, 32, 32, icon);
 }
 
-engine_t *create_engine(char *title, char *icon_path)
+static void load_engine_cursors(engine_t *engine)
 {
-    engine_t *engine = malloc(sizeof(engine_t));
-
     engine->available_cursor.hovered = sfCursor_createFromSystem(sfCursorHand);
     engine->available_cursor.normal = sfCursor_createFromSystem(sfCursorArrow);
     engine->available_cursor.text = sfCursor_createFromSystem(sfCursorText);
+}
+
+engine_t *create_engine(char *title, char *icon_path)
+{
+    static sfContextSettings settings = {0};
+    engine_t *engine = malloc(sizeof(engine_t));
+
+    srand(time(NULL));
+    engine->sub_scene = NULL;
+    load_engine_cursors(engine);
     engine->current_scene = NULL;
     engine->scenes = init_table(400, NULL);
     my_vec_init(&engine->commands_pool, sizeof(command_t), 30);
     engine->mouse_left = false;
     create_asset_server(&engine->asset_server);
-    engine->window = sfRenderWindow_create(VIDEO_MODE, title, sfClose, NULL);
+    engine->window = sfRenderWindow_create(VIDEO_MODE,
+        title, sfClose, &settings);
     engine->entity_map = init_table(400, NULL);
     sfRenderWindow_setFramerateLimit(engine->window, 120);
     create_textures(engine);
