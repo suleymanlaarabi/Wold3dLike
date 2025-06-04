@@ -6,6 +6,8 @@
 */
 
 #include "engine.h"
+#include <SFML/Window/Event.h>
+#include <SFML/Window/Joystick.h>
 #include <stdio.h>
 
 static void check_key_pressed(engine_t *engine, sfEvent *evt)
@@ -43,6 +45,11 @@ void analyze_event(engine_t *engine)
             continue;
         }
         if (engine->evt.type == sfEvtMouseButtonReleased) {
+            engine->mouse_left = true;
+            continue;
+        }
+        if (engine->evt.type == sfEvtJoystickButtonPressed &&
+            sfJoystick_isButtonPressed(0, 7)) {
             engine->mouse_left = true;
             continue;
         }
