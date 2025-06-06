@@ -15,7 +15,7 @@
 #include "vectors.h"
 #include <SFML/Graphics.h>
 
-static void handle_enemy_fire(
+static bool handle_enemy_fire(
     enemy_t *data,
     engine_t *engine,
     player_t *player,
@@ -26,10 +26,13 @@ static void handle_enemy_fire(
     if (data->elapsed_fire_rate <= 0) {
         player->inventory.life -= data->dammage;
         data->elapsed_fire_rate = data->fire_rate;
-        if (player->inventory.life <= 0)
+        if (player->inventory.life <= 0) {
             SET_SCENE(engine, game_over);
+            return true;
+        }
     }
     atlas->transition = data->fire;
+    return false;
 }
 
 static bool handle_enemy_zone(
@@ -50,7 +53,7 @@ static bool handle_enemy_zone(
     return true;
 }
 
-static void update_enemy(
+static bool update_enemy(
     engine_t *engine,
     wolf_obj_t *enemy,
     player_t *player
@@ -71,10 +74,13 @@ static void update_enemy(
     if (enemy->dist <= 10.)
         SET_SCENE(engine, game_over);
     if (handle_enemy_zone(enemy, data, dir, engine->delta_time))
-        return;
-    handle_enemy_fire(data, engine, player, atlas);
+        return true;
+    if (handle_enemy_fire(data, engine, player, atlas)) {
+        return false;
+    }
     set_sprite_layout(entity->element.sprite,
         &atlas->layout, data->fire.start);
+    return true;
 }
 
 static void update_enemy_managers(
@@ -89,7 +95,9 @@ static void update_enemy_managers(
     for (uint i = 0; i < enemies->length; i++) {
         if (!array[i].enabled)
             continue;
-        update_enemy(engine, &array[i], player);
+        if (!update_enemy(engine, &array[i], player)) {
+            break;
+        }
     }
 }
 
