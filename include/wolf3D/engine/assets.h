@@ -65,6 +65,7 @@ static const resource_entry_t assets_table[] = {
     {"win_game", "./assets/win.png"},
     {"interact", "./assets/ui/interact_button.png"},
     {"key", "./assets/key.png"},
+    {"player_spawner", "./assets/player.png"},
     {NULL, NULL}
 };
 

@@ -69,7 +69,7 @@ static const enemy_create_t enemy1 = {
         }
     },
     .texture = "ZombieSprite",
-    .pos = VECF_SPLAT(140),
+    .pos = VECF(10 * TILE_SIZE, TILE_SIZE + 32),
     .animation = {
         .transition = {
             .duration = 0.2,

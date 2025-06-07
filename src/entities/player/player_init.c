@@ -53,7 +53,7 @@ player_t *init_player(engine_t *engine)
     init_world_renderer(&player->renderer, engine);
     init_player_inventory(&player->inventory);
     init_player_camera(&player->renderer.camera);
-    my_vec_init(&player->objs, sizeof(wolf_obj_t), 200);
-    my_vec_init(&player->players, sizeof(wolf_obj_t), 200);
+    my_vec_init(&player->objs, sizeof(wolf_obj_t), 300);
+    my_vec_init(&player->players, sizeof(wolf_obj_t), 300);
     return player;
 }

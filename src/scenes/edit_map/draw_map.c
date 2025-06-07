@@ -10,15 +10,18 @@
 #include "map.h"
 #include "scene_utils.h"
 #include "scene.h"
+#include "enemy.h"
+#include "player.h"
 #include <SFML/System.h>
 #include <math.h>
 #include <stdio.h>
 #include <sys/types.h>
 
-static const sfColor index_colors[4] = {
+static const sfColor index_colors[5] = {
     RGB(0, 0, 0),
     RGB(255, 0, 0),
     RGB(255, 255, 255),
+    RGB(0, 0, 255),
     RGB(0, 0, 0)
 };
 
@@ -44,6 +47,7 @@ static bool cell_in_bounds(const wolf_map_t *map, sfVector2i cell)
 }
 
 static bool handle_cell_interaction(
+    engine_t *engine,
     map_el_t **map_array,
     sfVector2i cell,
     bool erase,
@@ -51,6 +55,12 @@ static bool handle_cell_interaction(
 )
 {
     if (sfMouse_isButtonPressed(sfMouseLeft)) {
+        if (map_array[cell.y][cell.x].type == PLAYER_TILE) {
+            player_t *player = fetch_player(engine);
+            player->renderer.camera.pos = (VECF(cell.x * TILE_SIZE, cell.y * TILE_SIZE));
+            map_array[cell.y][cell.x].type = NONE;
+            return true;
+        }
         map_array[cell.y][cell.x].type = erase ? NONE : val;
         return true;
     }
@@ -102,7 +112,7 @@ void draw_map_edit(engine_t *engine, entity_t *entity)
     if (in_bounds) {
         original = map_array[hover.y][hover.x].type;
         clicked = handle_cell_interaction(
-            map_array, hover, map_state->erase, (int) selected_map);
+            engine, map_array, hover, map_state->erase, (int) selected_map);
     }
     draw_cells(engine, cur_map, map_state);
     if (in_bounds && !clicked) {

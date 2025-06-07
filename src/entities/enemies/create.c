@@ -24,17 +24,12 @@ void destroy_enemy(
     entity_t *entity
 )
 {
-    command_t cmd;
     int idx = retreive_obj_from_id(enemies, (uint) ((ulong) id));
 
     if (idx == -1 || ((uint) idx) >= enemies->length)
         return;
-    cmd = destroy_entity_command(
-        my_vec_index(&engine->current_scene->entities, entity)
-    );
     sfSprite_destroy(((wolf_obj_t *) my_vec_get(enemies, idx))->spr);
     my_vec_remove_fast(enemies, idx);
-    my_vec_push(&engine->commands_pool, &cmd);
 }
 
 static void enemy_hit(engine_t *engine, entity_t *entity, void *id)

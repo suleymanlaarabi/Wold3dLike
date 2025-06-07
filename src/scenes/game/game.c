@@ -45,9 +45,7 @@ static void game_start(engine_t *engine, NOUSED scene_t *new)
 {
     settings_t *set = get_mapped_entity(engine, "settings")->data;
     player_state_t *state = get_asset(engine, "state");
-    player_t *player = fetch_player(engine);
 
-    player->renderer.camera.pos = VECF_SPLAT(70);
     state->score = 0;
     sfRenderWindow_setMouseCursorVisible(engine->window, sfFalse);
     sfRenderWindow_setMouseCursorGrabbed(engine->window, sfFalse);
@@ -132,14 +130,14 @@ static void toggle_sub_settings(engine_t *engine)
 void spawn_enemy_spawner(engine_t *engine, scene_t *new)
 {
     enemy_spawner_t spawner1 = {
-        .duration = 5,
+        .duration = 6,
         .elapsed_time = 5,
         .enemy = enemy1,
         .count = 80
     };
 
     add_enemy_spawner(engine, new, &spawner1);
-    spawner1.enemy.pos = VECF_SPLAT(400);
+    spawner1.enemy.pos = VECF(TILE_SIZE + 32, 10 * TILE_SIZE);
     spawner1.duration = 7;
     add_enemy_spawner(engine, new, &spawner1);
 }

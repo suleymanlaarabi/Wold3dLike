@@ -50,11 +50,13 @@ void insert_asset(engine_t *engine)
     my_vec_t *map_textures = new_vec(sizeof(sfSprite *), MAP_EL_LEN);
     sfSprite *brick = sprite_from_texture(GET_TEXTURE(engine, brick));
     sfSprite *door = sprite_from_texture(GET_TEXTURE(engine, door));
+    sfSprite *player_spawner = sprite_from_texture(GET_TEXTURE(engine, player_spawner));
 
     ADD_FONT(engine, arial, "./assets/fonts/arial.ttf");
     insert_states(engine);
     my_vec_push(map_textures, &brick);
     my_vec_push(map_textures, &door);
+    my_vec_push(map_textures, &player_spawner);
     push_asset(&engine->asset_server,
         "map_textures",
         map_textures,

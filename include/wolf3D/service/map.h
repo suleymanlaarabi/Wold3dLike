@@ -24,6 +24,7 @@ typedef enum {
     NONE,
     BRICK_WALL,
     DOOR,
+    PLAYER_TILE,
     MAP_EL_LEN
 } map_el_type_t;
 

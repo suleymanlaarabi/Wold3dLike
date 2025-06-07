@@ -8,11 +8,13 @@
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
 #include <SFML/System.h>
+#include <alloca.h>
 #include <stddef.h>
 #include "engine.h"
 #include "scene.h"
 #include "settings.h"
 #include "music.h"
+#include <stdlib.h>
 #include <sys/mman.h>
 #include "wolf.h"
 
@@ -28,6 +30,7 @@ static void build_scenes(engine_t *engine)
     BUILD_SCENE(engine, inventory);
     SET_SCENE(engine, menu);
 }
+
 
 int main(int argc, char **argv)
 {
